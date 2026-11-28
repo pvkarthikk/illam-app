@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Illam (இல்லம்)</title>
+  <meta name="description" content="Privacy Policy for Illam (io.github.pvkarthikk.illam), an offline-first household management Android app.">
+  <meta name="theme-color" content="#F4ECDF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1612" media="(prefers-color-scheme: dark)">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('illam-theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved;
+        }
+      } catch (_) {}
+    })();
+  </script>
+  <script defer src="./app.js"></script>
+  <style>
+    .policy-page { padding: 48px 0 72px; }
+    .policy-card {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+    .policy-breadcrumb { margin-bottom: 18px; font-size: 0.95rem; }
+    .policy-breadcrumb a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .policy-card h1 { margin-top: 0; font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.35rem); }
+    .policy-meta { color: var(--ink-3); font-size: 0.95rem; margin-bottom: 24px; }
+    .policy-card h2 { margin-top: 28px; font-size: 1.25rem; color: var(--ink); }
+    .policy-card p, .policy-card li { color: var(--ink-2); line-height: 1.65; }
+    .policy-card ul { padding-left: 20px; }
+    .policy-card li + li { margin-top: 6px; }
+    .policy-card code {
+      font-family: var(--font-mono);
+      font-size: 0.9em;
+      background: var(--card-2);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    @media (max-width: 640px) {
+      .policy-page { padding: 28px 0 48px; }
+      .policy-card { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Illam home">
+        <img class="brand-logo" src="./assets/icon-192.png" alt="Illam app icon" width="40" height="40">
+        <span class="brand-text">
+          <span class="brand-name">Illam</span>
+          <span class="brand-sub" lang="ta">இல்லம்</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a href="./data-deletion.html">Data Deletion</a>
+        <a href="https://github.com/pvkarthikk/illam-app" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="policy-page">
+    <div class="container">
+      <article class="policy-card">
+        <p class="policy-breadcrumb"><a href="./index.html">&larr; Back to Illam home</a></p>
+        <h1>Privacy Policy &mdash; Illam</h1>
+        <p class="policy-meta">
+          <strong>Package ID:</strong> <code>io.github.pvkarthikk.illam</code> &middot;
+          <strong>Last updated:</strong> November 28, 2026
+        </p>
+
+        <p>Illam is a household management app built to run offline on your family&rsquo;s phones.</p>
+
+        <h2>No Accounts &amp; No App Servers</h2>
+        <ul>
+          <li>There are <strong>no user accounts</strong>.</li>
+          <li><strong>No Illam server</strong> stores your household data.</li>
+          <li>Your household data (lists, chores, trips, meals, expenses, staff records, and settings) lives in an encrypted SQLite database (<code>SQLite3MultipleCiphers</code>) on the phones of your household members.</li>
+        </ul>
+
+        <h2>Local Wi-Fi Sync</h2>
+        <p>When family members pair phones and sync changes:</p>
+        <ul>
+          <li>Sync happens <strong>directly between family phones on the same home Wi-Fi network</strong>.</li>
+          <li>All sync traffic and pairing messages are <strong>end-to-end encrypted</strong>.</li>
+          <li>No third-party or developer server relays or stores your synced data.</li>
+        </ul>
+
+        <h2>Camera, Bill Scanner (OCR) &amp; QR Pairing</h2>
+        <p>If you grant <strong>Camera</strong> permission or pick a receipt photo:</p>
+        <ul>
+          <li><strong>QR Pairing:</strong> QR codes for adding family members or importing Remote Sync configuration are scanned locally on-device using Google ML Kit Barcode Scanning (via <code>mobile_scanner</code>).</li>
+          <li><strong>Bill Scanner:</strong> Receipt images are processed locally on-device using Google ML Kit Text Recognition (<code>com.google.mlkit:text-recognition</code>) to extract merchant, date, and line items before you review and save them.</li>
+          <li>Temporary camera capture files created for receipt scanning are deleted as soon as you save or close the scanner. Your photos and extracted bill text are <strong>never</strong> uploaded to developer servers.</li>
+        </ul>
+
+        <h2>Encrypted Backups</h2>
+        <p>If you choose to turn on backups:</p>
+        <ul>
+          <li>Backups are <strong>passphrase-encrypted on your phone</strong> before leaving the device.</li>
+          <li>Encrypted <code>.nmbak</code> archives are stored <strong>only in the destination you configure</strong>: a local or external folder (phone storage, SD card, USB drive), Nextcloud, WebDAV, an S3-compatible bucket, an SFTP server, or (when configured) a connected cloud provider.</li>
+          <li><strong>The developer never receives or has access to your backups, encryption passphrase, server credentials, or tokens.</strong></li>
+        </ul>
+
+        <h2>Remote Sync (Experimental &mdash; Bring Your Own Firebase)</h2>
+        <p>Remote Sync is <strong>off by default</strong>. If you turn it on and enter credentials for your own Firebase project:</p>
+        <ul>
+          <li>Updates are <strong>compressed and end-to-end encrypted on your phone</strong> with your home&rsquo;s shared key before leaving the device.</li>
+          <li>Encrypted batches are relayed <strong>only through the Cloud Firestore project you configured</strong> using Firebase Anonymous Authentication on your own Firebase account.</li>
+          <li><strong>The developer has no access to your Firebase project, API key, or synced content.</strong></li>
+        </ul>
+
+        <h2>Gmail Invoice Import (Experimental &mdash; Bring Your Own Google OAuth)</h2>
+        <p>Gmail Invoice Import is <strong>off by default</strong>. If you turn it on and configure your own Google Cloud Desktop App OAuth client:</p>
+        <ul>
+          <li>Illam signs in via PKCE loopback directly against Google and requests read-only Gmail access (<code>gmail.readonly</code>) using <strong>your own OAuth client</strong>.</li>
+          <li>Emails and PDF attachments from supported retailers (Zepto, Blinkit, Amazon, Flipkart) are fetched directly to your phone and parsed <strong>locally on-device</strong> into unapproved Draft expenses.</li>
+          <li>Nothing enters your household ledger unless you review and tap <strong>Account it</strong>, and <strong>the developer never has access to your emails, OAuth tokens, or client secret.</strong></li>
+        </ul>
+
+        <h2>Household &amp; Staff Details</h2>
+        <ul>
+          <li>Information you enter inside your home, including house-help (staff) names, attendance, paid/unpaid leave, salary records, and <strong>phone numbers</strong>, is shared only with the members of your home.</li>
+        </ul>
+
+        <h2>Telemetry, SDK Diagnostics &amp; Permissions</h2>
+        <ul>
+          <li><strong>No advertising SDKs or third-party behavioral analytics.</strong></li>
+          <li><strong>No SMS, call log, or notification-listener permissions or access.</strong></li>
+          <li>Android cloud auto-backup and device-to-device transfer of app data are disabled (<code>allowBackup="false"</code>, excluded via <code>data_extraction_rules.xml</code>).</li>
+          <li><strong>Google ML Kit operational diagnostics:</strong> Illam bundles Google ML Kit on-device vision libraries (<code>text-recognition</code> and barcode scanning) for receipt scanning and QR pairing. Under <a href="https://developers.google.com/ml-kit/android-data-disclosure" target="_blank" rel="noopener noreferrer">Google&rsquo;s ML Kit Android Data Disclosure</a>, the ML Kit SDK may periodically send minimal anonymized operational diagnostics (API latency, error codes, model version, and installation/device identifiers &mdash; <strong>never</strong> your camera photos, bill text, QR payloads, or household data) directly to Google.</li>
+        </ul>
+
+        <h2>How to Delete Your Data</h2>
+        <ul>
+          <li><strong>Remove from this phone:</strong> Open <strong>Profile &rarr; Remove from this phone</strong> to wipe the app&rsquo;s local encrypted database and keys from your device.</li>
+          <li><strong>Leave a home:</strong> Leave your shared home from <strong>Home &amp; members</strong>.</li>
+          <li><strong>Delete a home:</strong> Admins can permanently delete a home for all members.</li>
+          <li><strong>Delete backups:</strong> Delete <code>.nmbak</code> files directly in your configured folder, Nextcloud/WebDAV, S3, or SFTP destination. See the <a href="./data-deletion.html">Data Deletion Guide</a>.</li>
+        </ul>
+
+        <h2>Contact</h2>
+        <ul>
+          <li><strong>Developer email:</strong> <a href="mailto:pvkarthikk@gmail.com">pvkarthikk@gmail.com</a></li>
+          <li><strong>Source &amp; issue tracker:</strong> <a href="https://github.com/pvkarthikk/illam-app/issues" target="_blank" rel="noopener noreferrer">github.com/pvkarthikk/illam-app/issues</a></li>
+        </ul>
+      </article>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,21 +1,22 @@
-Illam (இல்லம் — "home") keeps everyday household routines organised without accounts, subscriptions or servers. All data lives on your family's phones and syncs directly between them over your home Wi-Fi.
+Illam (இல்லம் — "home") keeps everyday household routines organised without accounts, subscriptions or servers. All data lives in an encrypted database on your family's phones and syncs directly between them over your home Wi-Fi.
 
 <b>Features</b>
-• Shared todos and recurring routines with local reminders
-• Grouped shopping lists with store mode
-• Household expenses, monthly budgets and recurring bills
+• Shared todos, recurring routines, local reminders & family trips with packing lists
+• Grouped shopping lists with aisle sorting & Store Mode
+• Household expenses, monthly budgets, recurring bills & on-device Bill Scanner (OCR)
 • Weekly meal planner and recipes that add missing ingredients to your list
-• House-help attendance, leave and monthly salary with pay slips
+• House-help attendance, paid/unpaid leave & monthly salary with pay slips
+• Android home-screen widgets for Today's tasks, quick spend logging & house-help check-in
+• Available in English, Tamil (தமிழ்) and Hindi (हिन्दी)
 
 <b>Private by design</b>
-• Fully offline; encrypted local database
-• Peer-to-peer end-to-end encrypted Wi-Fi sync between family phones
-• Password-encrypted backups to a place you choose: folder, Google Drive, Dropbox, OneDrive, pCloud, Nextcloud/WebDAV, S3 or SFTP
-• No analytics, no ads, no tracking
+• Fully offline; encrypted local SQLite database
+• Peer-to-peer end-to-end encrypted Wi-Fi sync between family phones (QR or passphrase pairing)
+• Password-encrypted backups to a folder, Nextcloud/WebDAV, S3-compatible bucket or SFTP server you control
+• No user accounts, no ads, no third-party analytics
 
-<b>Experimental, off by default</b>
-• Remote sync through your own Firebase project
-• Gmail invoice import with your own Google OAuth client
-• SMS spend import: payment SMS are parsed on the phone into drafts you approve
+<b>Optional / experimental (off by default)</b>
+• Remote sync relayed through your own Firebase project
+• Gmail invoice import using your own Google OAuth client
 
-Android permissions such as camera (QR pairing) and SMS (optional import) are only used for the features you switch on.
+Android camera permission is used only when you scan a QR code to pair/sync or scan a paper bill locally on-device with Google ML Kit vision libraries.

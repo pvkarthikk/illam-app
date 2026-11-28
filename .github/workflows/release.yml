@@ -3,13 +3,39 @@ name: Release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release version tag (e.g. v1.8.0)'
+        required: true
+        type: string
+      play_track:
+        description: 'Google Play track'
+        required: true
+        default: 'internal'
+        type: choice
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+      rollout_fraction:
+        description: 'Optional staged rollout fraction (0.0-1.0, e.g. 0.2; blank for 100%)'
+        required: false
+        default: ''
+        type: string
+      publish_github_release:
+        description: 'Also create/update the GitHub release on manual run'
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
 
 jobs:
   release:
-    name: Build and publish signed APK
+    name: Build, verify and publish Illam
     runs-on: ubuntu-latest
 
     steps:
@@ -19,18 +45,24 @@ jobs:
       - name: Read version from tag
         id: version
         run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            raw="${{ inputs.tag }}"
+          else
+            raw="${{ github.ref_name }}"
+          fi
           part='(0|[1-9][0-9]{0,2})'
-          if [[ ! "$GITHUB_REF_NAME" =~ ^v${part}\.${part}\.${part}$ ]]; then
-            echo "::error::Tag $GITHUB_REF_NAME must look like v1.2.3 (each number 0-999)"
+          if [[ ! "$raw" =~ ^v${part}\.${part}\.${part}$ ]]; then
+            echo "::error::Tag '$raw' must look like v1.2.3 (each number 0-999)"
             exit 1
           fi
           major=${BASH_REMATCH[1]}
           minor=${BASH_REMATCH[2]}
           patch=${BASH_REMATCH[3]}
+          echo "tag=$raw" >> "$GITHUB_OUTPUT"
           echo "name=$major.$minor.$patch" >> "$GITHUB_OUTPUT"
           echo "code=$(( major * 1000000 + minor * 1000 + patch ))" >> "$GITHUB_OUTPUT"
 
-      - name: Restore signing key
+      - name: Restore Obtainium signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -68,37 +100,223 @@ jobs:
       - name: Flutter pub get
         run: flutter pub get --enforce-lockfile
 
+      - name: Analyze
+        run: flutter analyze
+
       - name: Run tests
         run: flutter test
 
-      - name: Build dev split APKs & Play Store AAB (release)
+      - name: Build Obtainium split APKs (release)
         env:
           BUILD_NAME: ${{ steps.version.outputs.name }}
           BUILD_NUMBER: ${{ steps.version.outputs.code }}
         run: |
           for attempt in 1 2 3; do
-            if flutter build apk --release --flavor dev --split-per-abi --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER" && \
-               flutter build appbundle --release --flavor dev --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER"; then
+            if flutter build apk --release --flavor dev --split-per-abi \
+                -Pforce-version-code-ignoring-abi=true \
+                --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER"; then
               exit 0
             fi
             if [ "$attempt" -lt 3 ]; then
               delay=$((attempt * 15))
-              echo "::warning::Release build attempt $attempt failed; retrying in ${delay}s..."
+              echo "::warning::Split APK build attempt $attempt failed; retrying in ${delay}s..."
               sleep "$delay"
             fi
           done
           exit 1
 
-      - name: Publish GitHub release
+      - name: Verify Obtainium split APK versionCode & permissions
+        env:
+          BUILD_NUMBER: ${{ steps.version.outputs.code }}
+        run: |
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          aapt2=$(find "$sdk_root/build-tools" -name aapt2 2>/dev/null | sort -V | tail -n 1 || true)
+          if [ -z "$aapt2" ]; then
+            echo "::error::Could not locate aapt2 under $sdk_root/build-tools"
+            exit 1
+          fi
+          for apk in \
+            build/app/outputs/flutter-apk/app-arm64-v8a-dev-release.apk \
+            build/app/outputs/flutter-apk/app-armeabi-v7a-dev-release.apk \
+            build/app/outputs/flutter-apk/app-x86_64-dev-release.apk; do
+            badging=$("$aapt2" dump badging "$apk")
+            echo "$apk -> $(echo "$badging" | head -n 1)"
+            if ! echo "$badging" | grep -q "versionCode='$BUILD_NUMBER'"; then
+              echo "::error::Expected versionCode='$BUILD_NUMBER' in $apk"
+              exit 1
+            fi
+            if echo "$badging" | grep -qE "READ_SMS|RECEIVE_SMS"; then
+              echo "::error::Restricted SMS permission found in $apk"
+              exit 1
+            fi
+          done
+
+      - name: Configure Play Store upload key (optional override)
+        env:
+          PLAY_UPLOAD_KEYSTORE_BASE64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          PLAY_UPLOAD_KEYSTORE_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEYSTORE_PASSWORD }}
+          PLAY_UPLOAD_KEY_ALIAS: ${{ secrets.PLAY_UPLOAD_KEY_ALIAS }}
+          PLAY_UPLOAD_KEY_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEY_PASSWORD }}
+        run: |
+          any_set=false
+          all_set=true
+          for name in PLAY_UPLOAD_KEYSTORE_BASE64 PLAY_UPLOAD_KEYSTORE_PASSWORD PLAY_UPLOAD_KEY_ALIAS PLAY_UPLOAD_KEY_PASSWORD; do
+            if [ -n "${!name}" ]; then
+              any_set=true
+            else
+              all_set=false
+            fi
+          done
+          if [ "$any_set" = true ] && [ "$all_set" = false ]; then
+            echo "::error::Partial PLAY_UPLOAD_KEYSTORE_* secrets found; set all four or leave all four unset."
+            exit 1
+          fi
+          if [ "$all_set" = true ]; then
+            echo "Using dedicated Play Store upload keystore."
+            echo "$PLAY_UPLOAD_KEYSTORE_BASE64" | base64 -d > android/app/release.jks
+            {
+              echo "storeFile=release.jks"
+              echo "storePassword=$PLAY_UPLOAD_KEYSTORE_PASSWORD"
+              echo "keyAlias=$PLAY_UPLOAD_KEY_ALIAS"
+              echo "keyPassword=$PLAY_UPLOAD_KEY_PASSWORD"
+            } > android/key.properties
+          else
+            echo "Reusing main signing keystore for Play Store AAB."
+          fi
+
+      - name: Build Play Store AAB (release)
+        env:
+          BUILD_NAME: ${{ steps.version.outputs.name }}
+          BUILD_NUMBER: ${{ steps.version.outputs.code }}
+        run: |
+          for attempt in 1 2 3; do
+            if flutter build appbundle --release --flavor dev \
+                --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER"; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              delay=$((attempt * 15))
+              echo "::warning::AAB build attempt $attempt failed; retrying in ${delay}s..."
+              sleep "$delay"
+            fi
+          done
+          exit 1
+
+      - name: Verify merged manifest policy compliance
+        run: |
+          manifest="build/app/intermediates/merged_manifests/devRelease/processDevReleaseManifest/AndroidManifest.xml"
+          if [ ! -f "$manifest" ]; then
+            echo "::error::Merged manifest missing at $manifest"
+            exit 1
+          fi
+          if grep -E "READ_SMS|RECEIVE_SMS|SmsReceiver|android\.hardware\.telephony" "$manifest"; then
+            echo "::error::Forbidden SMS permission/receiver/feature found in merged manifest"
+            exit 1
+          fi
+
+      - name: Stage Play Store AAB artifact
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          mkdir -p release-artifacts
+          cp build/app/outputs/bundle/devRelease/app-dev-release.aab "release-artifacts/illam-${RELEASE_TAG}.aab"
+
+      - name: Upload Play Store AAB workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: illam-${{ steps.version.outputs.tag }}-play-aab
+          path: release-artifacts/illam-${{ steps.version.outputs.tag }}.aab
+          retention-days: 30
+          if-no-files-found: error
+
+      - name: Publish GitHub release (Obtainium split APKs)
+        if: github.event_name == 'push' || inputs.publish_github_release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
         run: |
-          arm64="illam-${GITHUB_REF_NAME}-arm64-v8a.apk"
-          arm32="illam-${GITHUB_REF_NAME}-armeabi-v7a.apk"
-          x64="illam-${GITHUB_REF_NAME}-x86_64.apk"
-          aab="illam-${GITHUB_REF_NAME}.aab"
+          arm64="illam-${RELEASE_TAG}-arm64-v8a.apk"
+          arm32="illam-${RELEASE_TAG}-armeabi-v7a.apk"
+          x64="illam-${RELEASE_TAG}-x86_64.apk"
           mv build/app/outputs/flutter-apk/app-arm64-v8a-dev-release.apk "$arm64"
           mv build/app/outputs/flutter-apk/app-armeabi-v7a-dev-release.apk "$arm32"
           mv build/app/outputs/flutter-apk/app-x86_64-dev-release.apk "$x64"
-          mv build/app/outputs/bundle/devRelease/app-dev-release.aab "$aab"
-          gh release create "$GITHUB_REF_NAME" "$arm64" "$arm32" "$x64" "$aab" --generate-notes
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" "$arm64" "$arm32" "$x64" --clobber
+          else
+            gh release create "$RELEASE_TAG" "$arm64" "$arm32" "$x64" --generate-notes
+          fi
+
+      - name: Prepare Play Store release notes & service account
+        id: play_config
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          BUILD_NAME: ${{ steps.version.outputs.name }}
+          BUILD_NUMBER: ${{ steps.version.outputs.code }}
+          PLAY_TRACK: ${{ inputs.play_track }}
+          ROLLOUT_FRACTION: ${{ inputs.rollout_fraction }}
+        run: |
+          track="${PLAY_TRACK:-internal}"
+          echo "track=$track" >> "$GITHUB_OUTPUT"
+
+          mkdir -p whatsnew
+          for locale in en-US ta-IN hi-IN; do
+            src="fastlane/metadata/android/$locale/changelogs/${BUILD_NUMBER}.txt"
+            if [ -f "$src" ]; then
+              cp "$src" "whatsnew/whatsnew-$locale"
+            fi
+          done
+          if [ ! -f whatsnew/whatsnew-en-US ]; then
+            echo "Bug fixes and stability improvements in Illam $BUILD_NAME." > whatsnew/whatsnew-en-US
+          fi
+
+          if [ -n "$ROLLOUT_FRACTION" ]; then
+            python3 - <<'PY'
+          import os, sys
+          val = float(os.environ['ROLLOUT_FRACTION'])
+          if not (0.0 < val < 1.0):
+              print('::error::rollout_fraction must be strictly between 0.0 and 1.0')
+              sys.exit(1)
+          PY
+            echo "staged=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "staged=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          if [ -n "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            printf '%s' "$PLAY_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/play-service-account.json"
+            chmod 600 "$RUNNER_TEMP/play-service-account.json"
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Upload to Google Play (full rollout)
+        if: steps.play_config.outputs.configured == 'true' && steps.play_config.outputs.staged != 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: ${{ runner.temp }}/play-service-account.json
+          packageName: io.github.pvkarthikk.illam
+          releaseFiles: release-artifacts/illam-${{ steps.version.outputs.tag }}.aab
+          track: ${{ steps.play_config.outputs.track }}
+          status: completed
+          whatsNewDirectory: whatsnew
+          mappingFile: build/app/outputs/mapping/devRelease/mapping.txt
+
+      - name: Upload to Google Play (staged rollout)
+        if: steps.play_config.outputs.configured == 'true' && steps.play_config.outputs.staged == 'true'
+        uses: r0adkll/upload-google-play@v1
+        with:
+          serviceAccountJson: ${{ runner.temp }}/play-service-account.json
+          packageName: io.github.pvkarthikk.illam
+          releaseFiles: release-artifacts/illam-${{ steps.version.outputs.tag }}.aab
+          track: ${{ steps.play_config.outputs.track }}
+          status: inProgress
+          userFraction: ${{ inputs.rollout_fraction }}
+          whatsNewDirectory: whatsnew
+          mappingFile: build/app/outputs/mapping/devRelease/mapping.txt
+
+      - name: Notice when Play upload is not configured
+        if: steps.play_config.outputs.configured != 'true'
+        run: |
+          echo "::notice::PLAY_SERVICE_ACCOUNT_JSON secret is not configured; skipped automated Google Play Console upload. Download the 'illam-${{ steps.version.outputs.tag }}-play-aab' workflow artifact for manual Play Console upload."

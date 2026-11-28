@@ -11,10 +11,10 @@ import 'package:nm_flat/core/data/ops/collection_registry.dart';
 import 'package:nm_flat/core/data/prefs/device_prefs.dart';
 import 'package:nm_flat/core/data/secure/secure_store.dart';
 import 'package:nm_flat/core/design/components/components.dart';
+import 'package:nm_flat/core/domain/invoice/parsed_invoice.dart';
+import 'package:nm_flat/core/gmail/gmail_import_config.dart';
 import 'package:nm_flat/core/nav/routes.dart';
 import 'package:nm_flat/core/providers.dart';
-import 'package:nm_flat/core/sms/sms_import_config.dart';
-import 'package:nm_flat/core/sms/sms_platform_bridge.dart';
 import 'package:nm_flat/core/sync/validator.dart';
 import 'package:nm_flat/core/time/clock.dart';
 import 'package:nm_flat/core/time/hlc.dart';
@@ -30,7 +30,7 @@ Future<({
   DevicePrefs prefs,
   MemorySecureStore secure,
   ChangeWriter changes,
-  SmsImportStore smsStore,
+  GmailImportStore gmailStore,
   FixedClock clock,
 })> _seedMoneyEnv(WidgetTester tester) async {
   tester.view.physicalSize = const Size(412, 2400);
@@ -76,29 +76,36 @@ Future<({
   }, homeId: 'NM-MON1');
 
   final secure = MemorySecureStore();
-  final smsStore = SmsImportStore(secure);
-  addTearDown(smsStore.dispose);
+  final gmailStore = GmailImportStore(secure);
+  addTearDown(gmailStore.dispose);
   return (
     db: db,
     prefs: prefs,
     secure: secure,
     changes: changes,
-    smsStore: smsStore,
+    gmailStore: gmailStore,
     clock: clock,
   );
 }
 
-SmsDraftSpend _smsDraft(int idx) => SmsDraftSpend(
-  id: 'sms_ref_000000000$idx',
-  amountPaise: (100 + idx) * 100,
-  merchant: 'Merchant ${idx.toString().padLeft(2, '0')}',
-  category: 'Shopping',
-  method: 'upi',
-  date: '2026-11-26',
-  rawSnippet: 'Sent Rs.${100 + idx}...',
-  receivedAtMs: 1700000000000 - idx * 1000,
-  importedAtMs: 1700000001000,
-);
+DraftExpenseOrder _gmailDraft(int idx) {
+  final tag = idx.toString().padLeft(2, '0');
+  return DraftExpenseOrder(
+    id: 'gmail_order_$tag',
+    channel: InvoiceChannel.zepto,
+    date: '2026-11-26',
+    totalPaise: (100 + idx) * 100,
+    items: [
+      DraftExpenseItem(
+        id: '0',
+        name: 'OrderItem $tag',
+        amountPaise: (100 + idx) * 100,
+        category: 'Shopping',
+      ),
+    ],
+    importedAtMs: 1700000001000 - idx * 1000,
+  );
+}
 
 void main() {
   setUpAll(() => driftRuntimeOptions.dontWarnAboutMultipleDatabases = true);
@@ -107,10 +114,10 @@ void main() {
     'DraftExpensesSection paginates at 10 with Show all and collapses via header',
     (tester) async {
       final env = await _seedMoneyEnv(tester);
-      final drafts = [for (var i = 1; i <= 12; i++) _smsDraft(i)];
-      await env.smsStore.save(
+      final drafts = [for (var i = 1; i <= 12; i++) _gmailDraft(i)];
+      await env.gmailStore.save(
         'NM-MON1',
-        SmsImportConfig(enabled: true, drafts: drafts),
+        GmailImportConfig(enabled: true, drafts: drafts),
       );
 
       await tester.pumpWidget(
@@ -121,10 +128,7 @@ void main() {
             secureStoreProvider.overrideWithValue(env.secure),
             clockProvider.overrideWithValue(env.clock),
             changesProvider.overrideWithValue(env.changes),
-            smsImportStoreProvider.overrideWithValue(env.smsStore),
-            smsPlatformBridgeProvider.overrideWithValue(
-              const UnsupportedSmsPlatformBridge(),
-            ),
+            gmailImportStoreProvider.overrideWithValue(env.gmailStore),
           ],
           child: MaterialApp(
             theme: NestTheme.light(),
@@ -142,31 +146,31 @@ void main() {
 
       expect(find.text('DRAFT EXPENSES (12)'), findsOneWidget);
       expect(find.text('Showing 10 of 12'), findsOneWidget);
-      expect(find.text('Merchant 01'), findsOneWidget);
-      expect(find.text('Merchant 10'), findsOneWidget);
-      expect(find.text('Merchant 11'), findsNothing);
+      expect(find.textContaining('OrderItem 01'), findsOneWidget);
+      expect(find.textContaining('OrderItem 10'), findsOneWidget);
+      expect(find.textContaining('OrderItem 11'), findsNothing);
       expect(find.text('Show all (12)'), findsOneWidget);
 
       await tester.ensureVisible(find.text('Show all (12)'));
       await tester.tap(find.text('Show all (12)'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Merchant 11'), findsOneWidget);
-      expect(find.text('Merchant 12'), findsOneWidget);
+      expect(find.textContaining('OrderItem 11'), findsOneWidget);
+      expect(find.textContaining('OrderItem 12'), findsOneWidget);
       expect(find.text('Show first 10'), findsOneWidget);
 
       await tester.ensureVisible(find.text('DRAFT EXPENSES (12)'));
       await tester.tap(find.text('DRAFT EXPENSES (12)'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Merchant 01'), findsNothing);
+      expect(find.textContaining('OrderItem 01'), findsNothing);
       expect(find.text('Show first 10'), findsNothing);
 
       await tester.ensureVisible(find.text('DRAFT EXPENSES (12)'));
       await tester.tap(find.text('DRAFT EXPENSES (12)'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Merchant 01'), findsOneWidget);
+      expect(find.textContaining('OrderItem 01'), findsOneWidget);
     },
   );
 
@@ -201,9 +205,9 @@ void main() {
         });
       }, homeId: 'NM-MON1');
 
-      await env.smsStore.save(
+      await env.gmailStore.save(
         'NM-MON1',
-        SmsImportConfig(enabled: true, drafts: [_smsDraft(1)]),
+        GmailImportConfig(enabled: true, drafts: [_gmailDraft(1)]),
       );
 
       final router = GoRouter(
@@ -225,10 +229,7 @@ void main() {
             secureStoreProvider.overrideWithValue(env.secure),
             clockProvider.overrideWithValue(env.clock),
             changesProvider.overrideWithValue(env.changes),
-            smsImportStoreProvider.overrideWithValue(env.smsStore),
-            smsPlatformBridgeProvider.overrideWithValue(
-              const UnsupportedSmsPlatformBridge(),
-            ),
+            gmailImportStoreProvider.overrideWithValue(env.gmailStore),
           ],
           child: MaterialApp.router(
             theme: NestTheme.light(),

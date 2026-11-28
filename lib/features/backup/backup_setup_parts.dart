@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:nm_flat/core/backup/backup_config.dart';
+import 'package:nm_flat/core/backup/cloud/cloud_ids.dart';
 import 'package:nm_flat/core/backup/destinations/backup_destination.dart';
 import 'package:nm_flat/core/backup/destinations/folder_destination.dart';
 import 'package:nm_flat/core/design/components/components.dart';
@@ -368,15 +369,17 @@ class ProviderList extends ConsumerWidget {
       ],
     );
 
+    final signInKinds = <String>[
+      if (CloudIds.has(CloudIds.googleServerClientId)) 'gdrive',
+      if (CloudIds.has(CloudIds.microsoftClientId)) 'onedrive',
+      if (CloudIds.has(CloudIds.dropboxAppKey)) 'dropbox',
+      if (CloudIds.has(CloudIds.pcloudClientId)) 'pcloud',
+    ];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        group(l.backupGroupSignIn, const [
-          'gdrive',
-          'onedrive',
-          'dropbox',
-          'pcloud',
-        ]),
+        if (signInKinds.isNotEmpty) group(l.backupGroupSignIn, signInKinds),
         group(l.backupGroupServer, const [
           'nextcloud',
           'webdav',

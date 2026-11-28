@@ -14,8 +14,6 @@ import 'package:nm_flat/core/design/components/components.dart';
 import 'package:nm_flat/core/nav/routes.dart';
 import 'package:nm_flat/core/providers.dart';
 import 'package:nm_flat/core/receipt/receipt_ocr_bridge.dart';
-import 'package:nm_flat/core/sms/sms_import_config.dart';
-import 'package:nm_flat/core/sms/sms_platform_bridge.dart';
 import 'package:nm_flat/core/sync/validator.dart';
 import 'package:nm_flat/core/time/clock.dart';
 import 'package:nm_flat/core/time/hlc.dart';
@@ -63,7 +61,6 @@ Future<({
   DevicePrefs prefs,
   MemorySecureStore secure,
   ChangeWriter changes,
-  SmsImportStore smsStore,
   FixedClock clock,
 })> _seedEnv(WidgetTester tester) async {
   tester.view.physicalSize = const Size(412, 2200);
@@ -99,14 +96,11 @@ Future<({
   }, homeId: 'NM-SCAN1');
 
   final secure = MemorySecureStore();
-  final smsStore = SmsImportStore(secure);
-  addTearDown(smsStore.dispose);
   return (
     db: db,
     prefs: prefs,
     secure: secure,
     changes: changes,
-    smsStore: smsStore,
     clock: clock,
   );
 }
@@ -118,7 +112,6 @@ Future<void> _pumpMoneyApp(
     DevicePrefs prefs,
     MemorySecureStore secure,
     ChangeWriter changes,
-    SmsImportStore smsStore,
     FixedClock clock,
   }) env,
   required ReceiptOcrBridge bridge,
@@ -130,10 +123,6 @@ Future<void> _pumpMoneyApp(
       secureStoreProvider.overrideWithValue(env.secure),
       clockProvider.overrideWithValue(env.clock),
       changesProvider.overrideWithValue(env.changes),
-      smsImportStoreProvider.overrideWithValue(env.smsStore),
-      smsPlatformBridgeProvider.overrideWithValue(
-        const UnsupportedSmsPlatformBridge(),
-      ),
       receiptOcrBridgeProvider.overrideWithValue(bridge),
     ],
   );

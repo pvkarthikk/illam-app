@@ -6,7 +6,6 @@
 
 <p align="left">
   <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/%7B%22id%22%3A%22io.github.pvkarthikk.illam%22%2C%22url%22%3A%22https%3A%2F%2Fgithub.com%2Fpvkarthikk%2Fillam-app%22%2C%22author%22%3A%22pvkarthikk%22%2C%22name%22%3A%22Illam%22%7D"><img src="assets/badges/badge_obtainium.png" alt="Get it on Obtainium" height="54"></a>
-  <a href="https://f-droid.org/packages/io.github.pvkarthikk.illam/"><img src="assets/badges/badge_fdroid.png" alt="Get it on F-Droid" height="54"></a>
   <a href="https://play.google.com/store/apps/details?id=io.github.pvkarthikk.illam"><img src="assets/badges/badge_google_play.png" alt="Get it on Google Play" height="54"></a>
 </p>
 
@@ -86,7 +85,7 @@ git tag v1.0.1
 git push origin v1.0.1
 ```
 
-The [Release workflow](.github/workflows/release.yml) takes the version from the tag (`v1.0.1` becomes version name `1.0.1` and version code `1000001`), so `pubspec.yaml` does not need a bump. It runs the tests, builds the `dev` flavor signed with the release key, and attaches `illam-v<version>.apk` to a new GitHub release. It needs these repository secrets: `KEYSTORE_BASE64` (the keystore file, base64-encoded), `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD`. Every release must be signed with the same keystore, otherwise installed copies cannot update.
+The [Release workflow](.github/workflows/release.yml) takes the version from the tag (`v1.0.1` becomes version name `1.0.1` and version code `1000001`), so `pubspec.yaml` does not need a bump. It runs `flutter analyze` and `flutter test`, builds split-per-ABI release APKs for Obtainium (with matching `versionCode` across ABIs) plus the Play Store `.aab` bundle, attaches the split APKs to the GitHub release, stores the `.aab` as a workflow artifact, and uploads to Google Play Console when `PLAY_SERVICE_ACCOUNT_JSON` is configured. See [Play Store Release Setup](docs/store/play-release-setup.md) for signing keys and required repository secrets.
 
 
 ---
