@@ -44,10 +44,11 @@ android {
         resValues = true
     }
 
-    // F-Droid forbids the Google-encrypted dependency metadata blob.
+    // Include encrypted dependency metadata in Play Store bundles (.aab) for Play SDK Index checks;
+    // keep Obtainium split APKs clean without the Google-encrypted dependency block.
     dependenciesInfo {
         includeInApk = false
-        includeInBundle = false
+        includeInBundle = true
     }
 
     packaging {
@@ -87,8 +88,7 @@ android {
 
     buildTypes {
         release {
-            // Without key.properties (e.g. F-Droid) the APK stays unsigned and
-            // the builder signs it.
+            // Without key.properties the release artifact stays unsigned.
             if (keystorePropertiesFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }

@@ -1,0 +1,3 @@
+• On-device Bill Scanner OCR powered by Google ML Kit Text Recognition
+• Faster QR pairing and Remote Sync scanning with ML Kit Barcode Scanning
+• Split-per-ABI APKs for smaller downloads, plus Tamil and Hindi UI and Android home-screen widgets

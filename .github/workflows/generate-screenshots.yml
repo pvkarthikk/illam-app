@@ -41,10 +41,27 @@ jobs:
           api-level: 34
           target: google_apis
           arch: x86_64
-          profile: pixel_6
+          profile: pixel_2
           disable-animations: true
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: flutter drive --driver=test_driver/integration_test.dart --target=integration_test/screenshot_test.dart --flavor dev --dart-define=DEMO_MODE=true --no-pub
+
+      - name: Validate Play Store screenshot dimensions & aspect ratio
+        run: |
+          python3 - <<'PY'
+          import glob, sys
+          from PIL import Image
+
+          files = sorted(glob.glob('screenshots/*.png'))
+          assert files, 'No screenshots generated'
+          for path in files:
+              with Image.open(path) as img:
+                  w, h = img.size
+                  lo, hi = min(w, h), max(w, h)
+                  print(f'{path}: {w}x{h}')
+                  assert 320 <= lo and hi <= 3840, f'{path} out of Play bounds: {w}x{h}'
+                  assert hi <= 2 * lo, f'{path} exceeds 2:1 aspect ratio: {w}x{h}'
+          PY
 
       - name: Upload Play Store screenshots
         uses: actions/upload-artifact@v4

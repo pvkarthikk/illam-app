@@ -11,12 +11,9 @@ import 'package:nm_flat/core/util/money.dart';
 import 'package:nm_flat/features/gmail_import/draft_review_sheet.dart';
 import 'package:nm_flat/features/gmail_import/gmail_import_controller.dart';
 import 'package:nm_flat/features/gmail_import/gmail_import_parts.dart';
-import 'package:nm_flat/features/sms_import/sms_draft_review_sheet.dart';
-import 'package:nm_flat/features/sms_import/sms_import_controller.dart';
-import 'package:nm_flat/features/sms_import/sms_import_parts.dart';
 import 'package:nm_flat/l10n/gen/app_localizations.dart';
 
-/// Displays unapproved Gmail invoice and SMS spend drafts on [MoneyScreen] in
+/// Displays unapproved Gmail invoice drafts on [MoneyScreen] in
 /// a collapsible, paginated list.
 ///
 /// Drafts remain excluded from household spend/budget totals until the user
@@ -38,29 +35,18 @@ class _DraftExpensesSectionState extends ConsumerState<DraftExpensesSection> {
   @override
   Widget build(BuildContext context) {
     final gmailDrafts = ref.watch(gmailDraftOrdersProvider);
-    final smsDrafts = ref.watch(smsDraftSpendsProvider);
-    final totalCount = gmailDrafts.length + smsDrafts.length;
+    final totalCount = gmailDrafts.length;
     if (totalCount == 0) return const SizedBox.shrink();
 
     final l10n = AppLocalizations.of(context);
     final c = context.nest;
     final gmailUi = ref.watch(gmailImportControllerProvider);
     final gmailCtrl = ref.read(gmailImportControllerProvider.notifier);
-    final smsUi = ref.watch(smsImportControllerProvider);
-    final smsCtrl = ref.read(smsImportControllerProvider.notifier);
     final snack = ref.read(snackbarProvider);
-    final openRoute = gmailDrafts.isNotEmpty
-        ? Routes.gmailImport
-        : Routes.smsImport;
 
     final visibleCount = _showAll
         ? totalCount
         : math.min(totalCount, _initialLimit);
-    final shownGmailCount = math.min(visibleCount, gmailDrafts.length);
-    final shownSmsCount = math.min(
-      visibleCount - shownGmailCount,
-      smsDrafts.length,
-    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -110,7 +96,7 @@ class _DraftExpensesSectionState extends ConsumerState<DraftExpensesSection> {
                 style: TextButton.styleFrom(
                   minimumSize: const Size(48, 48),
                 ),
-                onPressed: () => context.push(openRoute),
+                onPressed: () => context.push(Routes.gmailImport),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -147,7 +133,7 @@ class _DraftExpensesSectionState extends ConsumerState<DraftExpensesSection> {
                     style: NestText.small12.copyWith(color: c.ink2),
                   ),
                 ],
-                for (var i = 0; i < shownGmailCount; i++) ...[
+                for (var i = 0; i < visibleCount; i++) ...[
                   SizedBox(height: i == 0 ? 8 : 10),
                   GmailDraftCard(
                     draft: gmailDrafts[i],
@@ -166,26 +152,6 @@ class _DraftExpensesSectionState extends ConsumerState<DraftExpensesSection> {
                       );
                     },
                     onDiscard: () => gmailCtrl.discardDraft(gmailDrafts[i].id),
-                  ),
-                ],
-                for (var i = 0; i < shownSmsCount; i++) ...[
-                  SizedBox(height: (i == 0 && shownGmailCount == 0) ? 8 : 10),
-                  SmsDraftCard(
-                    draft: smsDrafts[i],
-                    accounting: smsUi.accountingDraftId == smsDrafts[i].id,
-                    onReview: () =>
-                        showSmsDraftReviewSheet(context, ref, smsDrafts[i]),
-                    onAccountIt: () async {
-                      final res = await smsCtrl.accountDraft(smsDrafts[i]);
-                      if (!context.mounted || res == null) return;
-                      snack.show(
-                        l10n.smsImportAccountedSnack(
-                          res.merchant,
-                          Money.formatPaise(res.amountPaise),
-                        ),
-                      );
-                    },
-                    onDiscard: () => smsCtrl.discardDraft(smsDrafts[i].id),
                   ),
                 ],
                 if (totalCount > _initialLimit) ...[
