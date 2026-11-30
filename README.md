@@ -47,7 +47,7 @@
 - **State Management & Routing:** Riverpod + `go_router`
 - **Database & Migrations:** Drift + SQLite (`SQLite3MultipleCiphers`) with versioned step-by-step schema migrations
 - **Security & Sync:** `cryptography`, `pointycastle`, `flutter_secure_storage`, mDNS (`bonsoir`), WorkManager background sync & backups
-- **Android Application ID:** `io.github.pvkarthikk.illam` (`dev` flavor) / `io.github.pvkarthikk.illam.peer2` (`peer2` flavor)
+- **Android Application ID:** `io.github.pvkarthikk.illam` (`direct` self-updating APK, `play` Play Store AAB, `dev` local dev) / `io.github.pvkarthikk.illam.peer2` (`peer2` dual-device sync testing)
 
 ---
 
@@ -72,7 +72,7 @@ flutter run --flavor peer2 -d <device-2>
 
 ## Install & Releases
 
-Signed APKs are published on the [GitHub Releases](https://github.com/pvkarthikk/illam-app/releases) page. To install and receive updates with [Obtainium](https://github.com/ImranR98/Obtainium), add this repository URL as an app source:
+Signed split-per-ABI APKs (built with the `direct` flavor) are published on the [GitHub Releases](https://github.com/pvkarthikk/illam-app/releases) page alongside `update-manifest.json`. Direct-install APKs check for updates automatically every 24 hours (and manually via **Profile → Check for updates**), verify the APK's SHA-256 checksum, and launch Android's installer without requiring Google Play or Obtainium. You can also track releases via [Obtainium](https://github.com/ImranR98/Obtainium) using:
 
 ```text
 https://github.com/pvkarthikk/illam-app
@@ -85,7 +85,7 @@ git tag v1.0.1
 git push origin v1.0.1
 ```
 
-The [Release workflow](.github/workflows/release.yml) takes the version from the tag (`v1.0.1` becomes version name `1.0.1` and version code `1000001`), so `pubspec.yaml` does not need a bump. It runs `flutter analyze` and `flutter test`, builds split-per-ABI release APKs for Obtainium (with matching `versionCode` across ABIs) plus the Play Store `.aab` bundle, attaches the split APKs to the GitHub release, stores the `.aab` as a workflow artifact, and uploads to Google Play Console when `PLAY_SERVICE_ACCOUNT_JSON` is configured. See [Play Store Release Setup](docs/store/play-release-setup.md) for signing keys and required repository secrets.
+The [Release workflow](.github/workflows/release.yml) takes the version from the tag (`v1.0.1` becomes version name `1.0.1` and version code `1000001`), so `pubspec.yaml` does not need a bump. It runs `flutter analyze` and `flutter test`, builds split-per-ABI `direct` APKs (with `--dart-define=SELF_UPDATE=true` and matching `versionCode` across ABIs) plus `update-manifest.json` for GitHub Releases, builds the clean `play` `.aab` bundle (with zero `REQUEST_INSTALL_PACKAGES` or self-update UI/code) as a workflow artifact, and uploads to Google Play Console when `PLAY_SERVICE_ACCOUNT_JSON` is configured. See [Play Store Release Setup](docs/store/play-release-setup.md) for signing keys and required repository secrets.
 
 
 ---

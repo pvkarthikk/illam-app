@@ -6678,4 +6678,83 @@ class AppLocalizationsHi extends AppLocalizations {
   String widgetMoneyBudgetOver(Object amount, Object budget) {
     return '$budget के बजट से $amount अधिक';
   }
+
+  @override
+  String get profileCheckUpdates => 'अपडेट जाँचें';
+
+  @override
+  String get updateSheetTitle => 'ऐप अपडेट';
+
+  @override
+  String get updateChecking => 'अपडेट जाँचे जा रहे हैं…';
+
+  @override
+  String updateUpToDate(Object version) {
+    return 'आप नवीनतम संस्करण पर हैं (v$version)।';
+  }
+
+  @override
+  String updateAvailableTitle(Object version) {
+    return 'इल्लम v$version उपलब्ध है';
+  }
+
+  @override
+  String updateSizeMb(Object mb) {
+    return 'डाउनलोड आकार: $mb MB';
+  }
+
+  @override
+  String get updateNowBtn => 'डाउनलोड और इंस्टॉल करें';
+
+  @override
+  String get updateLaterBtn => 'बाद में';
+
+  @override
+  String get updateSkipVersionBtn => 'यह संस्करण छोड़ें';
+
+  @override
+  String get updateCancelBtn => 'रद्द करें';
+
+  @override
+  String updateDownloading(Object pct) {
+    return 'अपडेट डाउनलोड हो रहा है… $pct%';
+  }
+
+  @override
+  String get updateVerifying => 'SHA-256 हस्ताक्षर सत्यापित हो रहा है…';
+
+  @override
+  String get updatePermissionTitle => 'एक बार की Android अनुमति';
+
+  @override
+  String get updatePermissionBody =>
+      'Android सेटिंग्स में इल्लम को ऐप अपडेट इंस्टॉल करने की अनुमति दें, फिर यहाँ लौटकर \'अभी इंस्टॉल करें\' दबाएँ।';
+
+  @override
+  String get updateOpenSettingsBtn => 'सेटिंग्स खोलें';
+
+  @override
+  String get updateInstallNowBtn => 'अभी इंस्टॉल करें';
+
+  @override
+  String get updateLaunchingInstaller => 'Android इंस्टॉलर खुल रहा है…';
+
+  @override
+  String get updateCheckAgainBtn => 'फिर से जाँचें';
+
+  @override
+  String get updateErrNetwork =>
+      'GitHub Releases से कनेक्ट नहीं हो सका। अपना इंटरनेट जांचें और फिर प्रयास करें।';
+
+  @override
+  String get updateErrChecksum =>
+      'डाउनलोड की गई फ़ाइल SHA-256 सत्यापन में विफल रही और हटा दी गई।';
+
+  @override
+  String get updateErrUnsupportedAbi =>
+      'इस फ़ोन के CPU आर्किटेक्चर के लिए कोई संगत APK नहीं मिला।';
+
+  @override
+  String get updateErrInstallFailed =>
+      'Android इंस्टॉलर शुरू नहीं हो सका। कृपया फिर प्रयास करें।';
 }

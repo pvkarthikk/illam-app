@@ -6661,4 +6661,83 @@ class AppLocalizationsEn extends AppLocalizations {
   String widgetMoneyBudgetOver(Object amount, Object budget) {
     return '$amount over $budget budget';
   }
+
+  @override
+  String get profileCheckUpdates => 'Check for updates';
+
+  @override
+  String get updateSheetTitle => 'App update';
+
+  @override
+  String get updateChecking => 'Checking for updates…';
+
+  @override
+  String updateUpToDate(Object version) {
+    return 'You’re up to date (v$version).';
+  }
+
+  @override
+  String updateAvailableTitle(Object version) {
+    return 'Illam v$version is available';
+  }
+
+  @override
+  String updateSizeMb(Object mb) {
+    return 'Download size: $mb MB';
+  }
+
+  @override
+  String get updateNowBtn => 'Download & install';
+
+  @override
+  String get updateLaterBtn => 'Later';
+
+  @override
+  String get updateSkipVersionBtn => 'Skip this version';
+
+  @override
+  String get updateCancelBtn => 'Cancel';
+
+  @override
+  String updateDownloading(Object pct) {
+    return 'Downloading update… $pct%';
+  }
+
+  @override
+  String get updateVerifying => 'Verifying SHA-256 signature…';
+
+  @override
+  String get updatePermissionTitle => 'One-time Android permission';
+
+  @override
+  String get updatePermissionBody =>
+      'Allow Illam to install app updates in Android settings, then return here and tap Install now.';
+
+  @override
+  String get updateOpenSettingsBtn => 'Open settings';
+
+  @override
+  String get updateInstallNowBtn => 'Install now';
+
+  @override
+  String get updateLaunchingInstaller => 'Opening Android installer…';
+
+  @override
+  String get updateCheckAgainBtn => 'Check again';
+
+  @override
+  String get updateErrNetwork =>
+      'Couldn’t reach GitHub Releases. Check your connection and try again.';
+
+  @override
+  String get updateErrChecksum =>
+      'Downloaded file failed SHA-256 verification and was deleted.';
+
+  @override
+  String get updateErrUnsupportedAbi =>
+      'No compatible APK found for this phone’s CPU architecture.';
+
+  @override
+  String get updateErrInstallFailed =>
+      'Couldn’t launch the Android installer. Please try again.';
 }

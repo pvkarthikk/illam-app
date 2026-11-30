@@ -8,6 +8,7 @@ import 'package:workmanager/workmanager.dart';
 
 import 'package:nm_flat/core/design/components/components.dart';
 import 'package:nm_flat/core/domain/app_locale.dart';
+import 'package:nm_flat/core/domain/app_update.dart';
 import 'package:nm_flat/core/domain/changelog.dart';
 import 'package:nm_flat/core/nav/router.dart';
 import 'package:nm_flat/core/nav/routes.dart';
@@ -19,10 +20,13 @@ import 'package:nm_flat/core/sync/control_store.dart';
 import 'package:nm_flat/core/sync/op_ignored_notifier.dart';
 import 'package:nm_flat/core/sync/remote/remote_sync_engine.dart';
 import 'package:nm_flat/core/sync/sync_engine.dart';
+import 'package:nm_flat/core/update/self_update_service.dart';
 import 'package:nm_flat/core/widgets/widget_actions.dart';
 import 'package:nm_flat/core/widgets/widget_bridge.dart';
 import 'package:nm_flat/features/account/appearance_controller.dart';
 import 'package:nm_flat/features/account/home_gone_dialog.dart';
+import 'package:nm_flat/features/account/update_controller.dart';
+import 'package:nm_flat/features/account/update_sheet.dart';
 import 'package:nm_flat/features/account/whats_new_sheet.dart';
 import 'package:nm_flat/features/tasks/tasks_controller.dart';
 import 'package:nm_flat/l10n/gen/app_localizations.dart';
@@ -55,39 +59,80 @@ class _NestAppState extends ConsumerState<NestApp> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       _schedulePlan();
-      unawaited(_checkChangelogOnUpdate());
+      unawaited(_startupHousekeeping());
     });
   }
 
-  Future<void> _checkChangelogOnUpdate() async {
-    if (_changelogChecked || !mounted) return;
+  Future<void> _startupHousekeeping() async {
+    final changelogShown = await _checkChangelogOnUpdate();
+    if (!mounted) return;
+    if (kSelfUpdateEnabled) {
+      unawaited(ref.read(selfUpdateServiceProvider).cleanupCachedApks());
+      if (!changelogShown) {
+        await _checkForAppUpdateSilently();
+      }
+    }
+  }
+
+  Future<bool> _checkChangelogOnUpdate() async {
+    if (_changelogChecked || !mounted) return false;
     _changelogChecked = true;
     try {
       final prefs = ref.read(prefsProvider);
       final version = (await ref.read(appVersionNameProvider.future)).trim();
-      if (!mounted || version.isEmpty) return;
+      if (!mounted || version.isEmpty) return false;
 
       if (prefs.currentHomeId == null) {
         if ((prefs.lastSeenChangelogVersion ?? '').isEmpty) {
           await prefs.setLastSeenChangelogVersion(version);
         }
-        return;
+        return false;
       }
-      if (_handlingTombstoneHomeId != null) return;
+      if (_handlingTombstoneHomeId != null) return false;
 
       final unseen = unseenReleaseNotes(
         currentVersion: version,
         lastSeenVersion: prefs.lastSeenChangelogVersion,
         hasCompletedOnboarding: true,
       );
-      if (unseen.isEmpty) return;
+      if (unseen.isEmpty) return false;
 
       final navCtx = rootNavigatorKey.currentContext;
-      if (navCtx == null || !navCtx.mounted) return;
+      if (navCtx == null || !navCtx.mounted) return false;
       await showWhatsNewSheet(navCtx, releases: unseen);
       await prefs.setLastSeenChangelogVersion(version);
+      return true;
     } on Object {
       // Ignore missing PackageInfo channel or disposed provider in headless tests.
+      return false;
+    }
+  }
+
+  Future<void> _checkForAppUpdateSilently() async {
+    if (!mounted) return;
+    try {
+      final prefs = ref.read(prefsProvider);
+      if (prefs.currentHomeId == null || _handlingTombstoneHomeId != null) {
+        return;
+      }
+      final nowMs = ref.read(clockProvider).nowMs;
+      if (!shouldAutoCheckUpdate(
+        nowMs: nowMs,
+        lastCheckAtMs: prefs.lastUpdateCheckAt,
+      )) {
+        return;
+      }
+      await ref
+          .read(updateControllerProvider.notifier)
+          .checkForUpdate(silent: true);
+      if (!mounted) return;
+      final ui = ref.read(updateControllerProvider);
+      if (ui.status != UpdateStatus.available) return;
+      final navCtx = rootNavigatorKey.currentContext;
+      if (navCtx == null || !navCtx.mounted) return;
+      await showAppUpdateSheet(navCtx, ref);
+    } on Object {
+      // Ignore transient startup update check failures.
     }
   }
 

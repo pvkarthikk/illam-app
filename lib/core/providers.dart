@@ -54,6 +54,8 @@ import 'package:nm_flat/core/gmail/gmail_rest_client.dart';
 import 'package:nm_flat/core/gmail/pdf_text_extractor.dart';
 import 'package:nm_flat/core/nav/routes.dart';
 import 'package:nm_flat/core/receipt/receipt_ocr_bridge.dart';
+import 'package:nm_flat/core/update/self_update_bridge.dart';
+import 'package:nm_flat/core/update/self_update_service.dart';
 import 'package:nm_flat/core/sync/control_store.dart';
 import 'package:nm_flat/core/sync/incoming.dart';
 import 'package:nm_flat/core/sync/key_rotation.dart';
@@ -970,3 +972,11 @@ final backupHealthProvider = StreamProvider<bh.BackupHealth>((ref) {
         ),
       );
 });
+
+final selfUpdateBridgeProvider = Provider<SelfUpdateBridge>(
+  (ref) => const MethodChannelSelfUpdateBridge(),
+);
+
+final selfUpdateServiceProvider = Provider<SelfUpdateService>(
+  (ref) => SelfUpdateService(bridge: ref.watch(selfUpdateBridgeProvider)),
+);

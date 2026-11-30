@@ -117,6 +117,16 @@ class DevicePrefs {
   Future<void> setLastSeenChangelogVersion(String version) =>
       setText('lastSeenChangelogVersion', version);
 
+  int get lastUpdateCheckAt => _s.getInt('lastUpdateCheckAt') ?? 0;
+
+  Future<void> setLastUpdateCheckAt(int v) =>
+      _s.setInt('lastUpdateCheckAt', v);
+
+  String? get skippedUpdateVersion => getText('skippedUpdateVersion');
+
+  Future<void> setSkippedUpdateVersion(String? v) =>
+      setText('skippedUpdateVersion', v);
+
   bool get notifArrival => getFlag('notifArrival', fallback: true);
   bool get notifDigest => getFlag('notifDigest', fallback: true);
   bool get notifBillDue => getFlag('notifBillDue', fallback: true);

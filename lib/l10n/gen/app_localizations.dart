@@ -10652,6 +10652,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount} over {budget} budget'**
   String widgetMoneyBudgetOver(Object amount, Object budget);
+
+  /// No description provided for @profileCheckUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get profileCheckUpdates;
+
+  /// No description provided for @updateSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'App update'**
+  String get updateSheetTitle;
+
+  /// No description provided for @updateChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking for updates…'**
+  String get updateChecking;
+
+  /// No description provided for @updateUpToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'You’re up to date (v{version}).'**
+  String updateUpToDate(Object version);
+
+  /// No description provided for @updateAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Illam v{version} is available'**
+  String updateAvailableTitle(Object version);
+
+  /// No description provided for @updateSizeMb.
+  ///
+  /// In en, this message translates to:
+  /// **'Download size: {mb} MB'**
+  String updateSizeMb(Object mb);
+
+  /// No description provided for @updateNowBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Download & install'**
+  String get updateNowBtn;
+
+  /// No description provided for @updateLaterBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get updateLaterBtn;
+
+  /// No description provided for @updateSkipVersionBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip this version'**
+  String get updateSkipVersionBtn;
+
+  /// No description provided for @updateCancelBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get updateCancelBtn;
+
+  /// No description provided for @updateDownloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading update… {pct}%'**
+  String updateDownloading(Object pct);
+
+  /// No description provided for @updateVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying SHA-256 signature…'**
+  String get updateVerifying;
+
+  /// No description provided for @updatePermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time Android permission'**
+  String get updatePermissionTitle;
+
+  /// No description provided for @updatePermissionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow Illam to install app updates in Android settings, then return here and tap Install now.'**
+  String get updatePermissionBody;
+
+  /// No description provided for @updateOpenSettingsBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get updateOpenSettingsBtn;
+
+  /// No description provided for @updateInstallNowBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Install now'**
+  String get updateInstallNowBtn;
+
+  /// No description provided for @updateLaunchingInstaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Android installer…'**
+  String get updateLaunchingInstaller;
+
+  /// No description provided for @updateCheckAgainBtn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get updateCheckAgainBtn;
+
+  /// No description provided for @updateErrNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t reach GitHub Releases. Check your connection and try again.'**
+  String get updateErrNetwork;
+
+  /// No description provided for @updateErrChecksum.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded file failed SHA-256 verification and was deleted.'**
+  String get updateErrChecksum;
+
+  /// No description provided for @updateErrUnsupportedAbi.
+  ///
+  /// In en, this message translates to:
+  /// **'No compatible APK found for this phone’s CPU architecture.'**
+  String get updateErrUnsupportedAbi;
+
+  /// No description provided for @updateErrInstallFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t launch the Android installer. Please try again.'**
+  String get updateErrInstallFailed;
 }
 
 class _AppLocalizationsDelegate

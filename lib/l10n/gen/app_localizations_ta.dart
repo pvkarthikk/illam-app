@@ -6732,4 +6732,83 @@ class AppLocalizationsTa extends AppLocalizations {
   String widgetMoneyBudgetOver(Object amount, Object budget) {
     return '$budget பட்ஜெட்டை விட $amount அதிகம்';
   }
+
+  @override
+  String get profileCheckUpdates => 'புதுப்பிப்புகளைச் சரிபார்';
+
+  @override
+  String get updateSheetTitle => 'செயலி புதுப்பிப்பு';
+
+  @override
+  String get updateChecking => 'புதுப்பிப்புகள் சரிபார்க்கப்படுகின்றன…';
+
+  @override
+  String updateUpToDate(Object version) {
+    return 'நீங்கள் சமீபத்திய பதிப்பில் உள்ளீர்கள் (v$version).';
+  }
+
+  @override
+  String updateAvailableTitle(Object version) {
+    return 'இல்லம் v$version கிடைக்கிறது';
+  }
+
+  @override
+  String updateSizeMb(Object mb) {
+    return 'பதிவிறக்க அளவு: $mb MB';
+  }
+
+  @override
+  String get updateNowBtn => 'பதிவிறக்கி நிறுவு';
+
+  @override
+  String get updateLaterBtn => 'பிறகு';
+
+  @override
+  String get updateSkipVersionBtn => 'இந்தப் பதிப்பைத் தவிர்';
+
+  @override
+  String get updateCancelBtn => 'ரத்து';
+
+  @override
+  String updateDownloading(Object pct) {
+    return 'புதுப்பிப்பு பதிவிறக்கப்படுகிறது… $pct%';
+  }
+
+  @override
+  String get updateVerifying => 'SHA-256 கையொப்பம் சரிபார்க்கப்படுகிறது…';
+
+  @override
+  String get updatePermissionTitle => 'ஒருமுறை Android அனுமதி';
+
+  @override
+  String get updatePermissionBody =>
+      'Android அமைப்புகளில் இல்லம் செயலி புதுப்பிப்புகளை நிறுவ அனுமதித்து, மீண்டும் இங்கே வந்து \'இப்போதே நிறுவு\' என்பதைத் தட்டவும்.';
+
+  @override
+  String get updateOpenSettingsBtn => 'அமைப்புகளைத் திற';
+
+  @override
+  String get updateInstallNowBtn => 'இப்போதே நிறுவு';
+
+  @override
+  String get updateLaunchingInstaller => 'Android நிறுவி திறக்கப்படுகிறது…';
+
+  @override
+  String get updateCheckAgainBtn => 'மீண்டும் சரிபார்';
+
+  @override
+  String get updateErrNetwork =>
+      'GitHub Releases-ஐத் தொடர்புகொள்ள முடியவில்லை. இணைய இணைப்பைச் சரிபார்த்து மீண்டும் முயலவும்.';
+
+  @override
+  String get updateErrChecksum =>
+      'பதிவிறக்கப்பட்ட கோப்பு SHA-256 சரிபார்ப்பில் தோல்வியடைந்து நீக்கப்பட்டது.';
+
+  @override
+  String get updateErrUnsupportedAbi =>
+      'இந்த தொலைபேசியின் CPU கட்டமைப்பிற்குப் பொருத்தமான APK இல்லை.';
+
+  @override
+  String get updateErrInstallFailed =>
+      'Android நிறுவியைத் திறக்க முடியவில்லை. மீண்டும் முயலவும்.';
 }

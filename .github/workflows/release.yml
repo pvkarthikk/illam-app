@@ -62,7 +62,7 @@ jobs:
           echo "name=$major.$minor.$patch" >> "$GITHUB_OUTPUT"
           echo "code=$(( major * 1000000 + minor * 1000 + patch ))" >> "$GITHUB_OUTPUT"
 
-      - name: Restore Obtainium signing key
+      - name: Restore direct signing key
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -106,26 +106,27 @@ jobs:
       - name: Run tests
         run: flutter test
 
-      - name: Build Obtainium split APKs (release)
+      - name: Build direct self-updating split APKs (release)
         env:
           BUILD_NAME: ${{ steps.version.outputs.name }}
           BUILD_NUMBER: ${{ steps.version.outputs.code }}
         run: |
           for attempt in 1 2 3; do
-            if flutter build apk --release --flavor dev --split-per-abi \
+            if flutter build apk --release --flavor direct --split-per-abi \
+                --dart-define=SELF_UPDATE=true \
                 -Pforce-version-code-ignoring-abi=true \
                 --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER"; then
               exit 0
             fi
             if [ "$attempt" -lt 3 ]; then
               delay=$((attempt * 15))
-              echo "::warning::Split APK build attempt $attempt failed; retrying in ${delay}s..."
+              echo "::warning::Direct split APK build attempt $attempt failed; retrying in ${delay}s..."
               sleep "$delay"
             fi
           done
           exit 1
 
-      - name: Verify Obtainium split APK versionCode & permissions
+      - name: Verify direct split APK versionCode & permissions
         env:
           BUILD_NUMBER: ${{ steps.version.outputs.code }}
         run: |
@@ -136,13 +137,17 @@ jobs:
             exit 1
           fi
           for apk in \
-            build/app/outputs/flutter-apk/app-arm64-v8a-dev-release.apk \
-            build/app/outputs/flutter-apk/app-armeabi-v7a-dev-release.apk \
-            build/app/outputs/flutter-apk/app-x86_64-dev-release.apk; do
+            build/app/outputs/flutter-apk/app-arm64-v8a-direct-release.apk \
+            build/app/outputs/flutter-apk/app-armeabi-v7a-direct-release.apk \
+            build/app/outputs/flutter-apk/app-x86_64-direct-release.apk; do
             badging=$("$aapt2" dump badging "$apk")
             echo "$apk -> $(echo "$badging" | head -n 1)"
             if ! echo "$badging" | grep -q "versionCode='$BUILD_NUMBER'"; then
               echo "::error::Expected versionCode='$BUILD_NUMBER' in $apk"
+              exit 1
+            fi
+            if ! echo "$badging" | grep -q "REQUEST_INSTALL_PACKAGES"; then
+              echo "::error::Expected REQUEST_INSTALL_PACKAGES in direct APK $apk"
               exit 1
             fi
             if echo "$badging" | grep -qE "READ_SMS|RECEIVE_SMS"; then
@@ -150,6 +155,53 @@ jobs:
               exit 1
             fi
           done
+
+      - name: Stage direct split APKs & generate update-manifest.json
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+          BUILD_NAME: ${{ steps.version.outputs.name }}
+          BUILD_NUMBER: ${{ steps.version.outputs.code }}
+        run: |
+          mkdir -p release-artifacts
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-direct-release.apk "release-artifacts/illam-${RELEASE_TAG}-arm64-v8a.apk"
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-direct-release.apk "release-artifacts/illam-${RELEASE_TAG}-armeabi-v7a.apk"
+          cp build/app/outputs/flutter-apk/app-x86_64-direct-release.apk "release-artifacts/illam-${RELEASE_TAG}-x86_64.apk"
+          python3 - <<'PY'
+          import datetime, hashlib, json, os
+          from pathlib import Path
+
+          tag = os.environ['RELEASE_TAG']
+          version = os.environ['BUILD_NAME']
+          code = int(os.environ['BUILD_NUMBER'])
+          changelog = Path(f'fastlane/metadata/android/en-US/changelogs/{code}.txt')
+          notes = changelog.read_text(encoding='utf-8').strip() if changelog.exists() else f'Illam {version}'
+
+          apks = {}
+          for abi in ('arm64-v8a', 'armeabi-v7a', 'x86_64'):
+              filename = f'illam-{tag}-{abi}.apk'
+              path = Path('release-artifacts') / filename
+              h = hashlib.sha256()
+              with path.open('rb') as f:
+                  for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                      h.update(chunk)
+              apks[abi] = {
+                  'url': f'https://github.com/pvkarthikk/illam-app/releases/download/{tag}/{filename}',
+                  'sha256': h.hexdigest(),
+                  'sizeBytes': path.stat().st_size,
+              }
+
+          manifest = {
+              'version': version,
+              'versionCode': code,
+              'publishedAt': datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+              'notes': notes,
+              'apks': apks,
+          }
+          Path('release-artifacts/update-manifest.json').write_text(
+              json.dumps(manifest, indent=2) + '\n',
+              encoding='utf-8',
+          )
+          PY
 
       - name: Configure Play Store upload key (optional override)
         env:
@@ -190,27 +242,27 @@ jobs:
           BUILD_NUMBER: ${{ steps.version.outputs.code }}
         run: |
           for attempt in 1 2 3; do
-            if flutter build appbundle --release --flavor dev \
+            if flutter build appbundle --release --flavor play \
                 --build-name="$BUILD_NAME" --build-number="$BUILD_NUMBER"; then
               exit 0
             fi
             if [ "$attempt" -lt 3 ]; then
               delay=$((attempt * 15))
-              echo "::warning::AAB build attempt $attempt failed; retrying in ${delay}s..."
+              echo "::warning::Play AAB build attempt $attempt failed; retrying in ${delay}s..."
               sleep "$delay"
             fi
           done
           exit 1
 
-      - name: Verify merged manifest policy compliance
+      - name: Verify Play AAB merged manifest policy compliance
         run: |
-          manifest="build/app/intermediates/merged_manifests/devRelease/processDevReleaseManifest/AndroidManifest.xml"
+          manifest="build/app/intermediates/merged_manifests/playRelease/processPlayReleaseManifest/AndroidManifest.xml"
           if [ ! -f "$manifest" ]; then
             echo "::error::Merged manifest missing at $manifest"
             exit 1
           fi
-          if grep -E "READ_SMS|RECEIVE_SMS|SmsReceiver|android\.hardware\.telephony" "$manifest"; then
-            echo "::error::Forbidden SMS permission/receiver/feature found in merged manifest"
+          if grep -E "READ_SMS|RECEIVE_SMS|SmsReceiver|android\.hardware\.telephony|REQUEST_INSTALL_PACKAGES|UpdateFileProvider" "$manifest"; then
+            echo "::error::Forbidden SMS or self-update permission/component found in playRelease manifest"
             exit 1
           fi
 
@@ -219,7 +271,7 @@ jobs:
           RELEASE_TAG: ${{ steps.version.outputs.tag }}
         run: |
           mkdir -p release-artifacts
-          cp build/app/outputs/bundle/devRelease/app-dev-release.aab "release-artifacts/illam-${RELEASE_TAG}.aab"
+          cp build/app/outputs/bundle/playRelease/app-play-release.aab "release-artifacts/illam-${RELEASE_TAG}.aab"
 
       - name: Upload Play Store AAB workflow artifact
         uses: actions/upload-artifact@v4
@@ -229,22 +281,20 @@ jobs:
           retention-days: 30
           if-no-files-found: error
 
-      - name: Publish GitHub release (Obtainium split APKs)
+      - name: Publish GitHub release (direct split APKs + update manifest)
         if: github.event_name == 'push' || inputs.publish_github_release
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ steps.version.outputs.tag }}
         run: |
-          arm64="illam-${RELEASE_TAG}-arm64-v8a.apk"
-          arm32="illam-${RELEASE_TAG}-armeabi-v7a.apk"
-          x64="illam-${RELEASE_TAG}-x86_64.apk"
-          mv build/app/outputs/flutter-apk/app-arm64-v8a-dev-release.apk "$arm64"
-          mv build/app/outputs/flutter-apk/app-armeabi-v7a-dev-release.apk "$arm32"
-          mv build/app/outputs/flutter-apk/app-x86_64-dev-release.apk "$x64"
+          arm64="release-artifacts/illam-${RELEASE_TAG}-arm64-v8a.apk"
+          arm32="release-artifacts/illam-${RELEASE_TAG}-armeabi-v7a.apk"
+          x64="release-artifacts/illam-${RELEASE_TAG}-x86_64.apk"
+          manifest="release-artifacts/update-manifest.json"
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
-            gh release upload "$RELEASE_TAG" "$arm64" "$arm32" "$x64" --clobber
+            gh release upload "$RELEASE_TAG" "$arm64" "$arm32" "$x64" "$manifest" --clobber
           else
-            gh release create "$RELEASE_TAG" "$arm64" "$arm32" "$x64" --generate-notes
+            gh release create "$RELEASE_TAG" "$arm64" "$arm32" "$x64" "$manifest" --generate-notes
           fi
 
       - name: Prepare Play Store release notes & service account
@@ -301,7 +351,7 @@ jobs:
           track: ${{ steps.play_config.outputs.track }}
           status: completed
           whatsNewDirectory: whatsnew
-          mappingFile: build/app/outputs/mapping/devRelease/mapping.txt
+          mappingFile: build/app/outputs/mapping/playRelease/mapping.txt
 
       - name: Upload to Google Play (staged rollout)
         if: steps.play_config.outputs.configured == 'true' && steps.play_config.outputs.staged == 'true'
@@ -314,7 +364,7 @@ jobs:
           status: inProgress
           userFraction: ${{ inputs.rollout_fraction }}
           whatsNewDirectory: whatsnew
-          mappingFile: build/app/outputs/mapping/devRelease/mapping.txt
+          mappingFile: build/app/outputs/mapping/playRelease/mapping.txt
 
       - name: Notice when Play upload is not configured
         if: steps.play_config.outputs.configured != 'true'

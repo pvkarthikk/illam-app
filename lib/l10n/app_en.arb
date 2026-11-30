@@ -4587,5 +4587,47 @@
       "amount": {},
       "budget": {}
     }
-  }
+  },
+  "profileCheckUpdates": "Check for updates",
+  "updateSheetTitle": "App update",
+  "updateChecking": "Checking for updates…",
+  "updateUpToDate": "You’re up to date (v{version}).",
+  "@updateUpToDate": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "updateAvailableTitle": "Illam v{version} is available",
+  "@updateAvailableTitle": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "updateSizeMb": "Download size: {mb} MB",
+  "@updateSizeMb": {
+    "placeholders": {
+      "mb": {}
+    }
+  },
+  "updateNowBtn": "Download & install",
+  "updateLaterBtn": "Later",
+  "updateSkipVersionBtn": "Skip this version",
+  "updateCancelBtn": "Cancel",
+  "updateDownloading": "Downloading update… {pct}%",
+  "@updateDownloading": {
+    "placeholders": {
+      "pct": {}
+    }
+  },
+  "updateVerifying": "Verifying SHA-256 signature…",
+  "updatePermissionTitle": "One-time Android permission",
+  "updatePermissionBody": "Allow Illam to install app updates in Android settings, then return here and tap Install now.",
+  "updateOpenSettingsBtn": "Open settings",
+  "updateInstallNowBtn": "Install now",
+  "updateLaunchingInstaller": "Opening Android installer…",
+  "updateCheckAgainBtn": "Check again",
+  "updateErrNetwork": "Couldn’t reach GitHub Releases. Check your connection and try again.",
+  "updateErrChecksum": "Downloaded file failed SHA-256 verification and was deleted.",
+  "updateErrUnsupportedAbi": "No compatible APK found for this phone’s CPU architecture.",
+  "updateErrInstallFailed": "Couldn’t launch the Android installer. Please try again."
 }

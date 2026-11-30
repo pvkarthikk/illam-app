@@ -19,7 +19,9 @@ import 'package:nm_flat/core/notify/background_tasks.dart';
 import 'package:nm_flat/core/notify/notification_permission.dart';
 import 'package:nm_flat/core/notify/notifications.dart';
 import 'package:nm_flat/core/providers.dart';
+import 'package:nm_flat/core/update/self_update_service.dart';
 import 'package:nm_flat/features/account/appearance_controller.dart';
+import 'package:nm_flat/features/account/update_sheet.dart';
 import 'package:nm_flat/features/account/whats_new_sheet.dart';
 import 'package:nm_flat/features/backup/backup_controller.dart';
 import 'package:nm_flat/features/backup/backup_texts.dart';
@@ -515,7 +517,12 @@ class ProfileOnThisPhoneSection extends ConsumerWidget {
 }
 
 class ProfileFooter extends ConsumerWidget {
-  const ProfileFooter({super.key});
+  const ProfileFooter({
+    super.key,
+    this.selfUpdateEnabled = kSelfUpdateEnabled,
+  });
+
+  final bool selfUpdateEnabled;
 
   Future<void> _openUrl(String url) =>
       launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
@@ -564,6 +571,18 @@ class ProfileFooter extends ConsumerWidget {
                     isHistory: true,
                   ),
                 ),
+                if (selfUpdateEnabled) ...[
+                  Divider(height: 1, color: c.line),
+                  SettingsRow(
+                    label: l10n.profileCheckUpdates,
+                    value: '',
+                    onTap: () => showAppUpdateSheet(
+                      context,
+                      ref,
+                      triggerCheck: true,
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

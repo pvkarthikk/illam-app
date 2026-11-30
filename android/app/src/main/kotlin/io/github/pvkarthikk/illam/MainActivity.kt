@@ -5,6 +5,7 @@ import android.os.Bundle
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.github.pvkarthikk.illam.receipt.ReceiptOcrChannel
+import io.github.pvkarthikk.illam.update.SelfUpdateBridge
 import io.github.pvkarthikk.illam.widget.WidgetBridge
 
 class MainActivity : FlutterActivity() {
@@ -24,9 +25,11 @@ class MainActivity : FlutterActivity() {
         WidgetBridge.attachForeground(this, flutterEngine)
         PdfTextChannel.attach(this, flutterEngine)
         ReceiptOcrChannel.attach(this, flutterEngine)
+        SelfUpdateBridge.attach(this, flutterEngine)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        SelfUpdateBridge.detach()
         ReceiptOcrChannel.detach()
         PdfTextChannel.detach()
         WidgetBridge.detachForeground()

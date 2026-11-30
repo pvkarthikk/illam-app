@@ -75,6 +75,16 @@ android {
             resValue("string", "app_name", "Illam · P2")
             manifestPlaceholders["appAuthRedirectScheme"] = "io.github.pvkarthikk.illam.peer2"
         }
+        create("direct") {
+            dimension = "copy"
+            resValue("string", "app_name", "Illam")
+            manifestPlaceholders["appAuthRedirectScheme"] = "io.github.pvkarthikk.illam"
+        }
+        create("play") {
+            dimension = "copy"
+            resValue("string", "app_name", "Illam")
+            manifestPlaceholders["appAuthRedirectScheme"] = "io.github.pvkarthikk.illam"
+        }
     }
 
     signingConfigs {

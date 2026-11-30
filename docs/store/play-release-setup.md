@@ -1,6 +1,6 @@
 # Google Play Store Setup & Release Guide — Illam
 
-This checklist covers the one-time Play Console setup so tags (`vX.Y.Z`) and manual `Release` workflow runs publish split APKs to Obtainium (GitHub Releases) and `.aab` bundles to Google Play automatically while keeping the **same APK signature across both channels**.
+This checklist covers the one-time Play Console setup so tags (`vX.Y.Z`) and manual `Release` workflow runs publish self-updating `direct` split APKs (+ `update-manifest.json`) to GitHub Releases / Obtainium and clean `play` `.aab` bundles (without `REQUEST_INSTALL_PACKAGES` or in-app APK update code) to Google Play automatically while keeping the **same APK signature across both channels**.
 
 ---
 
@@ -57,7 +57,7 @@ Configure these under **GitHub → Settings → Secrets and variables → Action
 
 | Secret | Required | Purpose |
 |---|---|---|
-| `KEYSTORE_BASE64` | Yes | Base64 of `release.jks` (used for Obtainium split APKs, and fallback for `.aab` if upload key secrets are unset) |
+| `KEYSTORE_BASE64` | Yes | Base64 of `release.jks` (used for `direct` self-updating split APKs, and fallback for `play` `.aab` if upload key secrets are unset) |
 | `KEYSTORE_PASSWORD` | Yes | Keystore password for `release.jks` |
 | `KEY_ALIAS` | Yes | Key alias inside `release.jks` |
 | `KEY_PASSWORD` | Yes | Key password inside `release.jks` |
@@ -67,7 +67,7 @@ Configure these under **GitHub → Settings → Secrets and variables → Action
 | `PLAY_UPLOAD_KEY_PASSWORD` | Optional | Key password inside `play-upload.jks` |
 | `PLAY_SERVICE_ACCOUNT_JSON` | For automated Play upload | Full JSON contents of the Google Play service account key |
 
-> When `PLAY_SERVICE_ACCOUNT_JSON` is not yet configured, `.github/workflows/release.yml` still builds the `.aab`, runs the manifest SMS guardrail, and uploads `illam-vX.Y.Z-play-aab` as a GitHub Actions workflow artifact while skipping the Play API upload.
+> When `PLAY_SERVICE_ACCOUNT_JSON` is not yet configured, `.github/workflows/release.yml` still builds the `play` `.aab`, enforces the Play policy manifest check (zero SMS and zero `REQUEST_INSTALL_PACKAGES` / `UpdateFileProvider`), and uploads `illam-vX.Y.Z-play-aab` as a GitHub Actions workflow artifact while skipping the Play API upload.
 
 ---
 

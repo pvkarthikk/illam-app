@@ -1,0 +1,3 @@
+• Streamlined backup setup to show only configured cloud and self-hosted destinations
+• Improved release build packaging and stability across all supported Android devices
+• Continued offline-first privacy with English, Tamil (தமிழ்), and Hindi (हिन्दी) UI

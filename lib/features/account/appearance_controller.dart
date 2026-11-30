@@ -62,6 +62,11 @@ final appVersionNameProvider = FutureProvider<String>((ref) async {
   return info.version;
 });
 
+final appBuildNumberProvider = FutureProvider<int>((ref) async {
+  final info = await PackageInfo.fromPlatform();
+  return int.tryParse(info.buildNumber) ?? 0;
+});
+
 final myFingerprintProvider = FutureProvider<String>((ref) async {
   final keys = await ref.watch(deviceKeysProvider.future);
   return keys.fingerprint;
