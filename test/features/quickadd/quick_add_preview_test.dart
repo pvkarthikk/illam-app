@@ -29,7 +29,7 @@ void main() {
         rules: const {},
         usualMap: const {'milk': 'blinkit'},
       ),
-      'Grocery · Milk 2 L → Blinkit (usual)',
+      'Shopping · Milk 2 L → Blinkit (usual)',
     );
   });
 }

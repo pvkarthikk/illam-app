@@ -33,8 +33,8 @@ void main() {
       nameKey: 'bedsheet',
       usualByKey: const {'bedsheet': 'meesho'},
     );
-    expect(c4.channel, 'zepto');
-    expect(c4.learned, isFalse);
+    expect(c4.channel, 'meesho');
+    expect(c4.learned, isTrue);
 
     final c5 = usualStore(
       list: 'grocery',
@@ -43,5 +43,31 @@ void main() {
     );
     expect(c5.channel, 'zepto');
     expect(c5.learned, isTrue);
+
+    final c6 = usualStore(
+      list: 'grocery',
+      nameKey: 'kurta',
+      usualByKey: const {'kurta': 'myntra'},
+    );
+    expect(c6.channel, 'myntra');
+    expect(c6.learned, isTrue);
+
+    final c7 = usualStore(
+      list: 'grocery',
+      nameKey: 'rice',
+      usualByKey: const {'rice': 'dmart'},
+      lastChosen: 'instamart',
+    );
+    expect(c7.channel, 'dmart');
+    expect(c7.learned, isTrue);
+
+    final c8 = usualStore(
+      list: 'grocery',
+      nameKey: 'mystery item',
+      usualByKey: const {'mystery item': 'unknown_store'},
+      lastChosen: 'jiomart',
+    );
+    expect(c8.channel, 'jiomart');
+    expect(c8.learned, isFalse);
   });
 }

@@ -2,7 +2,7 @@
   "@@locale": "en",
   "appName": "Illam",
   "tabToday": "Today",
-  "tabLists": "Lists",
+  "tabLists": "Shopping",
   "tabTasks": "Tasks",
   "tabMeals": "Meals",
   "tabMoney": "Money",
@@ -866,24 +866,32 @@
   },
   "listsChannelZepto": "Zepto",
   "listsChannelBlinkit": "Blinkit",
+  "listsChannelInstamart": "Swiggy Instamart",
   "listsChannelBigbasket": "BigBasket",
+  "listsChannelJiomart": "JioMart",
+  "listsChannelDmart": "DMart Ready",
   "listsChannelAmazon": "Amazon",
   "listsChannelFlipkart": "Flipkart",
   "listsChannelMeesho": "Meesho",
+  "listsChannelMyntra": "Myntra",
   "listsChannelOffline": "Offline",
   "listsEtaZepto": "~10 min",
   "listsEtaBlinkit": "~10 min",
+  "listsEtaInstamart": "~10 min",
   "listsEtaBigbasket": "Tomorrow 7–9 AM",
+  "listsEtaJiomart": "Same / next day",
+  "listsEtaDmart": "Next day",
   "listsEtaAmazon": "1–2 days",
   "listsEtaFlipkart": "2–3 days",
   "listsEtaMeesho": "4–6 days",
+  "listsEtaMyntra": "2–4 days",
   "listsEtaOffline": "Local store / D-Mart",
   "listsEyebrow": "BUY",
-  "listsTitle": "Lists",
+  "listsTitle": "Shopping",
   "listsStoreMode": "Store mode",
   "listsGrocery": "Grocery",
   "listsShopping": "Shopping",
-  "listsPlaceholderGrocery": "Add “Milk 2L”, “Onions 1kg”…",
+  "listsPlaceholderGrocery": "Add “Milk 2L”, “Onions 1kg”, “Charger”…",
   "listsPlaceholderShopping": "Add “Phone charger”…",
   "listsStoreButton": "Buy from {store}. Change",
   "@listsStoreButton": {
@@ -980,7 +988,7 @@
       }
     }
   },
-  "listsItemLead": "{qty} · {category} · on {list, select, grocery{grocery} other{shopping}} list",
+  "listsItemLead": "{qty} · {category} · on {list, select, grocery{shopping} other{shopping}} list",
   "@listsItemLead": {
     "placeholders": {
       "qty": {},
@@ -1023,7 +1031,7 @@
     }
   },
   "todayReadyToOrder": "Ready to order",
-  "todayListsLink": "Lists",
+  "todayListsLink": "Shopping",
   "todayPillCount": "{n, plural, =1{1 item} other{{n} items}}",
   "@todayPillCount": {
     "placeholders": {

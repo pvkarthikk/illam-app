@@ -1,0 +1,3 @@
+• Merged Grocery and Shopping into one unified Shopping list and renamed the Lists tab to Shopping
+• Added Swiggy Instamart, JioMart, DMart Ready, and Myntra alongside existing stores (11 channels total)
+• Streamlined Quick Add to Shopping, To-do, and Spend, and improved item sheet store chip wrapping

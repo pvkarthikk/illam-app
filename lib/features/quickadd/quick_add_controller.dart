@@ -15,7 +15,6 @@ import 'package:nm_flat/core/providers.dart';
 import 'package:nm_flat/core/time/dates.dart';
 import 'package:nm_flat/core/ui/formatters.dart';
 import 'package:nm_flat/core/util/money.dart';
-import 'package:nm_flat/features/lists/lists_controller.dart';
 import 'package:nm_flat/features/lists/lists_text.dart';
 import 'package:nm_flat/l10n/gen/app_localizations.dart';
 
@@ -24,7 +23,7 @@ enum QaOutcome { added, stayOpen }
 class QuickAddState {
   const QuickAddState({
     this.text = '',
-    this.type = QaType.grocery,
+    this.type = QaType.shopping,
     this.locked = false,
     this.dup,
     this.dupConfirmed = false,
@@ -93,10 +92,8 @@ String quickAddPreview(
       );
     case QaType.grocery:
     case QaType.shopping:
-      final list = s.type == QaType.shopping ? 'shopping' : 'grocery';
-      final typeLabel = s.type == QaType.shopping
-          ? l10n.qaShopping
-          : l10n.qaGrocery;
+      const list = 'grocery';
+      final typeLabel = l10n.qaShopping;
       final item = parseItem(trimmed);
       final store = usualStore(
         list: list,
@@ -126,15 +123,10 @@ class QuickAddController extends Notifier<QuickAddState> {
 
   void open(int origin) {
     final (QaType type, bool locked) = switch (origin) {
-      1 => (
-        ref.read(listsControllerProvider).listType == 'shopping'
-            ? QaType.shopping
-            : QaType.grocery,
-        true,
-      ),
+      1 => (QaType.shopping, true),
       2 => (QaType.todo, true),
-      3 => (QaType.grocery, true),
-      _ => (QaType.grocery, false),
+      3 => (QaType.shopping, true),
+      _ => (QaType.shopping, false),
     };
     state = QuickAddState(type: type, locked: locked);
   }
@@ -207,7 +199,7 @@ class QuickAddController extends Notifier<QuickAddState> {
               ref.read(currentHomeIdProvider).value ??
               ref.read(prefsProvider).currentHomeId;
           if (homeId == null || homeId.isEmpty) return QaOutcome.stayOpen;
-          final list = state.type == QaType.shopping ? 'shopping' : 'grocery';
+          const list = 'grocery';
           final sb = ref.read(snackbarProvider);
           unawaited(
             ref

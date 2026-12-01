@@ -110,7 +110,7 @@ class _ListsScreenState extends ConsumerState<ListsScreen> {
     }
     final hasOfflineOpen = (openByChannel['offline'] ?? const []).isNotEmpty;
 
-    final channelsOrder = listChannels[list] ?? const <String>[];
+    final channelsOrder = allListChannels;
     final presentChannels = [
       for (final ch in channelsOrder)
         if ((rowsByChannel[ch] ?? const []).isNotEmpty) ch,
@@ -155,25 +155,6 @@ class _ListsScreenState extends ConsumerState<ListsScreen> {
                     onPressed: () => context.push(Routes.listsStore),
                   ),
               ],
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-              child: SegmentedTabs<String>(
-                segments: [
-                  (
-                    'grocery',
-                    l10n.listsGrocery,
-                    ref.watch(openGroupCountProvider('grocery')),
-                  ),
-                  (
-                    'shopping',
-                    l10n.listsShopping,
-                    ref.watch(openGroupCountProvider('shopping')),
-                  ),
-                ],
-                selected: list,
-                onChanged: ctrl.setListType,
-              ),
             ),
             _AddSection(
               controller: _ctrl,
@@ -281,7 +262,7 @@ class _AddSection extends ConsumerWidget {
           store =
               ui.pickedChannel ??
               prefs.lastStore(list) ??
-              listChannels[list]!.first;
+              allListChannels.first;
           hint = l10n.listsHintIdle;
         } else {
           final p = parseItem(controller.text);
@@ -315,9 +296,7 @@ class _AddSection extends ConsumerWidget {
                 controller: controller,
                 focusNode: focusNode,
                 focused: focusNode.hasFocus,
-                hintText: list == 'grocery'
-                    ? l10n.listsPlaceholderGrocery
-                    : l10n.listsPlaceholderShopping,
+                hintText: l10n.listsPlaceholderGrocery,
                 store: store,
                 onPickStore: onPickStore,
                 onSubmit: onSubmit,

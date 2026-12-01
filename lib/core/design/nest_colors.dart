@@ -241,10 +241,14 @@ class NestPalette {
   static const channels = <String, ChannelStyle>{
     'zepto': ChannelStyle(Color(0xFF5B1E8C), 'Z', Color(0xFFFFFFFF)),
     'blinkit': ChannelStyle(Color(0xFFF2C21B), 'b', Color(0xFF2B2205)),
+    'instamart': ChannelStyle(Color(0xFFD45500), 'IM', Color(0xFFFFFFFF)),
     'bigbasket': ChannelStyle(Color(0xFF5E9A1C), 'bb', Color(0xFF1B140A)),
+    'jiomart': ChannelStyle(Color(0xFF006B9E), 'JM', Color(0xFFFFFFFF)),
+    'dmart': ChannelStyle(Color(0xFF1B7332), 'DM', Color(0xFFFFFFFF)),
     'amazon': ChannelStyle(Color(0xFFE58A00), 'a', Color(0xFF1B140A)),
     'flipkart': ChannelStyle(Color(0xFF2468D8), 'F', Color(0xFFFFFFFF)),
     'meesho': ChannelStyle(Color(0xFFC81E65), 'M', Color(0xFFFFFFFF)),
+    'myntra': ChannelStyle(Color(0xFFC2184B), 'My', Color(0xFFFFFFFF)),
   }; // 'offline' is drawn by ChannelBadge
   static Color fromHex(String hex) =>
       Color(int.parse('FF${hex.replaceFirst('#', '')}', radix: 16));

@@ -33,6 +33,14 @@ String guessCategory(String name) {
   return 'Other';
 }
 
+const pantryCategories = <String>{
+  'Dairy',
+  'Vegetables',
+  'Fruits',
+  'Staples',
+  'Breakfast',
+};
+
 const groceryCategories = [
   'Dairy',
   'Vegetables',
@@ -51,5 +59,4 @@ const shoppingCategories = [
   'Hardware',
 ];
 
-List<String> categoriesFor(String list) =>
-    list == 'shopping' ? shoppingCategories : groceryCategories;
+List<String> categoriesFor(String list) => shoppingCategories;

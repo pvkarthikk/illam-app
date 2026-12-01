@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:nm_flat/core/data/repo/expenses_repo.dart';
 import 'package:nm_flat/core/data/repo/money_repo.dart';
 import 'package:nm_flat/core/design/components/components.dart';
+import 'package:nm_flat/core/domain/channels.dart';
 import 'package:nm_flat/core/providers.dart';
 import 'package:nm_flat/core/time/dates.dart';
 import 'package:nm_flat/core/util/money.dart';
@@ -82,8 +83,8 @@ class _OrderAmountSheetState extends ConsumerState<_OrderAmountSheet> {
       final changes = ref.read(changesProvider);
       final expenses = ref.read(expensesRepoProvider);
       final channel = widget.channel;
-      final list = widget.list;
       final method = _method;
+      final expenseCategory = defaultExpenseCategoryForChannel(channel);
       final msg = l10n.storeOrderAdded(Money.format(paise), store);
       closed = true;
       Navigator.of(context).pop();
@@ -94,7 +95,7 @@ class _OrderAmountSheetState extends ConsumerState<_OrderAmountSheet> {
             NewExpense(
               amountPaise: paise,
               merchant: store,
-              category: list == 'grocery' ? 'Groceries' : 'Shopping',
+              category: expenseCategory,
               method: method,
               date: today,
               source: 'order',

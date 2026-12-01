@@ -25,11 +25,29 @@ const storeChannels = <String, StoreChannel>{
     androidPackage: 'com.grofers.customerapp',
     website: 'https://blinkit.com',
   ),
+  'instamart': StoreChannel(
+    'instamart',
+    online: true,
+    androidPackage: 'in.swiggy.android',
+    website: 'https://www.swiggy.com/instamart',
+  ),
   'bigbasket': StoreChannel(
     'bigbasket',
     online: true,
     androidPackage: 'com.bigbasket.mobileapp',
     website: 'https://www.bigbasket.com',
+  ),
+  'jiomart': StoreChannel(
+    'jiomart',
+    online: true,
+    androidPackage: 'com.jpl.jiomart',
+    website: 'https://www.jiomart.com',
+  ),
+  'dmart': StoreChannel(
+    'dmart',
+    online: true,
+    androidPackage: 'in.dmart',
+    website: 'https://www.dmart.in',
   ),
   'amazon': StoreChannel(
     'amazon',
@@ -49,10 +67,69 @@ const storeChannels = <String, StoreChannel>{
     androidPackage: 'com.meesho.supply',
     website: 'https://www.meesho.com',
   ),
+  'myntra': StoreChannel(
+    'myntra',
+    online: true,
+    androidPackage: 'com.myntra.android',
+    website: 'https://www.myntra.com',
+  ),
   'offline': StoreChannel('offline', online: false),
 };
 
+const allListChannels = <String>[
+  'zepto',
+  'blinkit',
+  'instamart',
+  'bigbasket',
+  'jiomart',
+  'dmart',
+  'amazon',
+  'flipkart',
+  'meesho',
+  'myntra',
+  'offline',
+];
+
 const listChannels = <String, List<String>>{
-  'grocery': ['zepto', 'blinkit', 'bigbasket', 'amazon', 'offline'],
-  'shopping': ['amazon', 'flipkart', 'meesho', 'offline'],
+  'grocery': allListChannels,
+  'shopping': allListChannels,
 };
+
+const _groceryChannels = <String>{
+  'zepto',
+  'blinkit',
+  'instamart',
+  'bigbasket',
+  'jiomart',
+  'dmart',
+};
+
+const _retailChannels = <String>{
+  'amazon',
+  'flipkart',
+  'meesho',
+  'myntra',
+};
+
+const _groceryItemCategories = <String>{
+  'Dairy',
+  'Vegetables',
+  'Fruits',
+  'Staples',
+  'Breakfast',
+  'Cleaning',
+};
+
+/// Resolves the default expense category (`'Groceries'` or `'Shopping'`) for a
+/// completed store order or offline store bill.
+String defaultExpenseCategoryForChannel(
+  String channel, {
+  Iterable<String> itemCategories = const <String>[],
+}) {
+  if (_groceryChannels.contains(channel)) return 'Groceries';
+  if (_retailChannels.contains(channel)) return 'Shopping';
+  final list = itemCategories.toList();
+  if (list.isEmpty) return 'Groceries';
+  final groceryCount = list.where(_groceryItemCategories.contains).length;
+  return groceryCount * 2 >= list.length ? 'Groceries' : 'Shopping';
+}

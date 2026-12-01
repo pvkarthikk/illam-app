@@ -267,7 +267,9 @@ class NestTag extends StatelessWidget {
             Icon(icon, size: 14, color: fg),
             const SizedBox(width: 4),
           ],
-          Text(label, style: NestText.tag12.copyWith(color: fg)),
+          Flexible(
+            child: Text(label, style: NestText.tag12.copyWith(color: fg)),
+          ),
         ],
       ),
     );

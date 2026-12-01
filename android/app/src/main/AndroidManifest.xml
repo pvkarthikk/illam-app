@@ -142,10 +142,14 @@
         </intent>
         <package android:name="com.zeptoconsumerapp" />
         <package android:name="com.grofers.customerapp" />
+        <package android:name="in.swiggy.android" />
         <package android:name="com.bigbasket.mobileapp" />
+        <package android:name="com.jpl.jiomart" />
+        <package android:name="in.dmart" />
         <package android:name="in.amazon.mShop.android.shopping" />
         <package android:name="com.flipkart.android" />
         <package android:name="com.meesho.supply" />
+        <package android:name="com.myntra.android" />
         <package android:name="com.android.vending" />
         <intent>
             <action android:name="android.intent.action.VIEW" />

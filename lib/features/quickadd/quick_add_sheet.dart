@@ -65,7 +65,7 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
     ];
     final rules =
         ref.watch(merchantRulesProvider).value ?? const <String, String>{};
-    final list = s.type == QaType.shopping ? 'shopping' : 'grocery';
+    const list = 'grocery';
     final usualMap = ref.watch(usualMapProvider(list));
 
     final String previewText;
@@ -98,7 +98,6 @@ class _QuickAddSheetState extends ConsumerState<QuickAddSheet> {
     }
 
     final chips = <(QaType, String)>[
-      (QaType.grocery, l10n.qaGrocery),
       (QaType.shopping, l10n.qaShopping),
       (QaType.todo, l10n.qaTodo),
       (QaType.spend, l10n.qaSpend),

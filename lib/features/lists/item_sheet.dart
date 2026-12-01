@@ -189,7 +189,7 @@ class _ItemSheetState extends ConsumerState<ItemSheet> {
     final c = context.nest;
     final s = widget.survivor;
     final otherChannels = [
-      for (final ch in (listChannels[s.list] ?? const <String>[]))
+      for (final ch in allListChannels)
         if (ch != s.channel) ch,
     ];
 
@@ -258,36 +258,52 @@ class _ItemSheetState extends ConsumerState<ItemSheet> {
         ),
         const SizedBox(height: 18),
         SectionHeader(title: l10n.listsMoveTo),
-        for (final ch in otherChannels)
-          InkWell(
-            onTap: _saving ? null : () => _moveTo(l10n, ch),
-            borderRadius: BorderRadius.circular(12),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minHeight: 56),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-                child: Row(
-                  children: [
-                    ChannelBadge(channel: ch),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Text(
-                        channelName(l10n, ch),
-                        style: TextStyle(
-                          fontFamily: NestText.sans,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          fontVariations: const [FontVariation.weight(700)],
-                          color: c.ink,
-                        ),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final ch in otherChannels)
+              Material(
+                color: c.paper2,
+                borderRadius: BorderRadius.circular(14),
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: _saving ? null : () => _moveTo(l10n, ch),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ChannelBadge(channel: ch, size: 24),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              channelName(l10n, ch),
+                              style: TextStyle(
+                                fontFamily: NestText.sans,
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                fontVariations: const [
+                                  FontVariation.weight(700),
+                                ],
+                                color: c.ink,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    Icon(Icons.chevron_right_rounded, color: c.ink3),
-                  ],
+                  ),
                 ),
               ),
-            ),
-          ),
+          ],
+        ),
         NestSheetActions(
           children: [
             NestButton(

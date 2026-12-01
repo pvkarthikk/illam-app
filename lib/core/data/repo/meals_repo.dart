@@ -60,10 +60,7 @@ class MealsRepo {
   // Also returns bought rows until they are cleared.
   Stream<Set<String>> watchOpenGroceryKeys() =>
       (db.select(db.items)..where(
-            (i) =>
-                i.homeId.equals(homeId) &
-                i.list.equals('grocery') &
-                i.deleted.equals(false),
+            (i) => i.homeId.equals(homeId) & i.deleted.equals(false),
           ))
           .watch()
           .map((rows) => {for (final r in rows) r.nameKey})
@@ -144,12 +141,11 @@ class MealsRepo {
     required List<GroceryLine> unticked,
   }) async {
     final histRows =
-        await (db.select(db.itemHistory)..where(
-              (h) =>
-                  h.homeId.equals(homeId) &
-                  h.list.equals('grocery') &
-                  h.deleted.equals(false),
-            ))
+        await (db.select(db.itemHistory)
+              ..where(
+                (h) => h.homeId.equals(homeId) & h.deleted.equals(false),
+              )
+              ..orderBy([(h) => OrderingTerm.asc(h.updatedAt)]))
             .get();
     final usualByKey = <String, String>{
       for (final h in histRows)

@@ -32,7 +32,7 @@ class ListsController extends Notifier<ListsUiState> {
   ListsUiState build() => const ListsUiState();
 
   void setListType(String t) {
-    state = ListsUiState(listType: t);
+    state = const ListsUiState(listType: 'grocery');
   }
 
   void setFilter(String? ch) {
@@ -40,12 +40,12 @@ class ListsController extends Notifier<ListsUiState> {
   }
 
   void showChannel(String list, String ch) {
-    state = ListsUiState(listType: list, filter: ch);
+    state = ListsUiState(listType: 'grocery', filter: ch);
   }
 
   Future<void> pickChannel(String ch) async {
     state = state.copyWith(pickedChannel: () => ch);
-    await ref.read(prefsProvider).setLastStore(state.listType, ch);
+    await ref.read(prefsProvider).setLastStore('grocery', ch);
   }
 
   Future<AddOutcome?> add(String text, {String source = 'manual'}) async {

@@ -11,10 +11,6 @@ final _todoRe = RegExp(
   r'\b(call|book|pay|renew|fix|meeting|return|schedule|remind|tomorrow|today|tonight|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b',
   caseSensitive: false,
 );
-final _shoppingRe = RegExp(
-  r'\b(shoe|shoes|cable|charger|shirt|kurta|bedsheet|bulb|bulbs|filter|battery|batteries|towel|towels|bag)\b',
-  caseSensitive: false,
-);
 
 QaType detectQuickAddType(String text) {
   final t = text.trim();
@@ -25,6 +21,5 @@ QaType detectQuickAddType(String text) {
     return QaType.spend;
   }
   if (_todoRe.hasMatch(t)) return QaType.todo;
-  if (_shoppingRe.hasMatch(t)) return QaType.shopping;
-  return QaType.grocery;
+  return QaType.shopping;
 }

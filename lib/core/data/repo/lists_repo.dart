@@ -39,10 +39,7 @@ class ListsRepo {
   Stream<List<ItemRow>> watchItems(String homeId, String list) =>
       (db.select(db.items)
             ..where(
-              (i) =>
-                  i.homeId.equals(homeId) &
-                  i.list.equals(list) &
-                  i.deleted.equals(false),
+              (i) => i.homeId.equals(homeId) & i.deleted.equals(false),
             )
             ..orderBy([
               (i) => OrderingTerm.asc(i.createdAt),
@@ -69,22 +66,35 @@ class ListsRepo {
             ..where(
               (h) =>
                   h.homeId.equals(homeId) &
-                  h.list.equals(list) &
                   h.deleted.equals(false) &
                   h.lastBoughtAt.isNotNull(),
             )
-            ..orderBy([(h) => OrderingTerm.desc(h.lastBoughtAt)])
-            ..limit(40))
-          .watch();
+            ..orderBy([
+              (h) => OrderingTerm.desc(h.lastBoughtAt),
+              (h) => OrderingTerm.desc(h.updatedAt),
+            ]))
+          .watch()
+          .map((rows) {
+            final seen = <String>{};
+            final deduped = <ItemHistoryRow>[];
+            for (final h in rows) {
+              if (seen.add(h.nameKey)) {
+                deduped.add(h);
+                if (deduped.length >= 40) break;
+              }
+            }
+            return deduped;
+          });
 
   Stream<List<ItemHistoryRow>> watchUsual(String homeId, String list) =>
-      (db.select(db.itemHistory)..where(
-            (h) =>
-                h.homeId.equals(homeId) &
-                h.list.equals(list) &
-                h.deleted.equals(false) &
-                h.usualChannel.isNotNull(),
-          ))
+      (db.select(db.itemHistory)
+            ..where(
+              (h) =>
+                  h.homeId.equals(homeId) &
+                  h.deleted.equals(false) &
+                  h.usualChannel.isNotNull(),
+            )
+            ..orderBy([(h) => OrderingTerm.asc(h.updatedAt)]))
           .watch();
 
   Future<AddOutcome> addItem({
@@ -94,18 +104,18 @@ class ListsRepo {
     String? pickedChannel,
     String source = 'manual',
   }) async {
+    const canonicalList = 'grocery';
     final parsed = parseItem(text);
     final name = parsed.name;
     final nameKey = itemNameKey(name);
 
     // Only rows that can matter for this one item: the same name among open
-    // items, and the usual store for the name (or its pre-digit prefix).
+    // items across the unified list, and the usual store for the name.
     final openRows =
         await (db.select(db.items)
               ..where(
                 (i) =>
                     i.homeId.equals(homeId) &
-                    i.list.equals(list) &
                     i.nameKey.equals(nameKey) &
                     i.done.equals(false) &
                     i.deleted.equals(false),
@@ -118,14 +128,15 @@ class ListsRepo {
 
     final usualKeys = {nameKey, ?_digitPrefix(nameKey)};
     final usualRows =
-        await (db.select(db.itemHistory)..where(
-              (h) =>
-                  h.homeId.equals(homeId) &
-                  h.list.equals(list) &
-                  h.deleted.equals(false) &
-                  h.usualChannel.isNotNull() &
-                  h.nameKey.isIn(usualKeys),
-            ))
+        await (db.select(db.itemHistory)
+              ..where(
+                (h) =>
+                    h.homeId.equals(homeId) &
+                    h.deleted.equals(false) &
+                    h.usualChannel.isNotNull() &
+                    h.nameKey.isIn(usualKeys),
+              )
+              ..orderBy([(h) => OrderingTerm.asc(h.updatedAt)]))
             .get();
 
     final usualByKey = <String, String>{
@@ -150,14 +161,14 @@ class ListsRepo {
         final channel =
             pickedChannel ??
             usualStore(
-              list: list,
+              list: canonicalList,
               nameKey: nameKey,
               usualByKey: usualByKey,
-              lastChosen: prefs.lastStore(list),
+              lastChosen: prefs.lastStore(canonicalList),
             ).channel;
         final res = await changes.write('Added $name', (c) {
           final id = c.create('items', {
-            'list': list,
+            'list': canonicalList,
             'name': name,
             'name_key': nameKey,
             'unit': parsed.unit,
@@ -307,6 +318,9 @@ class ListsRepo {
         }
       });
 
+  bool _tracksPantry(ItemRow item) =>
+      pantryCategories.contains(item.category) || item.source == 'meal';
+
   Future<ChangeResult> moveGroup(
     List<String> ids,
     String list,
@@ -317,10 +331,11 @@ class ListsRepo {
     for (final id in ids) {
       c.set('items', id, 'channel', channel);
     }
-    final histId = itemHistoryId(list, nameKey);
+    const canonicalList = 'grocery';
+    final histId = itemHistoryId(canonicalList, nameKey);
     c.setAll('item_history', histId, {
       'deleted': false,
-      'list': list,
+      'list': canonicalList,
       'name': name,
       'name_key': nameKey,
       'usual_channel': channel,
@@ -334,7 +349,7 @@ class ListsRepo {
     };
     final pantryIds = <String>{
       for (final item in doneItems)
-        if (item.list == 'grocery') sha1Hex(item.nameKey),
+        if (_tracksPantry(item)) sha1Hex(item.nameKey),
     };
     final histRows = histIds.isEmpty
         ? const <ItemHistoryRow>[]
@@ -396,7 +411,7 @@ class ListsRepo {
       });
       c.inc('item_history', histId, 'times_bought', 1);
 
-      if (first.list == 'grocery') {
+      if (items.any(_tracksPantry)) {
         final pantryId = sha1Hex(first.nameKey);
         final storedPantry = pantry[pantryId];
         final pantryFields = <String, Object?>{
@@ -425,7 +440,6 @@ class ListsRepo {
         await (db.select(db.items)..where(
               (i) =>
                   i.homeId.equals(homeId) &
-                  i.list.equals(list) &
                   i.channel.equals(channel) &
                   i.done.equals(true) &
                   i.deleted.equals(false),

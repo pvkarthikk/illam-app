@@ -5,6 +5,7 @@ import 'package:nm_flat/core/data/db/database.dart';
 import 'package:nm_flat/core/data/repo/expenses_repo.dart';
 import 'package:nm_flat/core/data/repo/money_repo.dart';
 import 'package:nm_flat/core/design/components/components.dart';
+import 'package:nm_flat/core/domain/channels.dart';
 import 'package:nm_flat/core/providers.dart';
 import 'package:nm_flat/core/time/dates.dart';
 import 'package:nm_flat/core/util/money.dart';
@@ -112,9 +113,12 @@ class _LogBillSheetState extends ConsumerState<_LogBillSheet> {
       if (!mounted) return;
       final snack = ref.read(snackbarProvider);
       final changes = ref.read(changesProvider);
-      final list = widget.list;
       final picked = widget.picked;
       final method = _method;
+      final expenseCategory = defaultExpenseCategoryForChannel(
+        'offline',
+        itemCategories: [for (final item in picked) item.category],
+      );
       final msg = l10n.storeLogged(Money.format(paise), store);
       closed = true;
       Navigator.of(context).pop(true);
@@ -125,7 +129,7 @@ class _LogBillSheetState extends ConsumerState<_LogBillSheet> {
             NewExpense(
               amountPaise: paise,
               merchant: store,
-              category: list == 'grocery' ? 'Groceries' : 'Shopping',
+              category: expenseCategory,
               method: method,
               date: today,
               source: 'store',

@@ -16,7 +16,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get tabToday => 'இன்று';
 
   @override
-  String get tabLists => 'பட்டியல்கள்';
+  String get tabLists => 'ஷாப்பிங்';
 
   @override
   String get tabTasks => 'வேலைகள்';
@@ -1257,7 +1257,16 @@ class AppLocalizationsTa extends AppLocalizations {
   String get listsChannelBlinkit => 'Blinkit';
 
   @override
+  String get listsChannelInstamart => 'Swiggy Instamart';
+
+  @override
   String get listsChannelBigbasket => 'BigBasket';
+
+  @override
+  String get listsChannelJiomart => 'JioMart';
+
+  @override
+  String get listsChannelDmart => 'DMart Ready';
 
   @override
   String get listsChannelAmazon => 'Amazon';
@@ -1269,6 +1278,9 @@ class AppLocalizationsTa extends AppLocalizations {
   String get listsChannelMeesho => 'Meesho';
 
   @override
+  String get listsChannelMyntra => 'Myntra';
+
+  @override
   String get listsChannelOffline => 'நேரடிக் கடை';
 
   @override
@@ -1278,7 +1290,16 @@ class AppLocalizationsTa extends AppLocalizations {
   String get listsEtaBlinkit => '~10 நிமி.';
 
   @override
+  String get listsEtaInstamart => '~10 நிமி.';
+
+  @override
   String get listsEtaBigbasket => 'நாளை காலை 7–9';
+
+  @override
+  String get listsEtaJiomart => 'இன்று / நாளை';
+
+  @override
+  String get listsEtaDmart => 'நாளை';
 
   @override
   String get listsEtaAmazon => '1–2 நாட்கள்';
@@ -1290,13 +1311,16 @@ class AppLocalizationsTa extends AppLocalizations {
   String get listsEtaMeesho => '4–6 நாட்கள்';
 
   @override
+  String get listsEtaMyntra => '2–4 நாட்கள்';
+
+  @override
   String get listsEtaOffline => 'அருகிலுள்ள கடை / D-Mart';
 
   @override
   String get listsEyebrow => 'வாங்க வேண்டியவை';
 
   @override
-  String get listsTitle => 'பட்டியல்கள்';
+  String get listsTitle => 'ஷாப்பிங்';
 
   @override
   String get listsStoreMode => 'கடை முறை';
@@ -1309,7 +1333,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get listsPlaceholderGrocery =>
-      '“பால் 2L”, “வெங்காயம் 1kg” சேர்க்கவும்…';
+      '“பால் 2L”, “வெங்காயம் 1kg”, “சார்ஜர்” சேர்க்கவும்…';
 
   @override
   String get listsPlaceholderShopping => '“போன் சார்ஜர்” சேர்க்கவும்…';
@@ -1415,7 +1439,7 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String listsItemLead(Object qty, Object category, String list) {
     String _temp0 = intl.Intl.selectLogic(list, {
-      'grocery': 'மளிகை',
+      'grocery': 'ஷாப்பிங்',
       'other': 'ஷாப்பிங்',
     });
     return '$qty · $category · $_temp0 பட்டியலில்';
@@ -1476,7 +1500,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get todayReadyToOrder => 'ஆர்டர் செய்யத் தயார்';
 
   @override
-  String get todayListsLink => 'பட்டியல்கள்';
+  String get todayListsLink => 'ஷாப்பிங்';
 
   @override
   String todayPillCount(int n) {
@@ -3577,7 +3601,7 @@ class AppLocalizationsTa extends AppLocalizations {
   String get qaGrocery => 'Grocery';
 
   @override
-  String get qaShopping => 'Shopping';
+  String get qaShopping => 'ஷாப்பிங்';
 
   @override
   String get qaTodo => 'To-do';

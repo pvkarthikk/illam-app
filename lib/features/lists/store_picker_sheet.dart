@@ -7,7 +7,7 @@ import 'package:nm_flat/l10n/gen/app_localizations.dart';
 
 Future<String?> showStorePicker(BuildContext context, String list) {
   final l10n = AppLocalizations.of(context);
-  final channels = listChannels[list] ?? const <String>[];
+  const channels = allListChannels;
   return showNestSheet<String>(
     context,
     (ctx) {

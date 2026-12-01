@@ -115,7 +115,7 @@ abstract class AppLocalizations {
   /// No description provided for @tabLists.
   ///
   /// In en, this message translates to:
-  /// **'Lists'**
+  /// **'Shopping'**
   String get tabLists;
 
   /// No description provided for @tabTasks.
@@ -2100,11 +2100,29 @@ abstract class AppLocalizations {
   /// **'Blinkit'**
   String get listsChannelBlinkit;
 
+  /// No description provided for @listsChannelInstamart.
+  ///
+  /// In en, this message translates to:
+  /// **'Swiggy Instamart'**
+  String get listsChannelInstamart;
+
   /// No description provided for @listsChannelBigbasket.
   ///
   /// In en, this message translates to:
   /// **'BigBasket'**
   String get listsChannelBigbasket;
+
+  /// No description provided for @listsChannelJiomart.
+  ///
+  /// In en, this message translates to:
+  /// **'JioMart'**
+  String get listsChannelJiomart;
+
+  /// No description provided for @listsChannelDmart.
+  ///
+  /// In en, this message translates to:
+  /// **'DMart Ready'**
+  String get listsChannelDmart;
 
   /// No description provided for @listsChannelAmazon.
   ///
@@ -2124,6 +2142,12 @@ abstract class AppLocalizations {
   /// **'Meesho'**
   String get listsChannelMeesho;
 
+  /// No description provided for @listsChannelMyntra.
+  ///
+  /// In en, this message translates to:
+  /// **'Myntra'**
+  String get listsChannelMyntra;
+
   /// No description provided for @listsChannelOffline.
   ///
   /// In en, this message translates to:
@@ -2142,11 +2166,29 @@ abstract class AppLocalizations {
   /// **'~10 min'**
   String get listsEtaBlinkit;
 
+  /// No description provided for @listsEtaInstamart.
+  ///
+  /// In en, this message translates to:
+  /// **'~10 min'**
+  String get listsEtaInstamart;
+
   /// No description provided for @listsEtaBigbasket.
   ///
   /// In en, this message translates to:
   /// **'Tomorrow 7–9 AM'**
   String get listsEtaBigbasket;
+
+  /// No description provided for @listsEtaJiomart.
+  ///
+  /// In en, this message translates to:
+  /// **'Same / next day'**
+  String get listsEtaJiomart;
+
+  /// No description provided for @listsEtaDmart.
+  ///
+  /// In en, this message translates to:
+  /// **'Next day'**
+  String get listsEtaDmart;
 
   /// No description provided for @listsEtaAmazon.
   ///
@@ -2166,6 +2208,12 @@ abstract class AppLocalizations {
   /// **'4–6 days'**
   String get listsEtaMeesho;
 
+  /// No description provided for @listsEtaMyntra.
+  ///
+  /// In en, this message translates to:
+  /// **'2–4 days'**
+  String get listsEtaMyntra;
+
   /// No description provided for @listsEtaOffline.
   ///
   /// In en, this message translates to:
@@ -2181,7 +2229,7 @@ abstract class AppLocalizations {
   /// No description provided for @listsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Lists'**
+  /// **'Shopping'**
   String get listsTitle;
 
   /// No description provided for @listsStoreMode.
@@ -2205,7 +2253,7 @@ abstract class AppLocalizations {
   /// No description provided for @listsPlaceholderGrocery.
   ///
   /// In en, this message translates to:
-  /// **'Add “Milk 2L”, “Onions 1kg”…'**
+  /// **'Add “Milk 2L”, “Onions 1kg”, “Charger”…'**
   String get listsPlaceholderGrocery;
 
   /// No description provided for @listsPlaceholderShopping.
@@ -2361,7 +2409,7 @@ abstract class AppLocalizations {
   /// No description provided for @listsItemLead.
   ///
   /// In en, this message translates to:
-  /// **'{qty} · {category} · on {list, select, grocery{grocery} other{shopping}} list'**
+  /// **'{qty} · {category} · on {list, select, grocery{shopping} other{shopping}} list'**
   String listsItemLead(Object qty, Object category, String list);
 
   /// No description provided for @listsName.
@@ -2463,7 +2511,7 @@ abstract class AppLocalizations {
   /// No description provided for @todayListsLink.
   ///
   /// In en, this message translates to:
-  /// **'Lists'**
+  /// **'Shopping'**
   String get todayListsLink;
 
   /// No description provided for @todayPillCount.

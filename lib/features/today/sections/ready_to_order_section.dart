@@ -20,22 +20,12 @@ class ReadyToOrderSection extends ConsumerWidget {
     final rows = ref.watch(openItemsProvider).value ?? const <ItemRow>[];
     if (rows.isEmpty) return const SizedBox.shrink();
 
-    final byList = <String, List<ItemRow>>{};
-    final byId = <String, ItemRow>{};
-    for (final r in rows) {
-      byId[r.id] = r;
-      (byList[r.list] ??= []).add(r);
-    }
-
+    final byId = {for (final r in rows) r.id: r};
     final counts = <String, int>{};
-    final firstListFor = <String, String>{};
-    for (final entry in byList.entries) {
-      for (final g in groupOpenItems(snapsOf(entry.value))) {
-        final s = byId[g.survivor.id];
-        if (s == null) continue;
-        counts[s.channel] = (counts[s.channel] ?? 0) + 1;
-        firstListFor.putIfAbsent(s.channel, () => entry.key);
-      }
+    for (final g in groupOpenItems(snapsOf(rows))) {
+      final s = byId[g.survivor.id];
+      if (s == null) continue;
+      counts[s.channel] = (counts[s.channel] ?? 0) + 1;
     }
     if (counts.isEmpty) return const SizedBox.shrink();
 
@@ -65,7 +55,7 @@ class ReadyToOrderSection extends ConsumerWidget {
                       child: _StorePill(
                         channel: top[i].key,
                         count: top[i].value,
-                        listType: firstListFor[top[i].key] ?? 'grocery',
+                        listType: 'grocery',
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -74,8 +64,7 @@ class ReadyToOrderSection extends ConsumerWidget {
                           ? _StorePill(
                               channel: top[i + 1].key,
                               count: top[i + 1].value,
-                              listType:
-                                  firstListFor[top[i + 1].key] ?? 'grocery',
+                              listType: 'grocery',
                             )
                           : const SizedBox.shrink(),
                     ),
