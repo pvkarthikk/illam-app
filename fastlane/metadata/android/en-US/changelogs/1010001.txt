@@ -1,0 +1,6 @@
+Initial Play Store release of Illam (v1.10.1) — offline-first household app for your family:
+• Unified Shopping list across 11 stores with aisle sorting & Store Mode
+• Shared todos, recurring routines, reminders & family trips
+• Expenses, budgets, bills & on-device Bill Scanner (OCR)
+• Weekly meals & recipes, plus house-help attendance & salary
+• Encrypted Wi-Fi family sync & backups — in English, Tamil & Hindi
