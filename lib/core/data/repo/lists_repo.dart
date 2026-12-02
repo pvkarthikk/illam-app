@@ -11,6 +11,7 @@ import 'package:nm_flat/core/domain/order_handoff.dart';
 import 'package:nm_flat/core/domain/units.dart';
 import 'package:nm_flat/core/domain/usual_store.dart';
 import 'package:nm_flat/core/time/clock.dart';
+import 'package:nm_flat/core/time/dates.dart';
 import 'package:nm_flat/core/util/hash_id.dart';
 
 enum AddKind { added, merged, incompatible }
@@ -387,10 +388,22 @@ class ListsRepo {
       final first = items.first;
 
       var totalMilli = 0;
+      int? latestDoneAt;
+      String? doneBy;
       for (final item in items) {
         final converted = convertMilli(item.qtyMilli, item.unit, first.unit);
         if (converted != null) totalMilli += converted;
+        final itemDoneAt = item.doneAt;
+        if (itemDoneAt != null &&
+            (latestDoneAt == null || itemDoneAt > latestDoneAt)) {
+          latestDoneAt = itemDoneAt;
+        }
+        doneBy ??= item.doneBy;
       }
+      final effectiveDoneAt = latestDoneAt ?? nowMs;
+      final effectiveDoneBy = (doneBy != null && doneBy.isNotEmpty)
+          ? doneBy
+          : _me;
 
       final storedHist = history[histId];
       c.setAll('item_history', histId, {
@@ -403,13 +416,25 @@ class ListsRepo {
           'name_key': first.nameKey,
         if (storedHist == null || storedHist.usualChannel != first.channel)
           'usual_channel': first.channel,
-        'last_bought_at': nowMs,
+        'last_bought_at': effectiveDoneAt,
         if (storedHist == null || storedHist.lastQtyMilli != totalMilli)
           'last_qty_milli': totalMilli,
         if (storedHist == null || storedHist.lastUnit != first.unit)
           'last_unit': first.unit,
       });
       c.inc('item_history', histId, 'times_bought', 1);
+
+      c.create('completion_logs', {
+        'kind': 'shopping',
+        'entity_id': first.id,
+        'title': first.name,
+        'detail': formatQty(totalMilli, first.unit),
+        'bucket': first.channel,
+        'category': first.category,
+        'done_at': effectiveDoneAt,
+        'done_date': Dates.dateOfMs(effectiveDoneAt),
+        'done_by': effectiveDoneBy,
+      });
 
       if (items.any(_tracksPantry)) {
         final pantryId = sha1Hex(first.nameKey);
@@ -503,20 +528,45 @@ class ListsRepo {
   Future<ChangeResult> applyHandoff(
     List<HandoffRow> ticked,
     String Function(HandoffLine) noteText,
-  ) => changes.write('Marked ordered', (c) {
-    final now = _now;
-    final me = _me;
-    for (final row in ticked) {
-      final id = row.line.itemId;
-      switch (row.kind) {
-        case HandoffKind.markDone || HandoffKind.unitChanged:
-          c.setAll('items', id, {'done': true, 'done_at': now, 'done_by': me});
-        case HandoffKind.keepRemainder:
-          c.inc('items', id, 'qty_milli', -row.line.qtyMilli);
-          c.set('items', id, 'note', noteText(row.line));
+  ) async {
+    final remainderIds = [
+      for (final row in ticked)
+        if (row.kind == HandoffKind.keepRemainder) row.line.itemId,
+    ];
+    final remainderRows = remainderIds.isEmpty
+        ? const <ItemRow>[]
+        : await (db.select(
+            db.items,
+          )..where((i) => i.id.isIn(remainderIds))).get();
+    final remainderById = {for (final r in remainderRows) r.id: r};
+
+    return changes.write('Marked ordered', (c) {
+      final now = _now;
+      final me = _me;
+      for (final row in ticked) {
+        final id = row.line.itemId;
+        switch (row.kind) {
+          case HandoffKind.markDone || HandoffKind.unitChanged:
+            c.setAll('items', id, {'done': true, 'done_at': now, 'done_by': me});
+          case HandoffKind.keepRemainder:
+            c.inc('items', id, 'qty_milli', -row.line.qtyMilli);
+            c.set('items', id, 'note', noteText(row.line));
+            final existing = remainderById[id];
+            c.create('completion_logs', {
+              'kind': 'shopping',
+              'entity_id': id,
+              'title': row.line.name,
+              'detail': formatQty(row.line.qtyMilli, row.line.unit),
+              'bucket': existing?.channel ?? '',
+              'category': existing?.category ?? '',
+              'done_at': now,
+              'done_date': Dates.dateOfMs(now),
+              'done_by': me,
+            });
+        }
       }
-    }
-  });
+    });
+  }
 }
 
 /// The part of [nameKey] before its first digit, as `usualStore` looks it up.

@@ -20,6 +20,7 @@ import 'package:nm_flat/core/data/ops/collection_registry.dart';
 import 'package:nm_flat/core/data/ops/op_applier.dart';
 import 'package:nm_flat/core/data/prefs/device_prefs.dart';
 import 'package:nm_flat/core/data/repo/expenses_repo.dart';
+import 'package:nm_flat/core/data/repo/history_repo.dart';
 import 'package:nm_flat/core/data/repo/home_eraser.dart';
 import 'package:nm_flat/core/data/repo/home_repo.dart';
 import 'package:nm_flat/core/data/repo/lists_repo.dart';
@@ -40,6 +41,7 @@ import 'package:nm_flat/core/design/nest_colors.dart';
 import 'package:nm_flat/core/domain/app_locale.dart';
 import 'package:nm_flat/core/domain/bills.dart';
 import 'package:nm_flat/core/domain/duplicate_hint.dart';
+import 'package:nm_flat/core/domain/history_retention.dart';
 import 'package:nm_flat/core/domain/money_math.dart';
 import 'package:nm_flat/core/domain/names.dart';
 import 'package:nm_flat/core/domain/routine_state.dart';
@@ -513,6 +515,13 @@ final startupProvider = FutureProvider<void>((ref) async {
     await ref
         .read(membershipLogProvider)
         .ensureGenesis(home.id, home.genesisJson);
+    final days = ref.read(historyRetentionDaysProvider);
+    final cutoff = historyCutoffMs(ref.read(clockProvider).now(), days);
+    try {
+      await ref.read(historyRepoProvider).pruneOlderThan(home.id, cutoff);
+    } on Object {
+      // Best-effort housekeeping on startup.
+    }
   }
 });
 final membershipServiceProvider = Provider<MembershipService>((ref) {
@@ -659,8 +668,74 @@ final tasksRepoProvider = Provider(
     ref.watch(dbProvider),
     ref.watch(changesProvider),
     ref.watch(prefsProvider),
+    ref.watch(clockProvider),
   ),
 );
+
+class HistoryRetentionController extends Notifier<int> {
+  @override
+  int build() => ref.watch(prefsProvider).historyRetentionDays;
+
+  Future<int> setDays(int days) async {
+    final clamped = clampHistoryRetentionDays(days);
+    state = clamped;
+    await ref.read(prefsProvider).setHistoryRetentionDays(clamped);
+    final home = ref.read(currentHomeIdProvider).value;
+    if (home == null) return 0;
+    final cutoff = historyCutoffMs(ref.read(clockProvider).now(), clamped);
+    return ref.read(historyRepoProvider).pruneOlderThan(home, cutoff);
+  }
+}
+
+final historyRetentionDaysProvider =
+    NotifierProvider<HistoryRetentionController, int>(
+      HistoryRetentionController.new,
+    );
+
+final historyCutoffMsProvider = Provider<int>((ref) {
+  final today = ref.watch(todayDateProvider);
+  final days = ref.watch(historyRetentionDaysProvider);
+  return historyCutoffMs(Dates.parse(today), days);
+});
+
+final historyRepoProvider = Provider<HistoryRepo>(
+  (ref) => HistoryRepo(
+    ref.watch(dbProvider),
+    ref.watch(changesProvider),
+    ref.watch(prefsProvider),
+    ref.watch(clockProvider),
+  ),
+);
+
+final completionLogsProvider = StreamProvider<List<CompletionLogRow>>((ref) {
+  final home = ref.watch(currentHomeIdProvider).value;
+  if (home == null) return Stream.value(const <CompletionLogRow>[]);
+  final sinceMs = ref.watch(historyCutoffMsProvider);
+  return ref
+      .watch(historyRepoProvider)
+      .watchCompletionLogs(home, sinceMs: sinceMs);
+});
+
+final doneShoppingItemsProvider = StreamProvider<List<ItemRow>>((ref) {
+  final home = ref.watch(currentHomeIdProvider).value;
+  if (home == null) return Stream.value(const <ItemRow>[]);
+  final sinceMs = ref.watch(historyCutoffMsProvider);
+  return ref
+      .watch(historyRepoProvider)
+      .watchDoneItemsSince(home, sinceMs: sinceMs);
+});
+
+final boughtHistoryFallbackProvider = StreamProvider<List<ItemHistoryRow>>((
+  ref,
+) {
+  final home = ref.watch(currentHomeIdProvider).value;
+  if (home == null) return Stream.value(const <ItemHistoryRow>[]);
+  final sinceMs = ref.watch(historyCutoffMsProvider);
+  return ref
+      .watch(historyRepoProvider)
+      .watchBoughtHistorySince(home, sinceMs: sinceMs);
+});
+
 final routinesProvider = StreamProvider<List<RoutineRow>>((ref) {
   final home = ref.watch(currentHomeIdProvider).value;
   if (home == null) return Stream.value(const <RoutineRow>[]);
@@ -674,7 +749,8 @@ final todosProvider = StreamProvider<List<TodoRow>>((ref) {
 final doneTodosProvider = StreamProvider<List<TodoRow>>((ref) {
   final home = ref.watch(currentHomeIdProvider).value;
   if (home == null) return Stream.value(const <TodoRow>[]);
-  return ref.watch(tasksRepoProvider).watchDoneTodos(home);
+  final sinceMs = ref.watch(historyCutoffMsProvider);
+  return ref.watch(tasksRepoProvider).watchDoneTodos(home, sinceMs: sinceMs);
 });
 final tripsRepoProvider = Provider<TripsRepo>(
   (ref) => TripsRepo(

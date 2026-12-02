@@ -6835,4 +6835,148 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get updateErrInstallFailed =>
       'Android நிறுவியைத் திறக்க முடியவில்லை. மீண்டும் முயலவும்.';
+
+  @override
+  String get historyTitle => 'வரலாறு';
+
+  @override
+  String historyWindowSubtitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days நாட்கள்',
+      one: '1 நாள்',
+    );
+    return 'கடந்த $_temp0';
+  }
+
+  @override
+  String get historyConfigureTooltip => 'வரலாற்று நாட்களை அமைக்கவும்';
+
+  @override
+  String get historyTabAll => 'அனைத்தும்';
+
+  @override
+  String get historyTabTasks => 'பணிகள்';
+
+  @override
+  String get historyTabShopping => 'வாங்குதல்';
+
+  @override
+  String get historyFilterAllTasks => 'அனைத்து பணிகள்';
+
+  @override
+  String get historyFilterRoutines => 'வழக்கங்கள்';
+
+  @override
+  String get historyFilterTodos => 'செய்ய வேண்டியவை';
+
+  @override
+  String get historySearchHint => 'பணிகள் அல்லது பொருட்களைத் தேடு…';
+
+  @override
+  String historyKeepingBanner(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days நாட்கள்',
+      one: '1 நாள்',
+    );
+    return 'கடந்த $_temp0 கண்காணிக்கப்படுகிறது';
+  }
+
+  @override
+  String get historyChangeDays => 'மாற்று';
+
+  @override
+  String get historyEmptyTitle => 'இன்னும் வரலாறு இல்லை';
+
+  @override
+  String historyEmptyBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days நாட்கள்',
+      one: '1 நாள்',
+    );
+    return 'கடந்த $_temp0 முடித்த பணிகள் மற்றும் வாங்கிய பொருட்கள் இங்கே தோன்றும்.';
+  }
+
+  @override
+  String get historyNoMatch => 'இந்த வடிகட்டிக்குப் பொருத்தம் இல்லை.';
+
+  @override
+  String get historyKindTodo => 'செய்ய வேண்டியது';
+
+  @override
+  String get historyKindRoutine => 'வழக்கம்';
+
+  @override
+  String historyDoneAt(Object when) {
+    return 'முடித்தது: $when';
+  }
+
+  @override
+  String historyDoneBy(Object who) {
+    return '$who மூலம்';
+  }
+
+  @override
+  String get historyNotClearedTag => 'பட்டியலில்';
+
+  @override
+  String get historyRetentionTitle => 'வரலாறு வைத்திருக்கும் காலம்';
+
+  @override
+  String get historyRetentionLead =>
+      'முடித்த பணிகள் மற்றும் வாங்கிய பொருட்களை எத்தனை நாட்கள் கண்காணிக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும். பழைய வரலாறு தானாக நீக்கப்படும்.';
+
+  @override
+  String historyPresetDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days நாட்கள்',
+      one: '1 நாள்',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get historyCustomDaysLabel => 'விருப்ப நாட்கள் (1–365)';
+
+  @override
+  String get historyDaysError => '1 முதல் 365 வரை உள்ள எண்ணை உள்ளிடவும்.';
+
+  @override
+  String get historySave => 'சேமி';
+
+  @override
+  String historyRetentionSaved(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days நாட்கள்',
+      one: '1 நாள்',
+    );
+    return 'கடந்த $_temp0 வரலாறு கண்காணிக்கப்படுகிறது';
+  }
+
+  @override
+  String get historyRetentionSetting => 'செயல்பாட்டு வரலாறு';
+
+  @override
+  String get historyRetentionSettingSub =>
+      'முடித்த பணிகள் மற்றும் வாங்கிய பொருட்கள்';
+
+  @override
+  String historyKeepDaysValue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days நாட்கள்',
+      one: '1 நாள்',
+    );
+    return 'கடந்த $_temp0';
+  }
 }

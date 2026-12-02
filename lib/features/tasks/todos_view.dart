@@ -6,6 +6,7 @@ import 'package:nm_flat/core/data/repo/tasks_repo.dart';
 import 'package:nm_flat/core/design/components/components.dart';
 import 'package:nm_flat/core/domain/todo_dates.dart';
 import 'package:nm_flat/core/providers.dart';
+import 'package:nm_flat/core/time/dates.dart';
 import 'package:nm_flat/core/ui/formatters.dart';
 import 'package:nm_flat/features/staff/staff_providers.dart';
 import 'package:nm_flat/features/tasks/todo_sheet.dart';
@@ -221,7 +222,7 @@ class _TodosViewState extends ConsumerState<TodosView> {
                               Container(height: 1, color: c.line),
                               _TodoTile(
                                 row: t,
-                                who: byId[t.assignee],
+                                who: byId[t.doneBy] ?? byId[t.assignee],
                                 today: today,
                                 completed: true,
                                 onCheck: () => _toggleDone(t, false),
@@ -337,12 +338,24 @@ class _TodoTileState extends State<_TodoTile> {
     final whoLabel = who != null ? personName(l10n, who) : l10n.tasksAnyone;
     final avatarColor = who?.color ?? c.ink3;
     final avatarName = who?.firstName ?? whoLabel;
-    final meta = row.due.isEmpty
-        ? whoLabel
-        : l10n.tasksTodoMeta(
-            '📅 ${Formatters.dayLabel(row.due, today, l10n)}',
-            whoLabel,
-          );
+    final doneAt = row.doneAt;
+    final String meta;
+    if (widget.completed && doneAt != null && doneAt > 0) {
+      final doneDate = Dates.dateOfMs(doneAt);
+      final dayText = Formatters.dayLabel(doneDate, today, l10n);
+      final timeText = Formatters.time12Ms(doneAt, l10n.localeName);
+      meta = l10n.tasksTodoMeta(
+        l10n.historyDoneAt('$dayText · $timeText'),
+        whoLabel,
+      );
+    } else {
+      meta = row.due.isEmpty
+          ? whoLabel
+          : l10n.tasksTodoMeta(
+              '📅 ${Formatters.dayLabel(row.due, today, l10n)}',
+              whoLabel,
+            );
+    }
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),

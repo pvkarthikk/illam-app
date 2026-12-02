@@ -6765,4 +6765,148 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get updateErrInstallFailed =>
       'Couldn’t launch the Android installer. Please try again.';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String historyWindowSubtitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Last $_temp0';
+  }
+
+  @override
+  String get historyConfigureTooltip => 'Configure history days';
+
+  @override
+  String get historyTabAll => 'All';
+
+  @override
+  String get historyTabTasks => 'Tasks';
+
+  @override
+  String get historyTabShopping => 'Shopping';
+
+  @override
+  String get historyFilterAllTasks => 'All tasks';
+
+  @override
+  String get historyFilterRoutines => 'Routines';
+
+  @override
+  String get historyFilterTodos => 'To-dos';
+
+  @override
+  String get historySearchHint => 'Search tasks or items…';
+
+  @override
+  String historyKeepingBanner(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Tracking last $_temp0';
+  }
+
+  @override
+  String get historyChangeDays => 'Change';
+
+  @override
+  String get historyEmptyTitle => 'No history yet';
+
+  @override
+  String historyEmptyBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Completed tasks and bought shopping items from the last $_temp0 will appear here.';
+  }
+
+  @override
+  String get historyNoMatch => 'Nothing matches that filter.';
+
+  @override
+  String get historyKindTodo => 'To-do';
+
+  @override
+  String get historyKindRoutine => 'Routine';
+
+  @override
+  String historyDoneAt(Object when) {
+    return 'Done $when';
+  }
+
+  @override
+  String historyDoneBy(Object who) {
+    return 'by $who';
+  }
+
+  @override
+  String get historyNotClearedTag => 'On list';
+
+  @override
+  String get historyRetentionTitle => 'History to keep';
+
+  @override
+  String get historyRetentionLead =>
+      'Choose how many days of completed tasks and bought shopping items to track. Older history is removed automatically.';
+
+  @override
+  String historyPresetDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get historyCustomDaysLabel => 'Custom days (1–365)';
+
+  @override
+  String get historyDaysError => 'Enter a number between 1 and 365.';
+
+  @override
+  String get historySave => 'Save';
+
+  @override
+  String historyRetentionSaved(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Tracking last $_temp0 of history';
+  }
+
+  @override
+  String get historyRetentionSetting => 'Activity history';
+
+  @override
+  String get historyRetentionSettingSub =>
+      'Done tasks and bought shopping items';
+
+  @override
+  String historyKeepDaysValue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days days',
+      one: '1 day',
+    );
+    return 'Last $_temp0';
+  }
 }

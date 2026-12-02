@@ -4,6 +4,7 @@ import 'package:drift_flutter/drift_flutter.dart';
 import 'package:nm_flat/core/data/db/database.steps.dart';
 import 'package:nm_flat/core/data/db/tables/backup_status.dart';
 import 'package:nm_flat/core/data/db/tables/bills.dart';
+import 'package:nm_flat/core/data/db/tables/completion_logs.dart';
 import 'package:nm_flat/core/data/db/tables/dev_notes.dart';
 import 'package:nm_flat/core/data/db/tables/expenses.dart';
 import 'package:nm_flat/core/data/db/tables/homes.dart';
@@ -55,6 +56,7 @@ const int kReleaseBaseline = 11;
     Pantry,
     Routines,
     Todos,
+    CompletionLogs,
     Trips,
     TripItems,
     TripTemplateItems,
@@ -94,7 +96,7 @@ class NestDatabase extends _$NestDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 16; // raise by 1 for every table change
+  int get schemaVersion => 17; // raise by 1 for every table change
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -143,6 +145,11 @@ class NestDatabase extends _$NestDatabase {
         },
         from15To16: (m, schema) async {
           await m.addColumn(schema.leaves, schema.leaves.paid);
+        },
+        from16To17: (m, schema) async {
+          await m.createTable(schema.completionLogs);
+          await m.createIndex(schema.completionLogsHomeKindAt);
+          await m.createIndex(schema.completionLogsHomeAt);
         },
       )(m, from, to);
     },

@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:nm_flat/core/data/prefs/key_value_store.dart';
 import 'package:nm_flat/core/domain/app_locale.dart';
+import 'package:nm_flat/core/domain/history_retention.dart';
 import 'package:nm_flat/core/util/ids.dart';
 
 class DevicePrefs {
@@ -111,6 +112,12 @@ class DevicePrefs {
 
   Future<void> setAppLanguage(String code) =>
       setText('appLanguage', normalizeStoredLanguage(code));
+
+  int get historyRetentionDays =>
+      clampHistoryRetentionDays(_s.getInt('historyRetentionDays'));
+
+  Future<void> setHistoryRetentionDays(int days) =>
+      _s.setInt('historyRetentionDays', clampHistoryRetentionDays(days));
 
   String? get lastSeenChangelogVersion => getText('lastSeenChangelogVersion');
 

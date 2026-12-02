@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:nm_flat/core/data/db/database.dart';
@@ -78,6 +79,16 @@ class TasksScreen extends ConsumerWidget {
                   NestTopBar.tab(
                     eyebrow: l10n.tasksEyebrow,
                     title: l10n.tasksTitle,
+                    actions: [
+                      NestButton(
+                        label: l10n.historyTitle,
+                        icon: Icons.history_rounded,
+                        kind: NestButtonKind.ghost,
+                        size: NestButtonSize.sm,
+                        onPressed: () =>
+                            context.push('${Routes.history}?tab=tasks'),
+                      ),
+                    ],
                   ),
                   Padding(
                     padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),

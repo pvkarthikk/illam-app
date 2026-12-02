@@ -10832,6 +10832,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t launch the Android installer. Please try again.'**
   String get updateErrInstallFailed;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// No description provided for @historyWindowSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {days, plural, =1{1 day} other{{days} days}}'**
+  String historyWindowSubtitle(int days);
+
+  /// No description provided for @historyConfigureTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Configure history days'**
+  String get historyConfigureTooltip;
+
+  /// No description provided for @historyTabAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get historyTabAll;
+
+  /// No description provided for @historyTabTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get historyTabTasks;
+
+  /// No description provided for @historyTabShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get historyTabShopping;
+
+  /// No description provided for @historyFilterAllTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'All tasks'**
+  String get historyFilterAllTasks;
+
+  /// No description provided for @historyFilterRoutines.
+  ///
+  /// In en, this message translates to:
+  /// **'Routines'**
+  String get historyFilterRoutines;
+
+  /// No description provided for @historyFilterTodos.
+  ///
+  /// In en, this message translates to:
+  /// **'To-dos'**
+  String get historyFilterTodos;
+
+  /// No description provided for @historySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tasks or items…'**
+  String get historySearchHint;
+
+  /// No description provided for @historyKeepingBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking last {days, plural, =1{1 day} other{{days} days}}'**
+  String historyKeepingBanner(int days);
+
+  /// No description provided for @historyChangeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get historyChangeDays;
+
+  /// No description provided for @historyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No history yet'**
+  String get historyEmptyTitle;
+
+  /// No description provided for @historyEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed tasks and bought shopping items from the last {days, plural, =1{1 day} other{{days} days}} will appear here.'**
+  String historyEmptyBody(int days);
+
+  /// No description provided for @historyNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches that filter.'**
+  String get historyNoMatch;
+
+  /// No description provided for @historyKindTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'To-do'**
+  String get historyKindTodo;
+
+  /// No description provided for @historyKindRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Routine'**
+  String get historyKindRoutine;
+
+  /// No description provided for @historyDoneAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Done {when}'**
+  String historyDoneAt(Object when);
+
+  /// No description provided for @historyDoneBy.
+  ///
+  /// In en, this message translates to:
+  /// **'by {who}'**
+  String historyDoneBy(Object who);
+
+  /// No description provided for @historyNotClearedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'On list'**
+  String get historyNotClearedTag;
+
+  /// No description provided for @historyRetentionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History to keep'**
+  String get historyRetentionTitle;
+
+  /// No description provided for @historyRetentionLead.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose how many days of completed tasks and bought shopping items to track. Older history is removed automatically.'**
+  String get historyRetentionLead;
+
+  /// No description provided for @historyPresetDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{1 day} other{{days} days}}'**
+  String historyPresetDays(int days);
+
+  /// No description provided for @historyCustomDaysLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom days (1–365)'**
+  String get historyCustomDaysLabel;
+
+  /// No description provided for @historyDaysError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number between 1 and 365.'**
+  String get historyDaysError;
+
+  /// No description provided for @historySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get historySave;
+
+  /// No description provided for @historyRetentionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking last {days, plural, =1{1 day} other{{days} days}} of history'**
+  String historyRetentionSaved(int days);
+
+  /// No description provided for @historyRetentionSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity history'**
+  String get historyRetentionSetting;
+
+  /// No description provided for @historyRetentionSettingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Done tasks and bought shopping items'**
+  String get historyRetentionSettingSub;
+
+  /// No description provided for @historyKeepDaysValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {days, plural, =1{1 day} other{{days} days}}'**
+  String historyKeepDaysValue(int days);
 }
 
 class _AppLocalizationsDelegate

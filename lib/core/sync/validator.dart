@@ -274,6 +274,14 @@ class Validator {
       case 'trip_template_items':
         if (op.field == 'title' && !_len(value, 1, 80)) return _q('range');
 
+      case 'completion_logs':
+        if (op.field == 'kind' &&
+            (value is! String ||
+                const {'todo', 'routine', 'shopping'}.contains(value) ==
+                    false)) {
+          return _q('range');
+        }
+
       case 'backup_status':
         if (op.entityId != op.deviceId) return _q('ownOnly');
     }

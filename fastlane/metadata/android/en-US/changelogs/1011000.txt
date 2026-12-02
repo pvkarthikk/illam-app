@@ -1,0 +1,3 @@
+• Added Activity History screen for completed tasks (routines & to-dos) and bought shopping items, grouped by day with exact timestamps and who completed them.
+• Added History access from Tasks and Shopping, plus completion timestamps on done to-dos.
+• Configurable history retention (1–365 days, default 30 days) in History and Profile settings, with automatic pruning of older history.

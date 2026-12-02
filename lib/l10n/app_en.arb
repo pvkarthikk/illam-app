@@ -4637,5 +4637,87 @@
   "updateErrNetwork": "Couldn’t reach GitHub Releases. Check your connection and try again.",
   "updateErrChecksum": "Downloaded file failed SHA-256 verification and was deleted.",
   "updateErrUnsupportedAbi": "No compatible APK found for this phone’s CPU architecture.",
-  "updateErrInstallFailed": "Couldn’t launch the Android installer. Please try again."
+  "updateErrInstallFailed": "Couldn’t launch the Android installer. Please try again.",
+  "historyTitle": "History",
+  "historyWindowSubtitle": "Last {days, plural, =1{1 day} other{{days} days}}",
+  "@historyWindowSubtitle": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "historyConfigureTooltip": "Configure history days",
+  "historyTabAll": "All",
+  "historyTabTasks": "Tasks",
+  "historyTabShopping": "Shopping",
+  "historyFilterAllTasks": "All tasks",
+  "historyFilterRoutines": "Routines",
+  "historyFilterTodos": "To-dos",
+  "historySearchHint": "Search tasks or items…",
+  "historyKeepingBanner": "Tracking last {days, plural, =1{1 day} other{{days} days}}",
+  "@historyKeepingBanner": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "historyChangeDays": "Change",
+  "historyEmptyTitle": "No history yet",
+  "historyEmptyBody": "Completed tasks and bought shopping items from the last {days, plural, =1{1 day} other{{days} days}} will appear here.",
+  "@historyEmptyBody": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "historyNoMatch": "Nothing matches that filter.",
+  "historyKindTodo": "To-do",
+  "historyKindRoutine": "Routine",
+  "historyDoneAt": "Done {when}",
+  "@historyDoneAt": {
+    "placeholders": {
+      "when": {}
+    }
+  },
+  "historyDoneBy": "by {who}",
+  "@historyDoneBy": {
+    "placeholders": {
+      "who": {}
+    }
+  },
+  "historyNotClearedTag": "On list",
+  "historyRetentionTitle": "History to keep",
+  "historyRetentionLead": "Choose how many days of completed tasks and bought shopping items to track. Older history is removed automatically.",
+  "historyPresetDays": "{days, plural, =1{1 day} other{{days} days}}",
+  "@historyPresetDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "historyCustomDaysLabel": "Custom days (1–365)",
+  "historyDaysError": "Enter a number between 1 and 365.",
+  "historySave": "Save",
+  "historyRetentionSaved": "Tracking last {days, plural, =1{1 day} other{{days} days}} of history",
+  "@historyRetentionSaved": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "historyRetentionSetting": "Activity history",
+  "historyRetentionSettingSub": "Done tasks and bought shopping items",
+  "historyKeepDaysValue": "Last {days, plural, =1{1 day} other{{days} days}}",
+  "@historyKeepDaysValue": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  }
 }

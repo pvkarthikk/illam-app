@@ -6782,4 +6782,147 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get updateErrInstallFailed =>
       'Android इंस्टॉलर शुरू नहीं हो सका। कृपया फिर प्रयास करें।';
+
+  @override
+  String get historyTitle => 'इतिहास';
+
+  @override
+  String historyWindowSubtitle(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन',
+      one: '1 दिन',
+    );
+    return 'पिछले $_temp0';
+  }
+
+  @override
+  String get historyConfigureTooltip => 'इतिहास के दिन सेट करें';
+
+  @override
+  String get historyTabAll => 'सभी';
+
+  @override
+  String get historyTabTasks => 'काम';
+
+  @override
+  String get historyTabShopping => 'खरीदारी';
+
+  @override
+  String get historyFilterAllTasks => 'सभी काम';
+
+  @override
+  String get historyFilterRoutines => 'नियमित काम';
+
+  @override
+  String get historyFilterTodos => 'टू-डू';
+
+  @override
+  String get historySearchHint => 'काम या सामान खोजें…';
+
+  @override
+  String historyKeepingBanner(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन',
+      one: '1 दिन',
+    );
+    return 'पिछले $_temp0 का ट्रैक';
+  }
+
+  @override
+  String get historyChangeDays => 'बदलें';
+
+  @override
+  String get historyEmptyTitle => 'अभी कोई इतिहास नहीं है';
+
+  @override
+  String historyEmptyBody(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन',
+      one: '1 दिन',
+    );
+    return 'पिछले $_temp0 में पूरे हुए काम और खरीदा गया सामान यहाँ दिखेगा।';
+  }
+
+  @override
+  String get historyNoMatch => 'इस फ़िल्टर से कुछ मेल नहीं खाता।';
+
+  @override
+  String get historyKindTodo => 'टू-डू';
+
+  @override
+  String get historyKindRoutine => 'नियमित काम';
+
+  @override
+  String historyDoneAt(Object when) {
+    return 'पूरा हुआ: $when';
+  }
+
+  @override
+  String historyDoneBy(Object who) {
+    return '$who द्वारा';
+  }
+
+  @override
+  String get historyNotClearedTag => 'लिस्ट पर';
+
+  @override
+  String get historyRetentionTitle => 'इतिहास कितने दिन रखें';
+
+  @override
+  String get historyRetentionLead =>
+      'चुनें कि पूरे हुए काम और खरीदे गए सामान का इतिहास कितने दिनों तक ट्रैक करना है। पुराना इतिहास अपने आप हट जाता है।';
+
+  @override
+  String historyPresetDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन',
+      one: '1 दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get historyCustomDaysLabel => 'कस्टम दिन (1–365)';
+
+  @override
+  String get historyDaysError => '1 से 365 के बीच कोई संख्या दर्ज करें।';
+
+  @override
+  String get historySave => 'सेव करें';
+
+  @override
+  String historyRetentionSaved(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन',
+      one: '1 दिन',
+    );
+    return 'पिछले $_temp0 का इतिहास ट्रैक किया जा रहा है';
+  }
+
+  @override
+  String get historyRetentionSetting => 'गतिविधि इतिहास';
+
+  @override
+  String get historyRetentionSettingSub => 'पूरे हुए काम और खरीदा गया सामान';
+
+  @override
+  String historyKeepDaysValue(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days दिन',
+      one: '1 दिन',
+    );
+    return 'पिछले $_temp0';
+  }
 }

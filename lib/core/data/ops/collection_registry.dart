@@ -43,6 +43,7 @@ class CollectionRegistry {
       db.pantry,
       db.routines,
       db.todos,
+      db.completionLogs,
       db.trips,
       db.tripItems,
       db.tripTemplateItems,

@@ -25,6 +25,7 @@ import 'package:nm_flat/features/account/update_sheet.dart';
 import 'package:nm_flat/features/account/whats_new_sheet.dart';
 import 'package:nm_flat/features/backup/backup_controller.dart';
 import 'package:nm_flat/features/backup/backup_texts.dart';
+import 'package:nm_flat/features/history/history_retention_sheet.dart';
 import 'package:nm_flat/features/staff/staff_providers.dart';
 import 'package:nm_flat/l10n/gen/app_localizations.dart';
 
@@ -498,6 +499,15 @@ class ProfileOnThisPhoneSection extends ConsumerWidget {
                   label: l10n.profileAppearance,
                   value: modeLabel,
                   onTap: () => _pickAppearance(context, ref),
+                ),
+                Divider(height: 1, color: c.line),
+                SettingsRow(
+                  label: l10n.historyRetentionSetting,
+                  value: l10n.historyKeepDaysValue(
+                    ref.watch(historyRetentionDaysProvider),
+                  ),
+                  sub: l10n.historyRetentionSettingSub,
+                  onTap: () => showHistoryRetentionSheet(context, ref),
                 ),
                 if (kDebugMode) ...[
                   Divider(height: 1, color: c.line),

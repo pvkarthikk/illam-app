@@ -6,6 +6,7 @@ import 'package:nm_flat/core/data/ops/change_writer.dart';
 import 'package:nm_flat/core/data/ops/undo.dart';
 import 'package:nm_flat/core/data/prefs/device_prefs.dart';
 import 'package:nm_flat/core/domain/routine_state.dart';
+import 'package:nm_flat/core/time/clock.dart';
 import 'package:nm_flat/l10n/gen/app_localizations.dart';
 
 class TaskPerson {
@@ -39,11 +40,13 @@ class AssignedWork {
 }
 
 class TasksRepo {
-  TasksRepo(this.db, this.changes, this.prefs);
+  TasksRepo(this.db, this.changes, this.prefs, [Clock? clock])
+    : clock = clock ?? SystemClock();
 
   final NestDatabase db;
   final ChangeWriter changes;
   final DevicePrefs prefs;
+  final Clock clock;
 
   String get _me => prefs.memberId ?? prefs.deviceId;
 
@@ -101,23 +104,47 @@ class TasksRepo {
             ..orderBy([(t) => OrderingTerm.asc(t.due)]))
           .watch();
 
-  Stream<List<TodoRow>> watchDoneTodos(String homeId) =>
-      (db.select(db.todos)
-            ..where(
-              (t) =>
-                  t.homeId.equals(homeId) &
-                  t.deleted.equals(false) &
-                  t.done.equals(true),
-            )
-            ..orderBy([(t) => OrderingTerm.desc(t.doneAt)])
-            ..limit(50))
-          .watch();
+  Stream<List<TodoRow>> watchDoneTodos(String homeId, {int? sinceMs}) {
+    final q = db.select(db.todos)
+      ..where((t) {
+        final base =
+            t.homeId.equals(homeId) &
+            t.deleted.equals(false) &
+            t.done.equals(true);
+        return sinceMs == null
+            ? base
+            : base & t.doneAt.isBiggerOrEqualValue(sinceMs);
+      })
+      ..orderBy([(t) => OrderingTerm.desc(t.doneAt)]);
+    if (sinceMs == null) {
+      q.limit(50);
+    }
+    return q.watch();
+  }
 
-  Future<ChangeResult> markRoutineDone(String id, String today) =>
-      changes.write('Routine done', (c) {
-        c.set('routines', id, 'last_done', today);
-        c.set('routines', id, 'last_done_by', _me);
-      });
+  Future<ChangeResult> markRoutineDone(String id, String today) async {
+    final routine = await (db.select(
+      db.routines,
+    )..where((r) => r.id.equals(id))).getSingleOrNull();
+    final nowMs = clock.nowMs;
+    return changes.write('Routine done', (c) {
+      c.set('routines', id, 'last_done', today);
+      c.set('routines', id, 'last_done_by', _me);
+      if (routine != null) {
+        c.create('completion_logs', {
+          'kind': 'routine',
+          'entity_id': routine.id,
+          'title': routine.name,
+          'detail': routine.room,
+          'bucket': routine.assignee,
+          'category': '',
+          'done_at': nowMs,
+          'done_date': today,
+          'done_by': _me,
+        });
+      }
+    });
+  }
 
   Future<ChangeResult> createRoutine({
     required String name,
@@ -167,12 +194,7 @@ class TasksRepo {
   Future<ChangeResult> setTodoDone(String id, bool done) =>
       changes.write('To-do', (c) {
         c.set('todos', id, 'done', done);
-        c.set(
-          'todos',
-          id,
-          'done_at',
-          done ? DateTime.now().millisecondsSinceEpoch : null,
-        );
+        c.set('todos', id, 'done_at', done ? clock.nowMs : null);
         c.set('todos', id, 'done_by', done ? _me : null);
       });
 

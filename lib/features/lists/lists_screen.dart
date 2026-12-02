@@ -146,13 +146,28 @@ class _ListsScreenState extends ConsumerState<ListsScreen> {
               eyebrow: l10n.listsEyebrow,
               title: l10n.listsTitle,
               actions: [
-                if (hasOfflineOpen)
+                if (hasOfflineOpen) ...[
+                  IconButton(
+                    tooltip: l10n.historyTitle,
+                    icon: const Icon(Icons.history_rounded),
+                    onPressed: () =>
+                        context.push('${Routes.history}?tab=shopping'),
+                  ),
                   NestButton(
                     label: l10n.listsStoreMode,
                     icon: Icons.storefront_outlined,
                     kind: NestButtonKind.ghost,
                     size: NestButtonSize.sm,
                     onPressed: () => context.push(Routes.listsStore),
+                  ),
+                ] else
+                  NestButton(
+                    label: l10n.historyTitle,
+                    icon: Icons.history_rounded,
+                    kind: NestButtonKind.ghost,
+                    size: NestButtonSize.sm,
+                    onPressed: () =>
+                        context.push('${Routes.history}?tab=shopping'),
                   ),
               ],
             ),

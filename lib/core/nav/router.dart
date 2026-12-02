@@ -17,6 +17,7 @@ import 'package:nm_flat/features/debug/debug_screen.dart';
 import 'package:nm_flat/features/debug/gallery_screen.dart';
 import 'package:nm_flat/features/debug/sync_lab_screen.dart';
 import 'package:nm_flat/features/gmail_import/gmail_import_screen.dart';
+import 'package:nm_flat/features/history/history_screen.dart';
 import 'package:nm_flat/features/invite/invite_screen.dart';
 import 'package:nm_flat/features/lists/lists_screen.dart';
 import 'package:nm_flat/features/meals/cook_screen.dart';
@@ -217,6 +218,12 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: Routes.gmailImport,
         builder: (_, _) => const GmailImportScreen(),
+      ),
+      GoRoute(
+        path: Routes.history,
+        builder: (_, state) => HistoryScreen(
+          initialTab: state.uri.queryParameters['tab'] ?? 'all',
+        ),
       ),
       GoRoute(
         path: Routes.invite,
