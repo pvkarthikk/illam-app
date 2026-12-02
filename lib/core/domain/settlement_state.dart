@@ -11,6 +11,8 @@ class AttemptData {
     this.createdAt = 0,
     this.byMember = '',
     this.expenseId,
+    this.paidAt,
+    this.note,
   });
 
   final String id;
@@ -24,6 +26,10 @@ class AttemptData {
   final int createdAt;
   final String byMember;
   final String? expenseId;
+  final int? paidAt;
+  final String? note;
+
+  int get effectivePaidAt => paidAt ?? createdAt;
 }
 
 enum SettlementStatus { unsettled, paid, closedZero }

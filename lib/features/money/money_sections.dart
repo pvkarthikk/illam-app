@@ -473,6 +473,15 @@ class SpendRow extends ConsumerWidget {
                         ),
                         style: NestText.meta13.copyWith(color: c.ink3),
                       ),
+                      if (e.note != null && e.note!.trim().isNotEmpty) ...[
+                        const SizedBox(height: 2),
+                        Text(
+                          e.note!.trim(),
+                          style: NestText.meta13.copyWith(color: c.ink2),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ],
                     ],
                   ),
                 ),

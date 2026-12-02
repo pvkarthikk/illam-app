@@ -7717,6 +7717,24 @@ class $SettlementAttemptsTable extends SettlementAttempts
     requiredDuringInsert: false,
     defaultValue: const Constant(''),
   );
+  static const VerificationMeta _paidAtMeta = const VerificationMeta('paidAt');
+  @override
+  late final GeneratedColumn<int> paidAt = GeneratedColumn<int>(
+    'paid_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -7738,6 +7756,8 @@ class $SettlementAttemptsTable extends SettlementAttempts
     prevTransferIds,
     expenseId,
     byMember,
+    paidAt,
+    note,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -7878,6 +7898,18 @@ class $SettlementAttemptsTable extends SettlementAttempts
         byMember.isAcceptableOrUnknown(data['by_member']!, _byMemberMeta),
       );
     }
+    if (data.containsKey('paid_at')) {
+      context.handle(
+        _paidAtMeta,
+        paidAt.isAcceptableOrUnknown(data['paid_at']!, _paidAtMeta),
+      );
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
     return context;
   }
 
@@ -7963,6 +7995,14 @@ class $SettlementAttemptsTable extends SettlementAttempts
         DriftSqlType.string,
         data['${effectivePrefix}by_member'],
       )!,
+      paidAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}paid_at'],
+      ),
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
     );
   }
 
@@ -7993,6 +8033,8 @@ class SettlementAttemptRow extends DataClass
   final String? prevTransferIds;
   final String? expenseId;
   final String byMember;
+  final int? paidAt;
+  final String? note;
   const SettlementAttemptRow({
     required this.id,
     required this.homeId,
@@ -8013,6 +8055,8 @@ class SettlementAttemptRow extends DataClass
     this.prevTransferIds,
     this.expenseId,
     required this.byMember,
+    this.paidAt,
+    this.note,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -8046,6 +8090,12 @@ class SettlementAttemptRow extends DataClass
       map['expense_id'] = Variable<String>(expenseId);
     }
     map['by_member'] = Variable<String>(byMember);
+    if (!nullToAbsent || paidAt != null) {
+      map['paid_at'] = Variable<int>(paidAt);
+    }
+    if (!nullToAbsent || note != null) {
+      map['note'] = Variable<String>(note);
+    }
     return map;
   }
 
@@ -8080,6 +8130,10 @@ class SettlementAttemptRow extends DataClass
           ? const Value.absent()
           : Value(expenseId),
       byMember: Value(byMember),
+      paidAt: paidAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(paidAt),
+      note: note == null && nullToAbsent ? const Value.absent() : Value(note),
     );
   }
 
@@ -8108,6 +8162,8 @@ class SettlementAttemptRow extends DataClass
       prevTransferIds: serializer.fromJson<String?>(json['prevTransferIds']),
       expenseId: serializer.fromJson<String?>(json['expenseId']),
       byMember: serializer.fromJson<String>(json['byMember']),
+      paidAt: serializer.fromJson<int?>(json['paidAt']),
+      note: serializer.fromJson<String?>(json['note']),
     );
   }
   @override
@@ -8133,6 +8189,8 @@ class SettlementAttemptRow extends DataClass
       'prevTransferIds': serializer.toJson<String?>(prevTransferIds),
       'expenseId': serializer.toJson<String?>(expenseId),
       'byMember': serializer.toJson<String>(byMember),
+      'paidAt': serializer.toJson<int?>(paidAt),
+      'note': serializer.toJson<String?>(note),
     };
   }
 
@@ -8156,6 +8214,8 @@ class SettlementAttemptRow extends DataClass
     Value<String?> prevTransferIds = const Value.absent(),
     Value<String?> expenseId = const Value.absent(),
     String? byMember,
+    Value<int?> paidAt = const Value.absent(),
+    Value<String?> note = const Value.absent(),
   }) => SettlementAttemptRow(
     id: id ?? this.id,
     homeId: homeId ?? this.homeId,
@@ -8180,6 +8240,8 @@ class SettlementAttemptRow extends DataClass
         : this.prevTransferIds,
     expenseId: expenseId.present ? expenseId.value : this.expenseId,
     byMember: byMember ?? this.byMember,
+    paidAt: paidAt.present ? paidAt.value : this.paidAt,
+    note: note.present ? note.value : this.note,
   );
   SettlementAttemptRow copyWithCompanion(SettlementAttemptsCompanion data) {
     return SettlementAttemptRow(
@@ -8212,6 +8274,8 @@ class SettlementAttemptRow extends DataClass
           : this.prevTransferIds,
       expenseId: data.expenseId.present ? data.expenseId.value : this.expenseId,
       byMember: data.byMember.present ? data.byMember.value : this.byMember,
+      paidAt: data.paidAt.present ? data.paidAt.value : this.paidAt,
+      note: data.note.present ? data.note.value : this.note,
     );
   }
 
@@ -8236,13 +8300,15 @@ class SettlementAttemptRow extends DataClass
           ..write('deltaPaise: $deltaPaise, ')
           ..write('prevTransferIds: $prevTransferIds, ')
           ..write('expenseId: $expenseId, ')
-          ..write('byMember: $byMember')
+          ..write('byMember: $byMember, ')
+          ..write('paidAt: $paidAt, ')
+          ..write('note: $note')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     homeId,
     deleted,
@@ -8262,7 +8328,9 @@ class SettlementAttemptRow extends DataClass
     prevTransferIds,
     expenseId,
     byMember,
-  );
+    paidAt,
+    note,
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -8285,7 +8353,9 @@ class SettlementAttemptRow extends DataClass
           other.deltaPaise == this.deltaPaise &&
           other.prevTransferIds == this.prevTransferIds &&
           other.expenseId == this.expenseId &&
-          other.byMember == this.byMember);
+          other.byMember == this.byMember &&
+          other.paidAt == this.paidAt &&
+          other.note == this.note);
 }
 
 class SettlementAttemptsCompanion
@@ -8309,6 +8379,8 @@ class SettlementAttemptsCompanion
   final Value<String?> prevTransferIds;
   final Value<String?> expenseId;
   final Value<String> byMember;
+  final Value<int?> paidAt;
+  final Value<String?> note;
   final Value<int> rowid;
   const SettlementAttemptsCompanion({
     this.id = const Value.absent(),
@@ -8330,6 +8402,8 @@ class SettlementAttemptsCompanion
     this.prevTransferIds = const Value.absent(),
     this.expenseId = const Value.absent(),
     this.byMember = const Value.absent(),
+    this.paidAt = const Value.absent(),
+    this.note = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   SettlementAttemptsCompanion.insert({
@@ -8352,6 +8426,8 @@ class SettlementAttemptsCompanion
     this.prevTransferIds = const Value.absent(),
     this.expenseId = const Value.absent(),
     this.byMember = const Value.absent(),
+    this.paidAt = const Value.absent(),
+    this.note = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        homeId = Value(homeId);
@@ -8375,6 +8451,8 @@ class SettlementAttemptsCompanion
     Expression<String>? prevTransferIds,
     Expression<String>? expenseId,
     Expression<String>? byMember,
+    Expression<int>? paidAt,
+    Expression<String>? note,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -8397,6 +8475,8 @@ class SettlementAttemptsCompanion
       if (prevTransferIds != null) 'prev_transfer_ids': prevTransferIds,
       if (expenseId != null) 'expense_id': expenseId,
       if (byMember != null) 'by_member': byMember,
+      if (paidAt != null) 'paid_at': paidAt,
+      if (note != null) 'note': note,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -8421,6 +8501,8 @@ class SettlementAttemptsCompanion
     Value<String?>? prevTransferIds,
     Value<String?>? expenseId,
     Value<String>? byMember,
+    Value<int?>? paidAt,
+    Value<String?>? note,
     Value<int>? rowid,
   }) {
     return SettlementAttemptsCompanion(
@@ -8443,6 +8525,8 @@ class SettlementAttemptsCompanion
       prevTransferIds: prevTransferIds ?? this.prevTransferIds,
       expenseId: expenseId ?? this.expenseId,
       byMember: byMember ?? this.byMember,
+      paidAt: paidAt ?? this.paidAt,
+      note: note ?? this.note,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -8507,6 +8591,12 @@ class SettlementAttemptsCompanion
     if (byMember.present) {
       map['by_member'] = Variable<String>(byMember.value);
     }
+    if (paidAt.present) {
+      map['paid_at'] = Variable<int>(paidAt.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -8535,6 +8625,8 @@ class SettlementAttemptsCompanion
           ..write('prevTransferIds: $prevTransferIds, ')
           ..write('expenseId: $expenseId, ')
           ..write('byMember: $byMember, ')
+          ..write('paidAt: $paidAt, ')
+          ..write('note: $note, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -25973,6 +26065,8 @@ typedef $$SettlementAttemptsTableCreateCompanionBuilder =
       Value<String?> prevTransferIds,
       Value<String?> expenseId,
       Value<String> byMember,
+      Value<int?> paidAt,
+      Value<String?> note,
       Value<int> rowid,
     });
 typedef $$SettlementAttemptsTableUpdateCompanionBuilder =
@@ -25996,6 +26090,8 @@ typedef $$SettlementAttemptsTableUpdateCompanionBuilder =
       Value<String?> prevTransferIds,
       Value<String?> expenseId,
       Value<String> byMember,
+      Value<int?> paidAt,
+      Value<String?> note,
       Value<int> rowid,
     });
 
@@ -26100,6 +26196,16 @@ class $$SettlementAttemptsTableFilterComposer
 
   ColumnFilters<String> get byMember => $composableBuilder(
     column: $table.byMember,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get paidAt => $composableBuilder(
+    column: $table.paidAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -26207,6 +26313,16 @@ class $$SettlementAttemptsTableOrderingComposer
     column: $table.byMember,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get paidAt => $composableBuilder(
+    column: $table.paidAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$SettlementAttemptsTableAnnotationComposer
@@ -26284,6 +26400,12 @@ class $$SettlementAttemptsTableAnnotationComposer
 
   GeneratedColumn<String> get byMember =>
       $composableBuilder(column: $table.byMember, builder: (column) => column);
+
+  GeneratedColumn<int> get paidAt =>
+      $composableBuilder(column: $table.paidAt, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
 }
 
 class $$SettlementAttemptsTableTableManager
@@ -26345,6 +26467,8 @@ class $$SettlementAttemptsTableTableManager
                 Value<String?> prevTransferIds = const Value.absent(),
                 Value<String?> expenseId = const Value.absent(),
                 Value<String> byMember = const Value.absent(),
+                Value<int?> paidAt = const Value.absent(),
+                Value<String?> note = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SettlementAttemptsCompanion(
                 id: id,
@@ -26366,6 +26490,8 @@ class $$SettlementAttemptsTableTableManager
                 prevTransferIds: prevTransferIds,
                 expenseId: expenseId,
                 byMember: byMember,
+                paidAt: paidAt,
+                note: note,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -26389,6 +26515,8 @@ class $$SettlementAttemptsTableTableManager
                 Value<String?> prevTransferIds = const Value.absent(),
                 Value<String?> expenseId = const Value.absent(),
                 Value<String> byMember = const Value.absent(),
+                Value<int?> paidAt = const Value.absent(),
+                Value<String?> note = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => SettlementAttemptsCompanion.insert(
                 id: id,
@@ -26410,6 +26538,8 @@ class $$SettlementAttemptsTableTableManager
                 prevTransferIds: prevTransferIds,
                 expenseId: expenseId,
                 byMember: byMember,
+                paidAt: paidAt,
+                note: note,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

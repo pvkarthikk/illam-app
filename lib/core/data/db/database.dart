@@ -96,7 +96,7 @@ class NestDatabase extends _$NestDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 17; // raise by 1 for every table change
+  int get schemaVersion => 18; // raise by 1 for every table change
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -150,6 +150,16 @@ class NestDatabase extends _$NestDatabase {
           await m.createTable(schema.completionLogs);
           await m.createIndex(schema.completionLogsHomeKindAt);
           await m.createIndex(schema.completionLogsHomeAt);
+        },
+        from17To18: (m, schema) async {
+          await m.addColumn(
+            schema.settlementAttempts,
+            schema.settlementAttempts.paidAt,
+          );
+          await m.addColumn(
+            schema.settlementAttempts,
+            schema.settlementAttempts.note,
+          );
         },
       )(m, from, to);
     },

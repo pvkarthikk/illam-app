@@ -6909,4 +6909,45 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return 'Last $_temp0';
   }
+
+  @override
+  String get salaryPaidWhen => 'Paid on';
+
+  @override
+  String get salaryPaidDateLabel => 'Pick date';
+
+  @override
+  String get salaryPaidTimeLabel => 'Pick time';
+
+  @override
+  String get salaryPaidComments => 'Comments (optional)';
+
+  @override
+  String get salaryPaidCommentsHint => 'e.g. Paid via UPI, included bonus';
+
+  @override
+  String get salaryAddToExpense => 'Add to expenses';
+
+  @override
+  String get salaryAddToExpenseSub =>
+      'You can edit or delete it later in Money.';
+
+  @override
+  String salaryPaidSnackNoExpense(Object amount, Object name) {
+    return '$amount paid to $name';
+  }
+
+  @override
+  String salaryPaidDateTime(Object date, Object time) {
+    return 'Paid on $date · $time';
+  }
+
+  @override
+  String get salaryEditPayment => 'Edit payment details';
+
+  @override
+  String get salaryPaymentUpdatedSnack => 'Payment details updated';
+
+  @override
+  String get salaryViewExpense => 'View or edit in Money';
 }

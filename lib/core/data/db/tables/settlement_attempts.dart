@@ -17,4 +17,6 @@ class SettlementAttempts extends Table with SyncedColumns {
   TextColumn get prevTransferIds => text().nullable()();
   TextColumn get expenseId => text().nullable()();
   TextColumn get byMember => text().withDefault(const Constant(''))();
+  IntColumn get paidAt => integer().nullable()();
+  TextColumn get note => text().nullable()();
 }

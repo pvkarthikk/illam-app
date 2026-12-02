@@ -1812,5 +1812,17 @@
   "historyRetentionSaved": "கடந்த {days, plural, =1{1 நாள்} other{{days} நாட்கள்}} வரலாறு கண்காணிக்கப்படுகிறது",
   "historyRetentionSetting": "செயல்பாட்டு வரலாறு",
   "historyRetentionSettingSub": "முடித்த பணிகள் மற்றும் வாங்கிய பொருட்கள்",
-  "historyKeepDaysValue": "கடந்த {days, plural, =1{1 நாள்} other{{days} நாட்கள்}}"
+  "historyKeepDaysValue": "கடந்த {days, plural, =1{1 நாள்} other{{days} நாட்கள்}}",
+  "salaryPaidWhen": "கொடுத்த தேதி & நேரம்",
+  "salaryPaidDateLabel": "தேதி தேர்வு",
+  "salaryPaidTimeLabel": "நேரம் தேர்வு",
+  "salaryPaidComments": "குறிப்புகள் (விருப்பம்)",
+  "salaryPaidCommentsHint": "எ.கா. UPI மூலம் கொடுத்தேன், போனஸ் உட்பட",
+  "salaryAddToExpense": "செலவில் சேர்",
+  "salaryAddToExpenseSub": "பின்னர் 'பணம்' பகுதியில் மாற்றலாம் அல்லது நீக்கலாம்.",
+  "salaryPaidSnackNoExpense": "{name}-க்கு {amount} கொடுக்கப்பட்டது",
+  "salaryPaidDateTime": "கொடுத்தது: {date} · {time}",
+  "salaryEditPayment": "கொடுத்த விவரத்தை மாற்று",
+  "salaryPaymentUpdatedSnack": "கொடுத்த விவரம் புதுப்பிக்கப்பட்டது",
+  "salaryViewExpense": "'பணம்' பகுதியில் பார் அல்லது மாற்று"
 }

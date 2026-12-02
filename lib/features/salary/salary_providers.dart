@@ -56,6 +56,8 @@ AttemptData attemptFromRow(SettlementAttemptRow r) {
     createdAt: r.createdAt,
     byMember: r.byMember,
     expenseId: r.expenseId,
+    paidAt: r.paidAt,
+    note: r.note,
   );
 }
 

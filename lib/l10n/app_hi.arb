@@ -1812,5 +1812,17 @@
   "historyRetentionSaved": "पिछले {days, plural, =1{1 दिन} other{{days} दिन}} का इतिहास ट्रैक किया जा रहा है",
   "historyRetentionSetting": "गतिविधि इतिहास",
   "historyRetentionSettingSub": "पूरे हुए काम और खरीदा गया सामान",
-  "historyKeepDaysValue": "पिछले {days, plural, =1{1 दिन} other{{days} दिन}}"
+  "historyKeepDaysValue": "पिछले {days, plural, =1{1 दिन} other{{days} दिन}}",
+  "salaryPaidWhen": "भुगतान की तारीख़ और समय",
+  "salaryPaidDateLabel": "तारीख़ चुनें",
+  "salaryPaidTimeLabel": "समय चुनें",
+  "salaryPaidComments": "टिप्पणी (वैकल्पिक)",
+  "salaryPaidCommentsHint": "जैसे: UPI से भुगतान किया, बोनस शामिल",
+  "salaryAddToExpense": "खर्च में जोड़ें",
+  "salaryAddToExpenseSub": "आप बाद में 'पैसे' में इसे बदल या हटा सकते हैं।",
+  "salaryPaidSnackNoExpense": "{name} को {amount} का भुगतान हुआ",
+  "salaryPaidDateTime": "भुगतान: {date} · {time}",
+  "salaryEditPayment": "भुगतान विवरण बदलें",
+  "salaryPaymentUpdatedSnack": "भुगतान विवरण अपडेट किया गया",
+  "salaryViewExpense": "'पैसे' में देखें या बदलें"
 }

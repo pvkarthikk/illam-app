@@ -26,7 +26,9 @@ Future<void> showSpendSheet(
   final today = ref.read(todayDateProvider);
   final me = ref.read(myMemberIdProvider);
 
-  if (existing != null && existing.source == 'salary') {
+  if (existing != null &&
+      existing.source == 'salary' &&
+      !ref.read(isAdminProvider)) {
     await showNestSheet<void>(
       context,
       (_) => _LockedSpendSheet.salary(existing: existing, today: today),
@@ -475,6 +477,7 @@ class _SpendSheetState extends ConsumerState<SpendSheet> {
         ExpansionTile(
           tilePadding: EdgeInsets.zero,
           childrenPadding: const EdgeInsets.only(bottom: 8),
+          initiallyExpanded: (widget.existing?.note ?? '').trim().isNotEmpty,
           title: Text(
             l10n.moneyMore,
             style: NestText.meta13.copyWith(color: c.ink2),

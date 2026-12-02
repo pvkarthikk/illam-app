@@ -6925,4 +6925,45 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return 'पिछले $_temp0';
   }
+
+  @override
+  String get salaryPaidWhen => 'भुगतान की तारीख़ और समय';
+
+  @override
+  String get salaryPaidDateLabel => 'तारीख़ चुनें';
+
+  @override
+  String get salaryPaidTimeLabel => 'समय चुनें';
+
+  @override
+  String get salaryPaidComments => 'टिप्पणी (वैकल्पिक)';
+
+  @override
+  String get salaryPaidCommentsHint => 'जैसे: UPI से भुगतान किया, बोनस शामिल';
+
+  @override
+  String get salaryAddToExpense => 'खर्च में जोड़ें';
+
+  @override
+  String get salaryAddToExpenseSub =>
+      'आप बाद में \'पैसे\' में इसे बदल या हटा सकते हैं।';
+
+  @override
+  String salaryPaidSnackNoExpense(Object amount, Object name) {
+    return '$name को $amount का भुगतान हुआ';
+  }
+
+  @override
+  String salaryPaidDateTime(Object date, Object time) {
+    return 'भुगतान: $date · $time';
+  }
+
+  @override
+  String get salaryEditPayment => 'भुगतान विवरण बदलें';
+
+  @override
+  String get salaryPaymentUpdatedSnack => 'भुगतान विवरण अपडेट किया गया';
+
+  @override
+  String get salaryViewExpense => '\'पैसे\' में देखें या बदलें';
 }

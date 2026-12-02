@@ -1,0 +1,3 @@
+• Mark staff salary as paid with exact payment date & time and an optional comments box.
+• View or edit paid date, time, and comments anytime on the Salary screen.
+• Salary payments are added to Money expenses by default (with comments) and can now be edited or deleted directly in Money.

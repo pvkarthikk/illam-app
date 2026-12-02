@@ -4719,5 +4719,29 @@
         "type": "int"
       }
     }
-  }
+  },
+  "salaryPaidWhen": "Paid on",
+  "salaryPaidDateLabel": "Pick date",
+  "salaryPaidTimeLabel": "Pick time",
+  "salaryPaidComments": "Comments (optional)",
+  "salaryPaidCommentsHint": "e.g. Paid via UPI, included bonus",
+  "salaryAddToExpense": "Add to expenses",
+  "salaryAddToExpenseSub": "You can edit or delete it later in Money.",
+  "salaryPaidSnackNoExpense": "{amount} paid to {name}",
+  "@salaryPaidSnackNoExpense": {
+    "placeholders": {
+      "amount": {},
+      "name": {}
+    }
+  },
+  "salaryPaidDateTime": "Paid on {date} · {time}",
+  "@salaryPaidDateTime": {
+    "placeholders": {
+      "date": {},
+      "time": {}
+    }
+  },
+  "salaryEditPayment": "Edit payment details",
+  "salaryPaymentUpdatedSnack": "Payment details updated",
+  "salaryViewExpense": "View or edit in Money"
 }

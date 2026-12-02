@@ -11012,6 +11012,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last {days, plural, =1{1 day} other{{days} days}}'**
   String historyKeepDaysValue(int days);
+
+  /// No description provided for @salaryPaidWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on'**
+  String get salaryPaidWhen;
+
+  /// No description provided for @salaryPaidDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick date'**
+  String get salaryPaidDateLabel;
+
+  /// No description provided for @salaryPaidTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick time'**
+  String get salaryPaidTimeLabel;
+
+  /// No description provided for @salaryPaidComments.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments (optional)'**
+  String get salaryPaidComments;
+
+  /// No description provided for @salaryPaidCommentsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Paid via UPI, included bonus'**
+  String get salaryPaidCommentsHint;
+
+  /// No description provided for @salaryAddToExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to expenses'**
+  String get salaryAddToExpense;
+
+  /// No description provided for @salaryAddToExpenseSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You can edit or delete it later in Money.'**
+  String get salaryAddToExpenseSub;
+
+  /// No description provided for @salaryPaidSnackNoExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} paid to {name}'**
+  String salaryPaidSnackNoExpense(Object amount, Object name);
+
+  /// No description provided for @salaryPaidDateTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on {date} · {time}'**
+  String salaryPaidDateTime(Object date, Object time);
+
+  /// No description provided for @salaryEditPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit payment details'**
+  String get salaryEditPayment;
+
+  /// No description provided for @salaryPaymentUpdatedSnack.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment details updated'**
+  String get salaryPaymentUpdatedSnack;
+
+  /// No description provided for @salaryViewExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'View or edit in Money'**
+  String get salaryViewExpense;
 }
 
 class _AppLocalizationsDelegate

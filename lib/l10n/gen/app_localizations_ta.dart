@@ -6979,4 +6979,46 @@ class AppLocalizationsTa extends AppLocalizations {
     );
     return 'கடந்த $_temp0';
   }
+
+  @override
+  String get salaryPaidWhen => 'கொடுத்த தேதி & நேரம்';
+
+  @override
+  String get salaryPaidDateLabel => 'தேதி தேர்வு';
+
+  @override
+  String get salaryPaidTimeLabel => 'நேரம் தேர்வு';
+
+  @override
+  String get salaryPaidComments => 'குறிப்புகள் (விருப்பம்)';
+
+  @override
+  String get salaryPaidCommentsHint =>
+      'எ.கா. UPI மூலம் கொடுத்தேன், போனஸ் உட்பட';
+
+  @override
+  String get salaryAddToExpense => 'செலவில் சேர்';
+
+  @override
+  String get salaryAddToExpenseSub =>
+      'பின்னர் \'பணம்\' பகுதியில் மாற்றலாம் அல்லது நீக்கலாம்.';
+
+  @override
+  String salaryPaidSnackNoExpense(Object amount, Object name) {
+    return '$name-க்கு $amount கொடுக்கப்பட்டது';
+  }
+
+  @override
+  String salaryPaidDateTime(Object date, Object time) {
+    return 'கொடுத்தது: $date · $time';
+  }
+
+  @override
+  String get salaryEditPayment => 'கொடுத்த விவரத்தை மாற்று';
+
+  @override
+  String get salaryPaymentUpdatedSnack => 'கொடுத்த விவரம் புதுப்பிக்கப்பட்டது';
+
+  @override
+  String get salaryViewExpense => '\'பணம்\' பகுதியில் பார் அல்லது மாற்று';
 }

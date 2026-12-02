@@ -9,6 +9,7 @@ import 'package:nm_flat/core/data/prefs/device_prefs.dart';
 import 'package:nm_flat/core/data/repo/expenses_repo.dart';
 import 'package:nm_flat/core/domain/payroll.dart';
 import 'package:nm_flat/core/domain/salary_months.dart';
+import 'package:nm_flat/core/time/dates.dart';
 
 class SalaryRepo {
   SalaryRepo(this.db, this.changes, this.expenses, this.prefs);
@@ -181,7 +182,14 @@ class SalaryRepo {
     required String merchantText,
     required String today,
     String? date,
+    int? paidAt,
+    String? note,
+    bool addToExpense = true,
   }) => changes.write('Salary paid', (c) {
+    final cleanNote = (note != null && note.trim().isNotEmpty)
+        ? note.trim()
+        : null;
+    final paidDate = date ?? (paidAt != null ? Dates.dateOfMs(paidAt) : today);
     final attemptId = c.create('settlement_attempts', {
       'staff_id': staffId,
       'month': month,
@@ -191,23 +199,62 @@ class SalaryRepo {
       'net_paise': r.netRupees * 100,
       'breakdown_json': jsonEncode(r.toJson()),
       'by_member': _me,
+      'paid_at': ?paidAt,
+      'note': ?cleanNote,
     });
-    final expenseId = expenses.createIn(
-      c,
-      NewExpense(
-        amountPaise: r.toPayRupees * 100,
-        merchant: merchantText,
-        category: 'Staff',
-        method: method,
-        date: date ?? today,
-        source: 'salary',
-        forMonth: month,
-        staffId: staffId,
-        settlementAttemptId: attemptId,
-      ),
-    );
-    c.set('settlement_attempts', attemptId, 'expense_id', expenseId);
+    if (addToExpense) {
+      final expenseId = expenses.createIn(
+        c,
+        NewExpense(
+          amountPaise: r.toPayRupees * 100,
+          merchant: merchantText,
+          category: 'Staff',
+          method: method,
+          date: paidDate,
+          source: 'salary',
+          forMonth: month,
+          staffId: staffId,
+          settlementAttemptId: attemptId,
+          note: cleanNote,
+        ),
+      );
+      c.set('settlement_attempts', attemptId, 'expense_id', expenseId);
+    }
   });
+
+  Future<ChangeResult> updatePaymentDetails({
+    required String attemptId,
+    required String method,
+    required int paidAt,
+    String? note,
+    String? expenseId,
+  }) async {
+    final cleanNote = (note != null && note.trim().isNotEmpty)
+        ? note.trim()
+        : null;
+    ExpenseRow? linkedExp;
+    if (expenseId != null && expenseId.isNotEmpty) {
+      linkedExp =
+          await (db.select(db.expenses)..where(
+                (e) => e.id.equals(expenseId) & e.deleted.equals(false),
+              ))
+              .getSingleOrNull();
+    }
+    return changes.write('Salary payment updated', (c) {
+      c.setAll('settlement_attempts', attemptId, {
+        'method': method,
+        'paid_at': paidAt,
+        'note': cleanNote,
+      });
+      if (linkedExp != null) {
+        c.setAll('expenses', linkedExp.id, {
+          'method': method,
+          'date': Dates.dateOfMs(paidAt),
+          'note': cleanNote,
+        });
+      }
+    });
+  }
 
   Future<ChangeResult> closeAtZero({
     required String staffId,
