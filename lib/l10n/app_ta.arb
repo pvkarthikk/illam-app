@@ -1824,5 +1824,10 @@
   "salaryPaidDateTime": "கொடுத்தது: {date} · {time}",
   "salaryEditPayment": "கொடுத்த விவரத்தை மாற்று",
   "salaryPaymentUpdatedSnack": "கொடுத்த விவரம் புதுப்பிக்கப்பட்டது",
-  "salaryViewExpense": "'பணம்' பகுதியில் பார் அல்லது மாற்று"
+  "salaryViewExpense": "'பணம்' பகுதியில் பார் அல்லது மாற்று",
+  "salaryPaidAmountLabel": "கொடுக்கும் தொகை (₹)",
+  "salaryAutoCalculated": "தானாகக் கணக்கிட்டது: {amount}",
+  "salaryResetAmount": "மீட்டமை",
+  "salaryCalculatedWas": "தானாகக் கணக்கிட்டது {amount}",
+  "salarySlipPaid": "கொடுத்தது: {amount}"
 }

@@ -25,6 +25,13 @@ class ReceiptCard extends ConsumerWidget {
     final r = view.shown;
     final rules = r.rules;
     final settled = view.settlement.status != SettlementStatus.unsettled;
+    final paidEffective = view.settlement.status == SettlementStatus.paid
+        ? view.settlement.effective
+        : null;
+    final calculatedPaise = r.toPayRupees * 100;
+    final heroPaise = paidEffective?.amountPaise ?? calculatedPaise;
+    final wasOverridden =
+        paidEffective != null && paidEffective.amountPaise != calculatedPaise;
     final isAdmin = ref.watch(isAdminProvider);
     final rows = _ledgerRows(l10n, r);
 
@@ -45,9 +52,16 @@ class ReceiptCard extends ConsumerWidget {
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    Money.format(r.toPayRupees * 100),
+                    Money.format(heroPaise),
                     style: NestText.bigNumber54.copyWith(color: c.ink),
                   ),
+                  if (wasOverridden) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.salaryCalculatedWas(Money.format(calculatedPaise)),
+                      style: NestText.meta13.copyWith(color: c.ink3),
+                    ),
+                  ],
                   if (r.carryRupees > 0) ...[
                     const SizedBox(height: 4),
                     Text(

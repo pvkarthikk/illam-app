@@ -185,7 +185,9 @@ class SalaryRepo {
     int? paidAt,
     String? note,
     bool addToExpense = true,
+    int? amountPaise,
   }) => changes.write('Salary paid', (c) {
+    final paidPaise = amountPaise ?? (r.toPayRupees * 100);
     final cleanNote = (note != null && note.trim().isNotEmpty)
         ? note.trim()
         : null;
@@ -194,7 +196,7 @@ class SalaryRepo {
       'staff_id': staffId,
       'month': month,
       'kind': 'settle',
-      'amount_paise': r.toPayRupees * 100,
+      'amount_paise': paidPaise,
       'method': method,
       'net_paise': r.netRupees * 100,
       'breakdown_json': jsonEncode(r.toJson()),
@@ -206,7 +208,7 @@ class SalaryRepo {
       final expenseId = expenses.createIn(
         c,
         NewExpense(
-          amountPaise: r.toPayRupees * 100,
+          amountPaise: paidPaise,
           merchant: merchantText,
           category: 'Staff',
           method: method,
@@ -228,6 +230,7 @@ class SalaryRepo {
     required int paidAt,
     String? note,
     String? expenseId,
+    int? amountPaise,
   }) async {
     final cleanNote = (note != null && note.trim().isNotEmpty)
         ? note.trim()
@@ -242,12 +245,14 @@ class SalaryRepo {
     }
     return changes.write('Salary payment updated', (c) {
       c.setAll('settlement_attempts', attemptId, {
+        'amount_paise': ?amountPaise,
         'method': method,
         'paid_at': paidAt,
         'note': cleanNote,
       });
       if (linkedExp != null) {
         c.setAll('expenses', linkedExp.id, {
+          'amount_paise': ?amountPaise,
           'method': method,
           'date': Dates.dateOfMs(paidAt),
           'note': cleanNote,

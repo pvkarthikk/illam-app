@@ -1824,5 +1824,10 @@
   "salaryPaidDateTime": "भुगतान: {date} · {time}",
   "salaryEditPayment": "भुगतान विवरण बदलें",
   "salaryPaymentUpdatedSnack": "भुगतान विवरण अपडेट किया गया",
-  "salaryViewExpense": "'पैसे' में देखें या बदलें"
+  "salaryViewExpense": "'पैसे' में देखें या बदलें",
+  "salaryPaidAmountLabel": "भुगतान राशि (₹)",
+  "salaryAutoCalculated": "स्वतः गणना: {amount}",
+  "salaryResetAmount": "रीसेट",
+  "salaryCalculatedWas": "स्वतः गणना {amount} थी",
+  "salarySlipPaid": "भुगतान: {amount}"
 }

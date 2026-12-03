@@ -7021,4 +7021,25 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get salaryViewExpense => '\'பணம்\' பகுதியில் பார் அல்லது மாற்று';
+
+  @override
+  String get salaryPaidAmountLabel => 'கொடுக்கும் தொகை (₹)';
+
+  @override
+  String salaryAutoCalculated(Object amount) {
+    return 'தானாகக் கணக்கிட்டது: $amount';
+  }
+
+  @override
+  String get salaryResetAmount => 'மீட்டமை';
+
+  @override
+  String salaryCalculatedWas(Object amount) {
+    return 'தானாகக் கணக்கிட்டது $amount';
+  }
+
+  @override
+  String salarySlipPaid(Object amount) {
+    return 'கொடுத்தது: $amount';
+  }
 }

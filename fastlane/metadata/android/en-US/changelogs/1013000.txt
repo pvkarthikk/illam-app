@@ -1,0 +1,2 @@
+• Override the auto-calculated staff salary amount while marking salary as paid (or later when editing payment details), with a one-tap Reset back to the calculated figure.
+• Updated salary receipt, pay slip, and auto-created Money expense to reflect the actual paid amount while still showing the auto-calculated reference.

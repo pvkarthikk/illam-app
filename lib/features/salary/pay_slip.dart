@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:nm_flat/core/design/components/components.dart';
 import 'package:nm_flat/core/domain/payroll.dart';
+import 'package:nm_flat/core/domain/settlement_state.dart';
 import 'package:nm_flat/core/domain/staff_text.dart';
 import 'package:nm_flat/core/ui/formatters.dart';
 import 'package:nm_flat/core/util/money.dart';
@@ -16,11 +17,13 @@ class PaySlipData {
     required this.month,
     required this.name,
     required this.r,
+    this.paidAmountPaise,
   });
 
   final String month;
   final String name;
   final PayrollResult r;
+  final int? paidAmountPaise;
 }
 
 String buildPaySlip(AppLocalizations l10n, PaySlipData d) {
@@ -62,6 +65,10 @@ String buildPaySlip(AppLocalizations l10n, PaySlipData d) {
   }
 
   lines.add(l10n.salarySlipTotal(Money.format(r.netRupees * 100)));
+  final paidPaise = d.paidAmountPaise;
+  if (paidPaise != null && paidPaise != r.netRupees * 100) {
+    lines.add(l10n.salarySlipPaid(Money.format(paidPaise)));
+  }
   return lines.join('\n');
 }
 
@@ -115,9 +122,17 @@ class _PaySlipSheetState extends ConsumerState<_PaySlipSheet> {
     final l10n = AppLocalizations.of(context);
     final c = context.nest;
     final name = widget.view.staff.name ?? '';
+    final paidPaise = widget.view.settlement.status == SettlementStatus.paid
+        ? widget.view.settlement.effective?.amountPaise
+        : null;
     final slipText = buildPaySlip(
       l10n,
-      PaySlipData(month: widget.month, name: name, r: widget.view.shown),
+      PaySlipData(
+        month: widget.month,
+        name: name,
+        r: widget.view.shown,
+        paidAmountPaise: paidPaise,
+      ),
     );
 
     return Column(

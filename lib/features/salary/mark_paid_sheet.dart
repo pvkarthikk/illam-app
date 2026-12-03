@@ -43,6 +43,12 @@ Future<void> showEditPaidSheet(
   );
 }
 
+String _formatEditableRupees(int paise) {
+  if (paise <= 0) return '';
+  if (paise % 100 == 0) return '${paise ~/ 100}';
+  return (paise / 100).toStringAsFixed(2);
+}
+
 class _MarkPaidSheet extends ConsumerStatefulWidget {
   const _MarkPaidSheet({
     required this.view,
@@ -64,11 +70,15 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
   late String _method;
   late DateTime _paidDate;
   late TimeOfDay _paidTime;
+  late final TextEditingController _amountCtrl;
   late final TextEditingController _noteCtrl;
+  final _amountFocus = FocusNode();
   bool _addToExpense = true;
+  String? _amountError;
   bool _saving = false;
 
   bool get _isEdit => widget.existing != null;
+  int get _calculatedPaise => widget.view.shown.toPayRupees * 100;
 
   @override
   void initState() {
@@ -79,6 +89,9 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
       final dt = DateTime.fromMillisecondsSinceEpoch(ex.effectivePaidAt);
       _paidDate = DateTime(dt.year, dt.month, dt.day);
       _paidTime = TimeOfDay(hour: dt.hour, minute: dt.minute);
+      _amountCtrl = TextEditingController(
+        text: _formatEditableRupees(ex.amountPaise),
+      );
       _noteCtrl = TextEditingController(
         text: ex.note ?? widget.fallbackNote ?? '',
       );
@@ -87,13 +100,18 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
       _method = 'upi';
       _paidDate = DateTime(now.year, now.month, now.day);
       _paidTime = TimeOfDay(hour: now.hour, minute: now.minute);
+      _amountCtrl = TextEditingController(
+        text: _formatEditableRupees(widget.view.payroll.toPayRupees * 100),
+      );
       _noteCtrl = TextEditingController();
     }
   }
 
   @override
   void dispose() {
+    _amountCtrl.dispose();
     _noteCtrl.dispose();
+    _amountFocus.dispose();
     super.dispose();
   }
 
@@ -104,6 +122,12 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
     _paidTime.hour,
     _paidTime.minute,
   );
+
+  int? get _parsedAmountPaise {
+    final paise = Money.parseRupees(_amountCtrl.text);
+    if (paise == null || paise <= 0 || paise > 100000000) return null;
+    return paise;
+  }
 
   Future<void> _pickDate() async {
     final now = ref.read(clockProvider).now();
@@ -134,9 +158,18 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
     }
   }
 
-  Future<void> _confirm(AppLocalizations l10n, String amountText) async {
+  Future<void> _confirm(AppLocalizations l10n) async {
     if (_saving) return;
-    setState(() => _saving = true);
+    final paidPaise = _parsedAmountPaise;
+    if (paidPaise == null) {
+      setState(() => _amountError = l10n.salaryCheckAmount);
+      _amountFocus.requestFocus();
+      return;
+    }
+    setState(() {
+      _saving = true;
+      _amountError = null;
+    });
     final repo = ref.read(salaryRepoProvider);
     final snack = ref.read(snackbarProvider);
     final today = Dates.today(ref.read(clockProvider));
@@ -145,6 +178,7 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
     final paidAtMs = _combinedDateTime.millisecondsSinceEpoch;
     final paidDateIso = Dates.iso(_paidDate);
     final noteText = _noteCtrl.text.trim();
+    final amountText = Money.format(paidPaise);
     final ex = widget.existing;
     _markPaidBusy = true;
     try {
@@ -156,6 +190,7 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
           paidAt: paidAtMs,
           note: noteText,
           expenseId: ex.expenseId,
+          amountPaise: paidPaise,
         );
         if (res.undo != null) {
           snack.show(l10n.salaryPaymentUpdatedSnack, undo: res.undo);
@@ -172,6 +207,7 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
           paidAt: paidAtMs,
           note: noteText,
           addToExpense: _addToExpense,
+          amountPaise: paidPaise,
         );
         if (res.undo != null) {
           snack.show(
@@ -193,9 +229,14 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
     final l10n = AppLocalizations.of(context);
     final c = context.nest;
     final today = Dates.today(ref.read(clockProvider));
-    final amountPaise =
-        widget.existing?.amountPaise ?? widget.view.payroll.toPayRupees * 100;
-    final amountText = Money.format(amountPaise);
+    final enteredPaise = _parsedAmountPaise;
+    final titleAmount = Money.format(
+      enteredPaise ?? widget.existing?.amountPaise ?? _calculatedPaise,
+    );
+    final isOverridden =
+        _calculatedPaise > 0 &&
+        enteredPaise != null &&
+        enteredPaise != _calculatedPaise;
     final dateIso = Dates.iso(_paidDate);
     final dateText = Formatters.dayLabel(dateIso, today, l10n);
     final timeText = Formatters.time12(_combinedDateTime, l10n.localeName);
@@ -207,8 +248,39 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
         NestSheetHeader(
           title: _isEdit
               ? l10n.salaryEditPayment
-              : l10n.salaryMarkPaidTitle(amountText),
+              : l10n.salaryMarkPaidTitle(titleAmount),
         ),
+        TextField(
+          controller: _amountCtrl,
+          focusNode: _amountFocus,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          onChanged: (_) => setState(() => _amountError = null),
+          decoration: InputDecoration(
+            labelText: l10n.salaryPaidAmountLabel,
+            errorText: _amountError,
+            suffixIcon: isOverridden
+                ? TextButton(
+                    onPressed: () {
+                      setState(() {
+                        _amountCtrl.text = _formatEditableRupees(
+                          _calculatedPaise,
+                        );
+                        _amountError = null;
+                      });
+                    },
+                    child: Text(l10n.salaryResetAmount),
+                  )
+                : null,
+          ),
+        ),
+        if (_calculatedPaise > 0) ...[
+          const SizedBox(height: 4),
+          Text(
+            l10n.salaryAutoCalculated(Money.format(_calculatedPaise)),
+            style: NestText.meta13.copyWith(color: c.ink3),
+          ),
+        ],
+        const SizedBox(height: 16),
         Text(
           l10n.salaryPaidWith,
           style: NestText.small12.copyWith(color: c.ink2),
@@ -330,7 +402,7 @@ class _MarkPaidSheetState extends ConsumerState<_MarkPaidSheet> {
           label: _isEdit ? l10n.moneySaveChanges : l10n.salaryMarkPaidConfirm,
           kind: NestButtonKind.primary,
           size: NestButtonSize.block,
-          onPressed: _saving ? null : () => _confirm(l10n, amountText),
+          onPressed: _saving ? null : () => _confirm(l10n),
         ),
       ],
     );

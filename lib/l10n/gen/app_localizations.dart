@@ -11084,6 +11084,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View or edit in Money'**
   String get salaryViewExpense;
+
+  /// No description provided for @salaryPaidAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to pay (₹)'**
+  String get salaryPaidAmountLabel;
+
+  /// No description provided for @salaryAutoCalculated.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-calculated: {amount}'**
+  String salaryAutoCalculated(Object amount);
+
+  /// No description provided for @salaryResetAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get salaryResetAmount;
+
+  /// No description provided for @salaryCalculatedWas.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-calculated was {amount}'**
+  String salaryCalculatedWas(Object amount);
+
+  /// No description provided for @salarySlipPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid: {amount}'**
+  String salarySlipPaid(Object amount);
 }
 
 class _AppLocalizationsDelegate

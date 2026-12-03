@@ -18,6 +18,7 @@ import 'package:nm_flat/core/time/clock.dart';
 import 'package:nm_flat/core/time/hlc.dart';
 import 'package:nm_flat/features/money/spend_sheet.dart';
 import 'package:nm_flat/features/salary/salary_actions.dart';
+import 'package:nm_flat/features/salary/salary_parts.dart';
 import 'package:nm_flat/features/salary/salary_providers.dart';
 import 'package:nm_flat/features/staff/staff_providers.dart';
 import 'package:nm_flat/l10n/gen/app_localizations.dart';
@@ -238,7 +239,7 @@ void main() {
       expect(find.text('Add to expenses'), findsOneWidget);
 
       await tester.enterText(
-        find.byType(TextField),
+        find.byType(TextField).last,
         'Paid via GPay with Diwali bonus',
       );
       await tester.tap(find.text('Mark paid'));
@@ -277,6 +278,111 @@ void main() {
       expect(find.textContaining('Paid on 2 Dec 2026'), findsOneWidget);
       expect(find.text('Paid via GPay with Diwali bonus'), findsOneWidget);
       expect(find.text('View or edit in Money'), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'User can override auto-calculated salary amount while paying and when editing payment details',
+    (tester) async {
+      tester.view.physicalSize = const Size(412, 1800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      final env = await _seedSalaryEnv();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            dbProvider.overrideWithValue(env.db),
+            prefsProvider.overrideWithValue(env.prefs),
+            secureStoreProvider.overrideWithValue(MemorySecureStore()),
+            changesProvider.overrideWithValue(env.changes),
+            clockProvider.overrideWithValue(env.clock),
+            todayDateProvider.overrideWithValue('2026-12-02'),
+          ],
+          child: MaterialApp(
+            theme: NestTheme.light(),
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            home: Scaffold(
+              body: Consumer(
+                builder: (context, ref, _) {
+                  final viewAsync = ref.watch(
+                    salaryViewProvider(('st-1', '2026-11')),
+                  );
+                  return viewAsync.when(
+                    loading: () => const CircularProgressIndicator(),
+                    error: (e, _) => Text('$e'),
+                    data: (view) => SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          ReceiptCard(view: view, month: '2026-11'),
+                          SalaryActions(view: view, month: '2026-11'),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.textContaining('Mark ₹'));
+      await tester.pumpAndSettle();
+
+      final amountField = find.byType(TextField).first;
+      expect(find.text('Auto-calculated: ₹480'), findsOneWidget);
+
+      // Invalid amount shows validation error.
+      await tester.enterText(amountField, '0');
+      await tester.tap(find.text('Mark paid'));
+      await tester.pumpAndSettle();
+      expect(find.text('Check the amount'), findsOneWidget);
+
+      // Override ₹480 to ₹6,500 -> Reset appears and header updates.
+      await tester.enterText(amountField, '6500');
+      await tester.pumpAndSettle();
+      expect(find.text('Reset'), findsOneWidget);
+      expect(find.text('Mark ₹6,500 as paid?'), findsOneWidget);
+
+      await tester.tap(find.text('Mark paid'));
+      await tester.pumpAndSettle();
+
+      // Both settlement attempt and linked expense record ₹6,500 while netPaise stays ₹480.
+      final attempt =
+          (await env.db.select(env.db.settlementAttempts).get()).single;
+      expect(attempt.amountPaise, 650000);
+      expect(attempt.netPaise, 48000);
+
+      final exp = (await env.db.select(env.db.expenses).get()).single;
+      expect(exp.amountPaise, 650000);
+
+      // ReceiptCard & SalaryActions show the overridden amount and auto-calculated note.
+      expect(find.text('₹6,500'), findsOneWidget);
+      expect(find.text('Auto-calculated was ₹480'), findsOneWidget);
+      expect(find.textContaining('Paid ₹6,500'), findsOneWidget);
+
+      // Edit payment details -> update overridden amount to ₹6,200.
+      await tester.tap(find.byTooltip('Edit payment details'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, '6200');
+      await tester.tap(find.text('Save changes'));
+      await tester.pumpAndSettle();
+
+      final updatedAttempt =
+          (await env.db.select(env.db.settlementAttempts).get()).single;
+      expect(updatedAttempt.amountPaise, 620000);
+      final updatedExp = (await env.db.select(env.db.expenses).get()).single;
+      expect(updatedExp.amountPaise, 620000);
+      expect(find.text('₹6,200'), findsOneWidget);
     },
   );
 

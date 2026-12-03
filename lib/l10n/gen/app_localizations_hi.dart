@@ -6966,4 +6966,25 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get salaryViewExpense => '\'पैसे\' में देखें या बदलें';
+
+  @override
+  String get salaryPaidAmountLabel => 'भुगतान राशि (₹)';
+
+  @override
+  String salaryAutoCalculated(Object amount) {
+    return 'स्वतः गणना: $amount';
+  }
+
+  @override
+  String get salaryResetAmount => 'रीसेट';
+
+  @override
+  String salaryCalculatedWas(Object amount) {
+    return 'स्वतः गणना $amount थी';
+  }
+
+  @override
+  String salarySlipPaid(Object amount) {
+    return 'भुगतान: $amount';
+  }
 }

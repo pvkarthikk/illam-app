@@ -4743,5 +4743,25 @@
   },
   "salaryEditPayment": "Edit payment details",
   "salaryPaymentUpdatedSnack": "Payment details updated",
-  "salaryViewExpense": "View or edit in Money"
+  "salaryViewExpense": "View or edit in Money",
+  "salaryPaidAmountLabel": "Amount to pay (₹)",
+  "salaryAutoCalculated": "Auto-calculated: {amount}",
+  "@salaryAutoCalculated": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "salaryResetAmount": "Reset",
+  "salaryCalculatedWas": "Auto-calculated was {amount}",
+  "@salaryCalculatedWas": {
+    "placeholders": {
+      "amount": {}
+    }
+  },
+  "salarySlipPaid": "Paid: {amount}",
+  "@salarySlipPaid": {
+    "placeholders": {
+      "amount": {}
+    }
+  }
 }

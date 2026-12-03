@@ -6950,4 +6950,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get salaryViewExpense => 'View or edit in Money';
+
+  @override
+  String get salaryPaidAmountLabel => 'Amount to pay (₹)';
+
+  @override
+  String salaryAutoCalculated(Object amount) {
+    return 'Auto-calculated: $amount';
+  }
+
+  @override
+  String get salaryResetAmount => 'Reset';
+
+  @override
+  String salaryCalculatedWas(Object amount) {
+    return 'Auto-calculated was $amount';
+  }
+
+  @override
+  String salarySlipPaid(Object amount) {
+    return 'Paid: $amount';
+  }
 }
