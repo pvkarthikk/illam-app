@@ -1,6 +1,13 @@
 import 'package:nm_flat/core/time/dates.dart';
 
-enum ReminderKind { arrival, digest, bill, evening }
+enum ReminderKind {
+  arrival,
+  digest,
+  afternoonTasks,
+  nightTasks,
+  bill,
+  evening,
+}
 
 class StaffInfo {
   const StaffInfo({
@@ -87,7 +94,7 @@ class PlannedReminder {
   final Map<String, Object> data;
 }
 
-bool inQuietHours(DateTime t) => t.hour >= 22 || t.hour < 7;
+bool inQuietHours(DateTime t) => t.hour >= 22 || t.hour < 6;
 
 List<PlannedReminder> planToday(ReminderInputs i) {
   final out = <PlannedReminder>[];
@@ -132,12 +139,32 @@ List<PlannedReminder> planToday(ReminderInputs i) {
   }
 
   if (i.digestOn && i.dueCount > 0) {
+    final taskData = <String, Object>{
+      'count': i.dueCount,
+      'titles': i.dueTitles,
+    };
     out.add(
       PlannedReminder(
         'digest:${i.today}',
         ReminderKind.digest,
-        DateTime(day.year, day.month, day.day, 8, 0),
-        {'count': i.dueCount, 'titles': i.dueTitles},
+        DateTime(day.year, day.month, day.day, 6, 0),
+        taskData,
+      ),
+    );
+    out.add(
+      PlannedReminder(
+        'tasks_afternoon:${i.today}',
+        ReminderKind.afternoonTasks,
+        DateTime(day.year, day.month, day.day, 16, 0),
+        taskData,
+      ),
+    );
+    out.add(
+      PlannedReminder(
+        'tasks_night:${i.today}',
+        ReminderKind.nightTasks,
+        DateTime(day.year, day.month, day.day, 21, 0),
+        taskData,
       ),
     );
   }
@@ -182,8 +209,12 @@ List<PlannedReminder> planToday(ReminderInputs i) {
 }
 
 bool stillValid(PlannedReminder r, ReminderInputs fresh) {
-  if ((r.kind == ReminderKind.digest || r.kind == ReminderKind.evening) &&
-      inQuietHours(fresh.now)) {
+  final isQuietSensitive =
+      r.kind == ReminderKind.digest ||
+      r.kind == ReminderKind.afternoonTasks ||
+      r.kind == ReminderKind.nightTasks ||
+      r.kind == ReminderKind.evening;
+  if (isQuietSensitive && inQuietHours(fresh.now)) {
     return false;
   }
   return planToday(fresh).any((p) => p.key == r.key);

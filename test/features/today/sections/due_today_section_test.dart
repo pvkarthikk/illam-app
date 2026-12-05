@@ -10,21 +10,29 @@ import 'package:nm_flat/features/staff/staff_providers.dart';
 import 'package:nm_flat/features/today/sections/due_today_section.dart';
 import 'package:nm_flat/l10n/gen/app_localizations.dart';
 
-TodoRow _todo(String id, String title, {String due = '2026-11-20', bool done = false}) =>
-    TodoRow(
-      id: id,
-      homeId: 'h1',
-      deleted: false,
-      createdAt: 1000,
-      createdBy: 'm1',
-      updatedAt: 1000,
-      updatedBy: 'm1',
-      title: title,
-      due: due,
-      assigneeType: 'member',
-      assignee: 'm1',
-      done: done,
-    );
+TodoRow _todo(
+  String id,
+  String title, {
+  String due = '2026-11-20',
+  String dueWeek = '',
+  int snoozeCount = 0,
+  bool done = false,
+}) => TodoRow(
+  id: id,
+  homeId: 'h1',
+  deleted: false,
+  createdAt: 1000,
+  createdBy: 'm1',
+  updatedAt: 1000,
+  updatedBy: 'm1',
+  title: title,
+  due: due,
+  assigneeType: 'member',
+  assignee: 'm1',
+  done: done,
+  snoozeCount: snoozeCount,
+  dueWeek: dueWeek,
+);
 
 RoutineRow _routine(String id, String name, {String lastDone = '2026-11-10', int everyDays = 7}) =>
     RoutineRow(

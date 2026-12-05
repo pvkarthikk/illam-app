@@ -124,15 +124,27 @@ void main() {
     );
   });
 
-  test('digest plans at 08:00 only when dueCount > 0', () {
+  test('task reminders plan at 06:00, 16:00, and 21:00 only when dueCount > 0', () {
     expect(planToday(_inputs(dueCount: 0)), isEmpty);
+    expect(planToday(_inputs(dueCount: 3, digestOn: false)), isEmpty);
     final res = planToday(
       _inputs(dueCount: 3, dueTitles: const ['A', 'B', 'C']),
     );
-    expect(res.length, 1);
-    expect(res.single.kind, ReminderKind.digest);
-    expect(res.single.at, DateTime(2026, 11, 23, 8, 0));
-    expect(res.single.data['count'], 3);
+    expect(res.length, 3);
+    expect(res[0].kind, ReminderKind.digest);
+    expect(res[0].key, 'digest:$_mon');
+    expect(res[0].at, DateTime(2026, 11, 23, 6, 0));
+    expect(res[0].data['count'], 3);
+
+    expect(res[1].kind, ReminderKind.afternoonTasks);
+    expect(res[1].key, 'tasks_afternoon:$_mon');
+    expect(res[1].at, DateTime(2026, 11, 23, 16, 0));
+    expect(res[1].data['count'], 3);
+
+    expect(res[2].kind, ReminderKind.nightTasks);
+    expect(res[2].key, 'tasks_night:$_mon');
+    expect(res[2].at, DateTime(2026, 11, 23, 21, 0));
+    expect(res[2].data['count'], 3);
   });
 
   test('bill rules respect active, remind, paid, dueDate, firstDueMonth', () {
@@ -175,20 +187,61 @@ void main() {
   });
 
   test('stillValid checks quiet hours and updated planToday', () {
-    final digest = planToday(_inputs(dueCount: 2, dueTitles: const ['A', 'B'])).single;
+    final planned = planToday(_inputs(dueCount: 2, dueTitles: const ['A', 'B']));
+    final morning = planned[0];
+    final afternoon = planned[1];
+    final night = planned[2];
+
+    // 05:30 and 22:30 are in quiet hours; 06:00, 16:00, and 21:00 are active.
     expect(
       stillValid(
-        digest,
-        _inputs(now: DateTime(2026, 11, 23, 22, 30), dueCount: 2),
+        morning,
+        _inputs(now: DateTime(2026, 11, 23, 5, 30), dueCount: 2),
       ),
       isFalse,
     );
     expect(
       stillValid(
-        digest,
-        _inputs(now: DateTime(2026, 11, 23, 8, 10), dueCount: 2),
+        morning,
+        _inputs(now: DateTime(2026, 11, 23, 6, 0), dueCount: 2),
       ),
       isTrue,
+    );
+    expect(
+      stillValid(
+        afternoon,
+        _inputs(now: DateTime(2026, 11, 23, 16, 0), dueCount: 2),
+      ),
+      isTrue,
+    );
+    expect(
+      stillValid(
+        night,
+        _inputs(now: DateTime(2026, 11, 23, 21, 0), dueCount: 2),
+      ),
+      isTrue,
+    );
+    expect(
+      stillValid(
+        night,
+        _inputs(now: DateTime(2026, 11, 23, 22, 30), dueCount: 2),
+      ),
+      isFalse,
+    );
+    // When all tasks are completed or snoozed, 4 PM & 9 PM drop silently.
+    expect(
+      stillValid(
+        afternoon,
+        _inputs(now: DateTime(2026, 11, 23, 16, 0), dueCount: 0),
+      ),
+      isFalse,
+    );
+    expect(
+      stillValid(
+        night,
+        _inputs(now: DateTime(2026, 11, 23, 21, 0), dueCount: 0),
+      ),
+      isFalse,
     );
 
     final arrival = planToday(_inputs(staff: const [_lakshmi])).single;

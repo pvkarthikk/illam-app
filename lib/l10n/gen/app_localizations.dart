@@ -5120,13 +5120,13 @@ abstract class AppLocalizations {
   /// No description provided for @notifDigest.
   ///
   /// In en, this message translates to:
-  /// **'Morning task digest'**
+  /// **'Daily task reminders'**
   String get notifDigest;
 
   /// No description provided for @notifDigestSub.
   ///
   /// In en, this message translates to:
-  /// **'8 AM · what’s due today'**
+  /// **'6 AM, 4 PM & 9 PM · due and pending tasks'**
   String get notifDigestSub;
 
   /// No description provided for @notifBillDue.
@@ -11114,6 +11114,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Paid: {amount}'**
   String salarySlipPaid(Object amount);
+
+  /// No description provided for @notifTasksAfternoonBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{4 PM reminder · 1 task still pending: {titles}} other{4 PM reminder · {count} tasks still pending: {titles}…}}'**
+  String notifTasksAfternoonBody(int count, String titles);
+
+  /// No description provided for @notifTasksNightBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{9 PM reminder · 1 task still pending today: {titles}} other{9 PM reminder · {count} tasks still pending today: {titles}…}}'**
+  String notifTasksNightBody(int count, String titles);
+
+  /// No description provided for @tasksGroupThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get tasksGroupThisWeek;
+
+  /// No description provided for @tasksThisWeekLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get tasksThisWeekLabel;
+
+  /// No description provided for @tasksWeekOfLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Week of {date}'**
+  String tasksWeekOfLabel(Object date);
+
+  /// No description provided for @tasksSnooze.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze'**
+  String get tasksSnooze;
+
+  /// No description provided for @tasksSnoozeTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Snooze {title}'**
+  String tasksSnoozeTooltip(Object title);
+
+  /// No description provided for @tasksSnoozedNextDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Snoozed “{title}” to {day}'**
+  String tasksSnoozedNextDay(Object title, Object day);
+
+  /// No description provided for @tasksSnoozedThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved “{title}” to this week'**
+  String tasksSnoozedThisWeek(Object title);
+
+  /// No description provided for @tasksSnoozedWeekOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved “{title}” to week of {date}'**
+  String tasksSnoozedWeekOf(Object title, Object date);
+
+  /// No description provided for @tasksSnoozeCountTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Snoozed {count}×'**
+  String tasksSnoozeCountTag(int count);
+
+  /// No description provided for @tasksSnoozeThirdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this task?'**
+  String get tasksSnoozeThirdTitle;
+
+  /// No description provided for @tasksSnoozeThirdLead.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve snoozed “{title}” twice already. Pick a new date or reject it.'**
+  String tasksSnoozeThirdLead(Object title);
+
+  /// No description provided for @tasksSnoozeNewDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a new date'**
+  String get tasksSnoozeNewDate;
+
+  /// No description provided for @tasksSnoozeReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject task'**
+  String get tasksSnoozeReject;
+
+  /// No description provided for @tasksSnoozeRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected “{title}”'**
+  String tasksSnoozeRejected(Object title);
+
+  /// No description provided for @tasksSnoozeRescheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved “{title}” to {day}'**
+  String tasksSnoozeRescheduled(Object title, Object day);
 }
 
 class _AppLocalizationsDelegate

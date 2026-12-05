@@ -3125,10 +3125,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reminds you to mark them in when they usually arrive';
 
   @override
-  String get notifDigest => 'Morning task digest';
+  String get notifDigest => 'Daily task reminders';
 
   @override
-  String get notifDigestSub => '8 AM · what’s due today';
+  String get notifDigestSub => '6 AM, 4 PM & 9 PM · due and pending tasks';
 
   @override
   String get notifBillDue => 'Bill due';
@@ -6970,5 +6970,90 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String salarySlipPaid(Object amount) {
     return 'Paid: $amount';
+  }
+
+  @override
+  String notifTasksAfternoonBody(int count, String titles) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '4 PM reminder · $count tasks still pending: $titles…',
+      one: '4 PM reminder · 1 task still pending: $titles',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifTasksNightBody(int count, String titles) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '9 PM reminder · $count tasks still pending today: $titles…',
+      one: '9 PM reminder · 1 task still pending today: $titles',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tasksGroupThisWeek => 'This week';
+
+  @override
+  String get tasksThisWeekLabel => 'This week';
+
+  @override
+  String tasksWeekOfLabel(Object date) {
+    return 'Week of $date';
+  }
+
+  @override
+  String get tasksSnooze => 'Snooze';
+
+  @override
+  String tasksSnoozeTooltip(Object title) {
+    return 'Snooze $title';
+  }
+
+  @override
+  String tasksSnoozedNextDay(Object title, Object day) {
+    return 'Snoozed “$title” to $day';
+  }
+
+  @override
+  String tasksSnoozedThisWeek(Object title) {
+    return 'Moved “$title” to this week';
+  }
+
+  @override
+  String tasksSnoozedWeekOf(Object title, Object date) {
+    return 'Moved “$title” to week of $date';
+  }
+
+  @override
+  String tasksSnoozeCountTag(int count) {
+    return 'Snoozed $count×';
+  }
+
+  @override
+  String get tasksSnoozeThirdTitle => 'Keep this task?';
+
+  @override
+  String tasksSnoozeThirdLead(Object title) {
+    return 'You’ve snoozed “$title” twice already. Pick a new date or reject it.';
+  }
+
+  @override
+  String get tasksSnoozeNewDate => 'Pick a new date';
+
+  @override
+  String get tasksSnoozeReject => 'Reject task';
+
+  @override
+  String tasksSnoozeRejected(Object title) {
+    return 'Rejected “$title”';
+  }
+
+  @override
+  String tasksSnoozeRescheduled(Object title, Object day) {
+    return 'Moved “$title” to $day';
   }
 }

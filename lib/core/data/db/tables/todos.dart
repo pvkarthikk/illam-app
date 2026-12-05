@@ -13,4 +13,6 @@ class Todos extends Table with SyncedColumns {
   BoolColumn get done => boolean().withDefault(const Constant(false))();
   IntColumn get doneAt => integer().nullable()();
   TextColumn get doneBy => text().nullable()();
+  IntColumn get snoozeCount => integer().withDefault(const Constant(0))();
+  TextColumn get dueWeek => text().withDefault(const Constant(''))();
 }

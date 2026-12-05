@@ -3134,10 +3134,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'जब वे आमतौर पर आते हैं, तब उपस्थिति दर्ज करने की याद दिलाता है';
 
   @override
-  String get notifDigest => 'सुबह के कामों का सारांश';
+  String get notifDigest => 'दैनिक काम रिमाइंडर';
 
   @override
-  String get notifDigestSub => 'सुबह 8 बजे · आज क्या करना है';
+  String get notifDigestSub => 'सुबह 6, शाम 4 और रात 9 बजे · आज के व लंबित काम';
 
   @override
   String get notifBillDue => 'बिल देय';
@@ -6986,5 +6986,90 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String salarySlipPaid(Object amount) {
     return 'भुगतान: $amount';
+  }
+
+  @override
+  String notifTasksAfternoonBody(int count, String titles) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'शाम 4 बजे रिमाइंडर · $count काम अभी बाकी हैं: $titles…',
+      one: 'शाम 4 बजे रिमाइंडर · 1 काम अभी बाकी है: $titles',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifTasksNightBody(int count, String titles) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'रात 9 बजे रिमाइंडर · आज $count काम अभी बाकी हैं: $titles…',
+      one: 'रात 9 बजे रिमाइंडर · आज 1 काम अभी बाकी है: $titles',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tasksGroupThisWeek => 'इस हफ़्ते';
+
+  @override
+  String get tasksThisWeekLabel => 'इस हफ़्ते';
+
+  @override
+  String tasksWeekOfLabel(Object date) {
+    return '$date का हफ़्ता';
+  }
+
+  @override
+  String get tasksSnooze => 'स्नूज़';
+
+  @override
+  String tasksSnoozeTooltip(Object title) {
+    return '$title स्नूज़ करें';
+  }
+
+  @override
+  String tasksSnoozedNextDay(Object title, Object day) {
+    return '“$title” को $day तक टाला गया';
+  }
+
+  @override
+  String tasksSnoozedThisWeek(Object title) {
+    return '“$title” को इस हफ़्ते में डाला गया';
+  }
+
+  @override
+  String tasksSnoozedWeekOf(Object title, Object date) {
+    return '“$title” को $date के हफ़्ते में डाला गया';
+  }
+
+  @override
+  String tasksSnoozeCountTag(int count) {
+    return '$count बार स्नूज़';
+  }
+
+  @override
+  String get tasksSnoozeThirdTitle => 'क्या यह काम रखना है?';
+
+  @override
+  String tasksSnoozeThirdLead(Object title) {
+    return 'आपने “$title” को पहले ही दो बार टाला है। नई तारीख़ चुनें या इसे हटा दें।';
+  }
+
+  @override
+  String get tasksSnoozeNewDate => 'नई तारीख़ चुनें';
+
+  @override
+  String get tasksSnoozeReject => 'काम हटाएँ';
+
+  @override
+  String tasksSnoozeRejected(Object title) {
+    return '“$title” हटा दिया गया';
+  }
+
+  @override
+  String tasksSnoozeRescheduled(Object title, Object day) {
+    return '“$title” को $day पर सेट किया गया';
   }
 }

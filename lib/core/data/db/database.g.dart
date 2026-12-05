@@ -16228,6 +16228,30 @@ class $TodosTable extends Todos with TableInfo<$TodosTable, TodoRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _snoozeCountMeta = const VerificationMeta(
+    'snoozeCount',
+  );
+  @override
+  late final GeneratedColumn<int> snoozeCount = GeneratedColumn<int>(
+    'snooze_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _dueWeekMeta = const VerificationMeta(
+    'dueWeek',
+  );
+  @override
+  late final GeneratedColumn<String> dueWeek = GeneratedColumn<String>(
+    'due_week',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -16244,6 +16268,8 @@ class $TodosTable extends Todos with TableInfo<$TodosTable, TodoRow> {
     done,
     doneAt,
     doneBy,
+    snoozeCount,
+    dueWeek,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -16345,6 +16371,21 @@ class $TodosTable extends Todos with TableInfo<$TodosTable, TodoRow> {
         doneBy.isAcceptableOrUnknown(data['done_by']!, _doneByMeta),
       );
     }
+    if (data.containsKey('snooze_count')) {
+      context.handle(
+        _snoozeCountMeta,
+        snoozeCount.isAcceptableOrUnknown(
+          data['snooze_count']!,
+          _snoozeCountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('due_week')) {
+      context.handle(
+        _dueWeekMeta,
+        dueWeek.isAcceptableOrUnknown(data['due_week']!, _dueWeekMeta),
+      );
+    }
     return context;
   }
 
@@ -16410,6 +16451,14 @@ class $TodosTable extends Todos with TableInfo<$TodosTable, TodoRow> {
         DriftSqlType.string,
         data['${effectivePrefix}done_by'],
       ),
+      snoozeCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}snooze_count'],
+      )!,
+      dueWeek: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}due_week'],
+      )!,
     );
   }
 
@@ -16434,6 +16483,8 @@ class TodoRow extends DataClass implements Insertable<TodoRow> {
   final bool done;
   final int? doneAt;
   final String? doneBy;
+  final int snoozeCount;
+  final String dueWeek;
   const TodoRow({
     required this.id,
     required this.homeId,
@@ -16449,6 +16500,8 @@ class TodoRow extends DataClass implements Insertable<TodoRow> {
     required this.done,
     this.doneAt,
     this.doneBy,
+    required this.snoozeCount,
+    required this.dueWeek,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -16471,6 +16524,8 @@ class TodoRow extends DataClass implements Insertable<TodoRow> {
     if (!nullToAbsent || doneBy != null) {
       map['done_by'] = Variable<String>(doneBy);
     }
+    map['snooze_count'] = Variable<int>(snoozeCount);
+    map['due_week'] = Variable<String>(dueWeek);
     return map;
   }
 
@@ -16494,6 +16549,8 @@ class TodoRow extends DataClass implements Insertable<TodoRow> {
       doneBy: doneBy == null && nullToAbsent
           ? const Value.absent()
           : Value(doneBy),
+      snoozeCount: Value(snoozeCount),
+      dueWeek: Value(dueWeek),
     );
   }
 
@@ -16517,6 +16574,8 @@ class TodoRow extends DataClass implements Insertable<TodoRow> {
       done: serializer.fromJson<bool>(json['done']),
       doneAt: serializer.fromJson<int?>(json['doneAt']),
       doneBy: serializer.fromJson<String?>(json['doneBy']),
+      snoozeCount: serializer.fromJson<int>(json['snoozeCount']),
+      dueWeek: serializer.fromJson<String>(json['dueWeek']),
     );
   }
   @override
@@ -16537,6 +16596,8 @@ class TodoRow extends DataClass implements Insertable<TodoRow> {
       'done': serializer.toJson<bool>(done),
       'doneAt': serializer.toJson<int?>(doneAt),
       'doneBy': serializer.toJson<String?>(doneBy),
+      'snoozeCount': serializer.toJson<int>(snoozeCount),
+      'dueWeek': serializer.toJson<String>(dueWeek),
     };
   }
 
@@ -16555,6 +16616,8 @@ class TodoRow extends DataClass implements Insertable<TodoRow> {
     bool? done,
     Value<int?> doneAt = const Value.absent(),
     Value<String?> doneBy = const Value.absent(),
+    int? snoozeCount,
+    String? dueWeek,
   }) => TodoRow(
     id: id ?? this.id,
     homeId: homeId ?? this.homeId,
@@ -16570,6 +16633,8 @@ class TodoRow extends DataClass implements Insertable<TodoRow> {
     done: done ?? this.done,
     doneAt: doneAt.present ? doneAt.value : this.doneAt,
     doneBy: doneBy.present ? doneBy.value : this.doneBy,
+    snoozeCount: snoozeCount ?? this.snoozeCount,
+    dueWeek: dueWeek ?? this.dueWeek,
   );
   TodoRow copyWithCompanion(TodosCompanion data) {
     return TodoRow(
@@ -16589,6 +16654,10 @@ class TodoRow extends DataClass implements Insertable<TodoRow> {
       done: data.done.present ? data.done.value : this.done,
       doneAt: data.doneAt.present ? data.doneAt.value : this.doneAt,
       doneBy: data.doneBy.present ? data.doneBy.value : this.doneBy,
+      snoozeCount: data.snoozeCount.present
+          ? data.snoozeCount.value
+          : this.snoozeCount,
+      dueWeek: data.dueWeek.present ? data.dueWeek.value : this.dueWeek,
     );
   }
 
@@ -16608,7 +16677,9 @@ class TodoRow extends DataClass implements Insertable<TodoRow> {
           ..write('assignee: $assignee, ')
           ..write('done: $done, ')
           ..write('doneAt: $doneAt, ')
-          ..write('doneBy: $doneBy')
+          ..write('doneBy: $doneBy, ')
+          ..write('snoozeCount: $snoozeCount, ')
+          ..write('dueWeek: $dueWeek')
           ..write(')'))
         .toString();
   }
@@ -16629,6 +16700,8 @@ class TodoRow extends DataClass implements Insertable<TodoRow> {
     done,
     doneAt,
     doneBy,
+    snoozeCount,
+    dueWeek,
   );
   @override
   bool operator ==(Object other) =>
@@ -16647,7 +16720,9 @@ class TodoRow extends DataClass implements Insertable<TodoRow> {
           other.assignee == this.assignee &&
           other.done == this.done &&
           other.doneAt == this.doneAt &&
-          other.doneBy == this.doneBy);
+          other.doneBy == this.doneBy &&
+          other.snoozeCount == this.snoozeCount &&
+          other.dueWeek == this.dueWeek);
 }
 
 class TodosCompanion extends UpdateCompanion<TodoRow> {
@@ -16665,6 +16740,8 @@ class TodosCompanion extends UpdateCompanion<TodoRow> {
   final Value<bool> done;
   final Value<int?> doneAt;
   final Value<String?> doneBy;
+  final Value<int> snoozeCount;
+  final Value<String> dueWeek;
   final Value<int> rowid;
   const TodosCompanion({
     this.id = const Value.absent(),
@@ -16681,6 +16758,8 @@ class TodosCompanion extends UpdateCompanion<TodoRow> {
     this.done = const Value.absent(),
     this.doneAt = const Value.absent(),
     this.doneBy = const Value.absent(),
+    this.snoozeCount = const Value.absent(),
+    this.dueWeek = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   TodosCompanion.insert({
@@ -16698,6 +16777,8 @@ class TodosCompanion extends UpdateCompanion<TodoRow> {
     this.done = const Value.absent(),
     this.doneAt = const Value.absent(),
     this.doneBy = const Value.absent(),
+    this.snoozeCount = const Value.absent(),
+    this.dueWeek = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        homeId = Value(homeId);
@@ -16716,6 +16797,8 @@ class TodosCompanion extends UpdateCompanion<TodoRow> {
     Expression<bool>? done,
     Expression<int>? doneAt,
     Expression<String>? doneBy,
+    Expression<int>? snoozeCount,
+    Expression<String>? dueWeek,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -16733,6 +16816,8 @@ class TodosCompanion extends UpdateCompanion<TodoRow> {
       if (done != null) 'done': done,
       if (doneAt != null) 'done_at': doneAt,
       if (doneBy != null) 'done_by': doneBy,
+      if (snoozeCount != null) 'snooze_count': snoozeCount,
+      if (dueWeek != null) 'due_week': dueWeek,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -16752,6 +16837,8 @@ class TodosCompanion extends UpdateCompanion<TodoRow> {
     Value<bool>? done,
     Value<int?>? doneAt,
     Value<String?>? doneBy,
+    Value<int>? snoozeCount,
+    Value<String>? dueWeek,
     Value<int>? rowid,
   }) {
     return TodosCompanion(
@@ -16769,6 +16856,8 @@ class TodosCompanion extends UpdateCompanion<TodoRow> {
       done: done ?? this.done,
       doneAt: doneAt ?? this.doneAt,
       doneBy: doneBy ?? this.doneBy,
+      snoozeCount: snoozeCount ?? this.snoozeCount,
+      dueWeek: dueWeek ?? this.dueWeek,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -16818,6 +16907,12 @@ class TodosCompanion extends UpdateCompanion<TodoRow> {
     if (doneBy.present) {
       map['done_by'] = Variable<String>(doneBy.value);
     }
+    if (snoozeCount.present) {
+      map['snooze_count'] = Variable<int>(snoozeCount.value);
+    }
+    if (dueWeek.present) {
+      map['due_week'] = Variable<String>(dueWeek.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -16841,6 +16936,8 @@ class TodosCompanion extends UpdateCompanion<TodoRow> {
           ..write('done: $done, ')
           ..write('doneAt: $doneAt, ')
           ..write('doneBy: $doneBy, ')
+          ..write('snoozeCount: $snoozeCount, ')
+          ..write('dueWeek: $dueWeek, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -30150,6 +30247,8 @@ typedef $$TodosTableCreateCompanionBuilder = TodosCompanion Function({
   Value<bool> done,
   Value<int?> doneAt,
   Value<String?> doneBy,
+  Value<int> snoozeCount,
+  Value<String> dueWeek,
   Value<int> rowid,
 });
 typedef $$TodosTableUpdateCompanionBuilder = TodosCompanion Function({
@@ -30167,6 +30266,8 @@ typedef $$TodosTableUpdateCompanionBuilder = TodosCompanion Function({
   Value<bool> done,
   Value<int?> doneAt,
   Value<String?> doneBy,
+  Value<int> snoozeCount,
+  Value<String> dueWeek,
   Value<int> rowid,
 });
 
@@ -30245,6 +30346,16 @@ class $$TodosTableFilterComposer extends Composer<_$NestDatabase, $TodosTable> {
 
   ColumnFilters<String> get doneBy => $composableBuilder(
     column: $table.doneBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get snoozeCount => $composableBuilder(
+    column: $table.snoozeCount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get dueWeek => $composableBuilder(
+    column: $table.dueWeek,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -30327,6 +30438,16 @@ class $$TodosTableOrderingComposer
     column: $table.doneBy,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<int> get snoozeCount => $composableBuilder(
+    column: $table.snoozeCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get dueWeek => $composableBuilder(
+    column: $table.dueWeek,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$TodosTableAnnotationComposer
@@ -30381,6 +30502,14 @@ class $$TodosTableAnnotationComposer
 
   GeneratedColumn<String> get doneBy =>
       $composableBuilder(column: $table.doneBy, builder: (column) => column);
+
+  GeneratedColumn<int> get snoozeCount => $composableBuilder(
+    column: $table.snoozeCount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get dueWeek =>
+      $composableBuilder(column: $table.dueWeek, builder: (column) => column);
 }
 
 class $$TodosTableTableManager
@@ -30425,6 +30554,8 @@ class $$TodosTableTableManager
                 Value<bool> done = const Value.absent(),
                 Value<int?> doneAt = const Value.absent(),
                 Value<String?> doneBy = const Value.absent(),
+                Value<int> snoozeCount = const Value.absent(),
+                Value<String> dueWeek = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TodosCompanion(
                 id: id,
@@ -30441,6 +30572,8 @@ class $$TodosTableTableManager
                 done: done,
                 doneAt: doneAt,
                 doneBy: doneBy,
+                snoozeCount: snoozeCount,
+                dueWeek: dueWeek,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -30459,6 +30592,8 @@ class $$TodosTableTableManager
                 Value<bool> done = const Value.absent(),
                 Value<int?> doneAt = const Value.absent(),
                 Value<String?> doneBy = const Value.absent(),
+                Value<int> snoozeCount = const Value.absent(),
+                Value<String> dueWeek = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => TodosCompanion.insert(
                 id: id,
@@ -30475,6 +30610,8 @@ class $$TodosTableTableManager
                 done: done,
                 doneAt: doneAt,
                 doneBy: doneBy,
+                snoozeCount: snoozeCount,
+                dueWeek: dueWeek,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

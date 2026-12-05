@@ -3149,10 +3149,11 @@ class AppLocalizationsTa extends AppLocalizations {
       'வழக்கமாக வரும் நேரத்தில் வருகையைக் குறிக்க நினைவூட்டும்';
 
   @override
-  String get notifDigest => 'காலைப் பணிச் சுருக்கம்';
+  String get notifDigest => 'தினசரி பணி நினைவூட்டல்கள்';
 
   @override
-  String get notifDigestSub => 'காலை 8 மணி · இன்று செய்ய வேண்டியவை';
+  String get notifDigestSub =>
+      'காலை 6, மாலை 4 & இரவு 9 மணி · இன்றைய & நிலுவை பணிகள்';
 
   @override
   String get notifBillDue => 'பில் நிலுவை';
@@ -7041,5 +7042,92 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String salarySlipPaid(Object amount) {
     return 'கொடுத்தது: $amount';
+  }
+
+  @override
+  String notifTasksAfternoonBody(int count, String titles) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'மாலை 4 மணி நினைவூட்டல் · $count பணிகள் இன்னும் நிலுவையில்: $titles…',
+      one: 'மாலை 4 மணி நினைவூட்டல் · 1 பணி இன்னும் நிலுவையில்: $titles',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifTasksNightBody(int count, String titles) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'இரவு 9 மணி நினைவூட்டல் · இன்று $count பணிகள் நிலுவையில்: $titles…',
+      one: 'இரவு 9 மணி நினைவூட்டல் · இன்று 1 பணி நிலுவையில்: $titles',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get tasksGroupThisWeek => 'இந்த வாரம்';
+
+  @override
+  String get tasksThisWeekLabel => 'இந்த வாரம்';
+
+  @override
+  String tasksWeekOfLabel(Object date) {
+    return '$date வாரம்';
+  }
+
+  @override
+  String get tasksSnooze => 'தள்ளிப்போடு';
+
+  @override
+  String tasksSnoozeTooltip(Object title) {
+    return '$title தள்ளிப்போடு';
+  }
+
+  @override
+  String tasksSnoozedNextDay(Object title, Object day) {
+    return '“$title” $day அன்று தள்ளிப்போடப்பட்டது';
+  }
+
+  @override
+  String tasksSnoozedThisWeek(Object title) {
+    return '“$title” இந்த வாரத்திற்கு மாற்றப்பட்டது';
+  }
+
+  @override
+  String tasksSnoozedWeekOf(Object title, Object date) {
+    return '“$title” $date வாரத்திற்கு மாற்றப்பட்டது';
+  }
+
+  @override
+  String tasksSnoozeCountTag(int count) {
+    return '$count× தள்ளிப்போட்டது';
+  }
+
+  @override
+  String get tasksSnoozeThirdTitle => 'இந்தப் பணியை வைத்திருக்கவா?';
+
+  @override
+  String tasksSnoozeThirdLead(Object title) {
+    return '“$title” ஏற்கனவே இருமுறை தள்ளிப்போடப்பட்டுள்ளது. புதிய தேதியைத் தேர்ந்தெடுக்கவும் அல்லது நிராகரிக்கவும்.';
+  }
+
+  @override
+  String get tasksSnoozeNewDate => 'புதிய தேதி தேர்வு';
+
+  @override
+  String get tasksSnoozeReject => 'பணியை நிராகரி';
+
+  @override
+  String tasksSnoozeRejected(Object title) {
+    return '“$title” நிராகரிக்கப்பட்டது';
+  }
+
+  @override
+  String tasksSnoozeRescheduled(Object title, Object day) {
+    return '“$title” $day அன்று மாற்றப்பட்டது';
   }
 }

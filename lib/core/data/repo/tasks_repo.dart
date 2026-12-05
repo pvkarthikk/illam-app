@@ -198,6 +198,33 @@ class TasksRepo {
         c.set('todos', id, 'done_by', done ? _me : null);
       });
 
+  Future<ChangeResult> snoozeTodoNextDay(String id, String nextDue) =>
+      changes.write('Snoozed to-do', (c) {
+        c.setAll('todos', id, {
+          'due': nextDue,
+          'due_week': '',
+          'snooze_count': 1,
+        });
+      });
+
+  Future<ChangeResult> snoozeTodoToWeek(String id, String weekMonday) =>
+      changes.write('Snoozed to-do', (c) {
+        c.setAll('todos', id, {
+          'due': '',
+          'due_week': weekMonday,
+          'snooze_count': 2,
+        });
+      });
+
+  Future<ChangeResult> rescheduleTodo(String id, String newDue) =>
+      changes.write('Rescheduled to-do', (c) {
+        c.setAll('todos', id, {
+          'due': newDue,
+          'due_week': '',
+          'snooze_count': 0,
+        });
+      });
+
   Future<AssignedWork> loadAssigned(String staffId) =>
       loadAssignedTo(staffId, assigneeType: 'staff');
 

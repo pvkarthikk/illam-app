@@ -15,6 +15,8 @@ TodoRow _todo(
   String id,
   String title, {
   String due = '2026-11-20',
+  String dueWeek = '',
+  int snoozeCount = 0,
   String assignee = 'm1',
   bool done = false,
   int? doneAt,
@@ -32,6 +34,8 @@ TodoRow _todo(
   assignee: assignee,
   done: done,
   doneAt: doneAt,
+  snoozeCount: snoozeCount,
+  dueWeek: dueWeek,
 );
 
 void main() {
@@ -57,6 +61,14 @@ void main() {
       _todo('2', 'Overdue A', due: '2026-11-19', assignee: 'm2'),
       _todo('3', 'Today Z', due: '2026-11-20', assignee: 'm1'),
       _todo('4', 'Today A', due: '2026-11-20', assignee: 'm1'),
+      _todo(
+        '7',
+        'Week task',
+        due: '',
+        dueWeek: '2026-11-16',
+        snoozeCount: 2,
+        assignee: 'm1',
+      ),
       _todo('5', 'Done older', done: true, doneAt: 100, assignee: 'm1'),
       _todo('6', 'Done newer', done: true, doneAt: 200, assignee: 'm2'),
     ];
@@ -76,6 +88,7 @@ void main() {
       expect(all.hasOpen, isTrue);
       expect(all.open[TodoGroup.overdue]!.map((t) => t.id), ['1', '2']);
       expect(all.open[TodoGroup.today]!.map((t) => t.id), ['4', '3']);
+      expect(all.open[TodoGroup.thisWeek]!.map((t) => t.id), ['7']);
       expect(all.done.map((t) => t.id), ['6', '5']);
 
       // Cached instance is reused across reads without upstream change.
@@ -83,6 +96,7 @@ void main() {
 
       final onlyM1 = container.read(groupedTodosProvider('m1'));
       expect(onlyM1.open[TodoGroup.overdue]!.map((t) => t.id), ['1']);
+      expect(onlyM1.open[TodoGroup.thisWeek]!.map((t) => t.id), ['7']);
       expect(onlyM1.done.map((t) => t.id), ['5']);
     });
   });

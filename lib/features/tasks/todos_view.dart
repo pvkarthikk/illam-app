@@ -10,6 +10,7 @@ import 'package:nm_flat/core/time/dates.dart';
 import 'package:nm_flat/core/ui/formatters.dart';
 import 'package:nm_flat/features/staff/staff_providers.dart';
 import 'package:nm_flat/features/tasks/todo_sheet.dart';
+import 'package:nm_flat/features/tasks/todo_snooze.dart';
 import 'package:nm_flat/l10n/gen/app_localizations.dart';
 
 class GroupedTodos {
@@ -40,7 +41,7 @@ final groupedTodosProvider = Provider.family<GroupedTodos, String?>((
     if (t.done) {
       doneTodos.add(t);
     } else {
-      grouped[todoGroup(t.due, today)]!.add(t);
+      grouped[todoGroup(t.due, today, dueWeek: t.dueWeek)]!.add(t);
     }
   }
   for (final t in doneRows) {
@@ -49,7 +50,9 @@ final groupedTodosProvider = Provider.family<GroupedTodos, String?>((
   }
   for (final list in grouped.values) {
     list.sort((a, b) {
-      final cmp = a.due.compareTo(b.due);
+      final aKey = a.due.isNotEmpty ? a.due : a.dueWeek;
+      final bKey = b.due.isNotEmpty ? b.due : b.dueWeek;
+      final cmp = aKey.compareTo(bKey);
       return cmp != 0 ? cmp : a.title.compareTo(b.title);
     });
   }
@@ -120,6 +123,7 @@ class _TodosViewState extends ConsumerState<TodosView> {
                       TodoGroup.overdue => l10n.tasksGroupOverdue,
                       TodoGroup.today => l10n.tasksGroupToday,
                       TodoGroup.tomorrow => l10n.tasksGroupTomorrow,
+                      TodoGroup.thisWeek => l10n.tasksGroupThisWeek,
                       TodoGroup.later => l10n.tasksGroupLater,
                     },
                     count: data.open[group]!.length,
@@ -145,6 +149,8 @@ class _TodosViewState extends ConsumerState<TodosView> {
                               today: today,
                               completed: false,
                               onCheck: () => _toggleDone(row, true),
+                              onSnooze: () =>
+                                  handleTodoSnooze(context, ref, row),
                             ),
                           ],
                         );
@@ -303,6 +309,7 @@ class _TodoTile extends StatefulWidget {
     required this.today,
     required this.completed,
     required this.onCheck,
+    this.onSnooze,
   });
 
   final TodoRow row;
@@ -310,6 +317,7 @@ class _TodoTile extends StatefulWidget {
   final String today;
   final bool completed;
   final Future<bool> Function() onCheck;
+  final VoidCallback? onSnooze;
 
   @override
   State<_TodoTile> createState() => _TodoTileState();
@@ -349,12 +357,13 @@ class _TodoTileState extends State<_TodoTile> {
         whoLabel,
       );
     } else {
-      meta = row.due.isEmpty
+      final dueLabel = todoDueLabel(row, today, l10n);
+      final base = dueLabel.isEmpty
           ? whoLabel
-          : l10n.tasksTodoMeta(
-              '📅 ${Formatters.dayLabel(row.due, today, l10n)}',
-              whoLabel,
-            );
+          : l10n.tasksTodoMeta(dueLabel, whoLabel);
+      meta = !widget.completed && row.snoozeCount > 0
+          ? '$base · ${l10n.tasksSnoozeCountTag(row.snoozeCount)}'
+          : base;
     }
 
     return Padding(
@@ -419,6 +428,13 @@ class _TodoTileState extends State<_TodoTile> {
               ),
             ),
           ),
+          if (!widget.completed && widget.onSnooze != null)
+            IconButton(
+              onPressed: _busy ? null : widget.onSnooze,
+              tooltip: l10n.tasksSnoozeTooltip(row.title),
+              icon: Icon(Icons.snooze_rounded, color: c.ink3, size: 20),
+              constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+            ),
         ],
       ),
     );

@@ -2191,8 +2191,8 @@
   "profileNotifications": "Notifications",
   "notifArrival": "House help arrival",
   "notifArrivalSub": "Reminds you to mark them in when they usually arrive",
-  "notifDigest": "Morning task digest",
-  "notifDigestSub": "8 AM · what’s due today",
+  "notifDigest": "Daily task reminders",
+  "notifDigestSub": "6 AM, 4 PM & 9 PM · due and pending tasks",
   "notifBillDue": "Bill due",
   "notifBillDueSub": "On the due day · “Electricity ₹1,980 — paid?”",
   "notifEvening": "Evening spend nudge",
@@ -4762,6 +4762,93 @@
   "@salarySlipPaid": {
     "placeholders": {
       "amount": {}
+    }
+  },
+  "notifTasksAfternoonBody": "{count, plural, =1{4 PM reminder · 1 task still pending: {titles}} other{4 PM reminder · {count} tasks still pending: {titles}…}}",
+  "@notifTasksAfternoonBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "titles": {
+        "type": "String"
+      }
+    }
+  },
+  "notifTasksNightBody": "{count, plural, =1{9 PM reminder · 1 task still pending today: {titles}} other{9 PM reminder · {count} tasks still pending today: {titles}…}}",
+  "@notifTasksNightBody": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "titles": {
+        "type": "String"
+      }
+    }
+  },
+  "tasksGroupThisWeek": "This week",
+  "tasksThisWeekLabel": "This week",
+  "tasksWeekOfLabel": "Week of {date}",
+  "@tasksWeekOfLabel": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "tasksSnooze": "Snooze",
+  "tasksSnoozeTooltip": "Snooze {title}",
+  "@tasksSnoozeTooltip": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "tasksSnoozedNextDay": "Snoozed “{title}” to {day}",
+  "@tasksSnoozedNextDay": {
+    "placeholders": {
+      "title": {},
+      "day": {}
+    }
+  },
+  "tasksSnoozedThisWeek": "Moved “{title}” to this week",
+  "@tasksSnoozedThisWeek": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "tasksSnoozedWeekOf": "Moved “{title}” to week of {date}",
+  "@tasksSnoozedWeekOf": {
+    "placeholders": {
+      "title": {},
+      "date": {}
+    }
+  },
+  "tasksSnoozeCountTag": "Snoozed {count}×",
+  "@tasksSnoozeCountTag": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "tasksSnoozeThirdTitle": "Keep this task?",
+  "tasksSnoozeThirdLead": "You’ve snoozed “{title}” twice already. Pick a new date or reject it.",
+  "@tasksSnoozeThirdLead": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "tasksSnoozeNewDate": "Pick a new date",
+  "tasksSnoozeReject": "Reject task",
+  "tasksSnoozeRejected": "Rejected “{title}”",
+  "@tasksSnoozeRejected": {
+    "placeholders": {
+      "title": {}
+    }
+  },
+  "tasksSnoozeRescheduled": "Moved “{title}” to {day}",
+  "@tasksSnoozeRescheduled": {
+    "placeholders": {
+      "title": {},
+      "day": {}
     }
   }
 }

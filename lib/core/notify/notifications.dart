@@ -123,6 +123,26 @@ Future<void> showReminder(PlannedReminder r, AppLocalizations l10n) async {
       body = l10n.notifDigestBody(count, list.take(2).join(', '));
       route = Routes.tasks;
       actions = const [];
+    case ReminderKind.afternoonTasks:
+      channelId = 'tasks';
+      channelName = l10n.notifChannelTasks;
+      final count = r.data['count'] as int? ?? 0;
+      final list =
+          (r.data['titles'] as List?)?.whereType<String>().toList() ??
+          const <String>[];
+      body = l10n.notifTasksAfternoonBody(count, list.take(2).join(', '));
+      route = Routes.tasks;
+      actions = const [];
+    case ReminderKind.nightTasks:
+      channelId = 'tasks';
+      channelName = l10n.notifChannelTasks;
+      final count = r.data['count'] as int? ?? 0;
+      final list =
+          (r.data['titles'] as List?)?.whereType<String>().toList() ??
+          const <String>[];
+      body = l10n.notifTasksNightBody(count, list.take(2).join(', '));
+      route = Routes.tasks;
+      actions = const [];
     case ReminderKind.bill:
       channelId = 'money';
       channelName = l10n.notifChannelMoney;

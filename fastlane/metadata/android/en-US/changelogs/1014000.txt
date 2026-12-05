@@ -1,0 +1,2 @@
+• Daily task reminders now notify you at 6:00 AM with today's tasks, plus 4:00 PM and 9:00 PM reminders for whatever is still pending.
+• Added progressive Snooze to to-do tasks: 1st snooze moves to tomorrow, 2nd snooze moves to that week (no specific day), and 3rd snooze asks whether to pick a new date or reject the task.

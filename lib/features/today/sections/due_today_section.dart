@@ -11,6 +11,7 @@ import 'package:nm_flat/core/providers.dart';
 import 'package:nm_flat/core/time/dates.dart';
 import 'package:nm_flat/core/ui/formatters.dart';
 import 'package:nm_flat/features/staff/staff_providers.dart';
+import 'package:nm_flat/features/tasks/todo_snooze.dart';
 import 'package:nm_flat/l10n/gen/app_localizations.dart';
 
 class DueTodayData {
@@ -254,7 +255,9 @@ class _DueTodoRowState extends ConsumerState<_DueTodoRow> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          '$whoLabel · ${l10n.todayTodoKind}',
+                          row.snoozeCount > 0
+                              ? '$whoLabel · ${l10n.todayTodoKind} · ${l10n.tasksSnoozeCountTag(row.snoozeCount)}'
+                              : '$whoLabel · ${l10n.todayTodoKind}',
                           style: NestText.meta13.copyWith(color: c.ink3),
                         ),
                       ),
@@ -270,8 +273,13 @@ class _DueTodoRowState extends ConsumerState<_DueTodoRow> {
               label: Formatters.dayLabel(row.due, today, l10n),
               kind: NestTagKind.danger,
             ),
-            const SizedBox(width: 8),
           ],
+          IconButton(
+            onPressed: _busy ? null : () => handleTodoSnooze(context, ref, row),
+            tooltip: l10n.tasksSnoozeTooltip(row.title),
+            icon: Icon(Icons.snooze_rounded, color: c.ink3, size: 20),
+            constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          ),
         ],
       ),
     );

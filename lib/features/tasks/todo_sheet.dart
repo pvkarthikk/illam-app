@@ -10,6 +10,7 @@ import 'package:nm_flat/core/time/dates.dart';
 import 'package:nm_flat/core/ui/formatters.dart';
 import 'package:nm_flat/features/staff/staff_providers.dart';
 import 'package:nm_flat/features/tasks/tasks_controller.dart';
+import 'package:nm_flat/features/tasks/todo_snooze.dart';
 import 'package:nm_flat/l10n/gen/app_localizations.dart';
 
 Future<void> showTodoSheet(
@@ -132,6 +133,8 @@ class _TodoSheetState extends ConsumerState<_TodoSheet> {
         final diff = <String, Object?>{
           if (title != ex.title) 'title': title,
           if (_due != ex.due) 'due': _due,
+          if (ex.dueWeek.isNotEmpty) 'due_week': '',
+          if (_due != ex.due && ex.snoozeCount > 0) 'snooze_count': 0,
           if (assigneeType != ex.assigneeType) 'assignee_type': assigneeType,
           if (assigneeId != ex.assignee) 'assignee': assigneeId,
         };
@@ -146,6 +149,22 @@ class _TodoSheetState extends ConsumerState<_TodoSheet> {
         closed = true;
         Navigator.of(context).pop();
         snack.show(l10n.tasksTodoUpdated, undo: res.undo);
+      }
+    } finally {
+      if (!closed && mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _snooze() async {
+    final ex = widget.existing;
+    if (ex == null || _saving) return;
+    setState(() => _saving = true);
+    var closed = false;
+    try {
+      final acted = await handleTodoSnooze(context, ref, ex);
+      if (acted && mounted) {
+        closed = true;
+        Navigator.of(context).pop();
       }
     } finally {
       if (!closed && mounted) setState(() => _saving = false);
@@ -251,6 +270,16 @@ class _TodoSheetState extends ConsumerState<_TodoSheet> {
           size: NestButtonSize.block,
           onPressed: _saving ? null : () => _save(l10n, people),
         ),
+        if (_isEdit && !widget.existing!.done) ...[
+          const SizedBox(height: 10),
+          NestButton(
+            label: l10n.tasksSnooze,
+            icon: Icons.snooze_rounded,
+            kind: NestButtonKind.ghost,
+            size: NestButtonSize.block,
+            onPressed: _saving ? null : _snooze,
+          ),
+        ],
         if (_isEdit) ...[
           const SizedBox(height: 10),
           NestButton(
