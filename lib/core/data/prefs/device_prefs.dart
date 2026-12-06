@@ -173,6 +173,20 @@ class DevicePrefs {
 
   Future<void> clearNotifShown() => setText('notifShown', null);
 
+  List<String> get scheduledNotifKeys {
+    final raw = getText('notifScheduled');
+    if (raw == null || raw.isEmpty) return [];
+    try {
+      final decoded = jsonDecode(raw) as List<dynamic>;
+      return [for (final x in decoded) x as String];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  Future<void> setScheduledNotifKeys(List<String> keys) =>
+      setText('notifScheduled', keys.isEmpty ? null : jsonEncode(keys));
+
   String? get setupIncompleteHomeId => getText('setupIncompleteHomeId');
 
   Future<void> setSetupIncompleteHomeId(String? v) =>
@@ -193,6 +207,7 @@ class DevicePrefs {
     await setMemberId(null);
     await _s.remove('devViewAsMember');
     await setPendingHandoffJson(null);
+    await setScheduledNotifKeys(const []);
   }
 
   /// Forgets home, member and sync counters (identity switch). Keeps flags.

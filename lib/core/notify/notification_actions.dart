@@ -1,12 +1,12 @@
 import 'dart:convert';
 
+import 'package:drift/drift.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import 'package:nm_flat/core/domain/salary_months.dart';
 import 'package:nm_flat/core/notify/notifications.dart';
 import 'package:nm_flat/core/providers.dart';
 import 'package:nm_flat/core/time/dates.dart';
-import 'package:nm_flat/features/staff/staff_providers.dart';
 
 Future<void> handleNotificationAction(Reader read, NotificationResponse r) async {
   final raw = r.payload;
@@ -18,6 +18,9 @@ Future<void> handleNotificationAction(Reader read, NotificationResponse r) async
     return;
   }
 
+  final homeId = read(prefsProvider).currentHomeId;
+  if (homeId == null || homeId.isEmpty) return;
+  final db = read(dbProvider);
   final today = Dates.today(read(clockProvider));
   final me = read(myMemberIdProvider);
 
@@ -25,7 +28,14 @@ Future<void> handleNotificationAction(Reader read, NotificationResponse r) async
     case 'mark_in':
       final staffId = data['staffId'] as String?;
       if (staffId != null) {
-        final visits = await read(visitsTodayProvider.future);
+        final visits =
+            await (db.select(db.visits)..where(
+                  (v) =>
+                      v.homeId.equals(homeId) &
+                      v.deleted.equals(false) &
+                      v.date.equals(today),
+                ))
+                .get();
         final hasOpen = visits.any(
           (v) => v.staffId == staffId && v.outAt == null,
         );
@@ -50,12 +60,22 @@ Future<void> handleNotificationAction(Reader read, NotificationResponse r) async
         final colon = rawKey.lastIndexOf(':');
         final tail = colon >= 0 ? rawKey.substring(colon + 1) : '';
         final month = tail.length == 10 ? Dates.month(tail) : Dates.month(today);
-        final bills = await read(billsProvider.future);
+        final bills =
+            await (db.select(db.bills)..where(
+                  (b) => b.homeId.equals(homeId) & b.deleted.equals(false),
+                ))
+                .get();
         final bill = bills.where((b) => b.id == billId).firstOrNull;
         if (bill != null && bill.active) {
-          final expenses = await read(
-            moneyRepoProvider,
-          ).watchExpensesSince(Dates.monthStart(prevMonth(month))).first;
+          final prevStart = Dates.monthStart(prevMonth(month));
+          final expenses =
+              await (db.select(db.expenses)..where(
+                    (e) =>
+                        e.homeId.equals(homeId) &
+                        e.deleted.equals(false) &
+                        e.date.isBiggerOrEqualValue(prevStart),
+                  ))
+                  .get();
           final alreadyPaid = expenses.any(
             (e) => e.billId == billId && e.forMonth == month,
           );

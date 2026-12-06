@@ -1,0 +1,2 @@
+• Fixed Android task and daily reminders so notifications fire reliably at 6:00 AM, 4:00 PM, and 9:00 PM even during overnight Doze mode, when the app is closed, or after a phone reboot.
+• Reminders now schedule directly with Android's AlarmManager (including pre-arming tomorrow's 6:00 AM alert) and update or cancel immediately whenever you add, complete, or snooze a task.

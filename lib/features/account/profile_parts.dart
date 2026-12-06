@@ -92,11 +92,9 @@ class _ProfileNotificationsSectionState
       if (!mounted) return;
     }
     await ref.read(notificationPrefsProvider.notifier).set(kind, value);
-    if (value) {
-      try {
-        await planAndEnqueue(ref.read);
-      } catch (_) {}
-    }
+    try {
+      await planAndEnqueue(ref.read);
+    } catch (_) {}
     await _refreshOsStatus();
   }
 
