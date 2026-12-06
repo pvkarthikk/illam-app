@@ -6599,6 +6599,46 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get whatsNewV1142ReleaseNotes =>
+      'Restored automatic What\'s New release notes after app updates and updated Version History with all releases from v1.9.0 onward.';
+
+  @override
+  String get whatsNewV1141NotifFix =>
+      'Fixed Android notifications to schedule directly via AlarmManager so 6 AM, 4 PM, and 9 PM reminders fire reliably across Doze mode, closed app, and reboots.';
+
+  @override
+  String get whatsNewV1140TaskReminders =>
+      'Daily task reminders at 6:00 AM for today\'s tasks, plus 4:00 PM and 9:00 PM reminders for pending tasks.';
+
+  @override
+  String get whatsNewV1140TaskSnooze =>
+      'Progressive task snooze: 1st snooze moves to tomorrow, 2nd moves to that week, and 3rd asks to pick a new date or reject the task.';
+
+  @override
+  String get whatsNewV1130SalaryOverride =>
+      'Override the auto-calculated staff salary amount while paying (or later when editing) with one-tap Reset, reflected across receipt, pay slip, and Money expense.';
+
+  @override
+  String get whatsNewV1120SalaryPayDetails =>
+      'Record staff salary payment date, time, and comments, auto-added to Money expenses by default and editable or deletable directly in Money.';
+
+  @override
+  String get whatsNewV1110History =>
+      'Added Activity History for completed tasks and bought shopping items with exact timestamps and configurable retention (1–365 days).';
+
+  @override
+  String get whatsNewV1101PlayRelease =>
+      'Play Store release packaging and stability improvements across all supported Android devices.';
+
+  @override
+  String get whatsNewV1100UnifiedShopping =>
+      'Merged Grocery and Shopping into one unified Shopping list across 11 stores including Swiggy Instamart, JioMart, DMart Ready, and Myntra.';
+
+  @override
+  String get whatsNewV190SelfUpdate =>
+      'Added in-app updates for direct builds and streamlined backup destination setup.';
+
+  @override
   String get whatsNewV180MlKitOcr =>
       'Upgraded Bill Scanner to Google ML Kit on-device OCR with smart row alignment for much faster, more accurate receipt reading.';
 

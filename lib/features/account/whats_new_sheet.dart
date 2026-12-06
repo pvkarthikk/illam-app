@@ -7,6 +7,16 @@ import 'package:nm_flat/l10n/gen/app_localizations.dart';
 /// Resolves a [ReleaseNoteEntry.highlightKeys] key into its localized text.
 String resolveReleaseHighlight(AppLocalizations l10n, String key) =>
     switch (key) {
+      'v1142ReleaseNotes' => l10n.whatsNewV1142ReleaseNotes,
+      'v1141NotifFix' => l10n.whatsNewV1141NotifFix,
+      'v1140TaskReminders' => l10n.whatsNewV1140TaskReminders,
+      'v1140TaskSnooze' => l10n.whatsNewV1140TaskSnooze,
+      'v1130SalaryOverride' => l10n.whatsNewV1130SalaryOverride,
+      'v1120SalaryPayDetails' => l10n.whatsNewV1120SalaryPayDetails,
+      'v1110History' => l10n.whatsNewV1110History,
+      'v1101PlayRelease' => l10n.whatsNewV1101PlayRelease,
+      'v1100UnifiedShopping' => l10n.whatsNewV1100UnifiedShopping,
+      'v190SelfUpdate' => l10n.whatsNewV190SelfUpdate,
       'v180MlKitOcr' => l10n.whatsNewV180MlKitOcr,
       'v180MlKitQr' => l10n.whatsNewV180MlKitQr,
       'v180SmallerApk' => l10n.whatsNewV180SmallerApk,

@@ -14,6 +14,51 @@ class ReleaseNoteEntry {
 /// Ordered newest-first release notes shipped offline with the app.
 const kAppReleases = <ReleaseNoteEntry>[
   ReleaseNoteEntry(
+    version: '1.14.2',
+    date: '2026-12-06',
+    highlightKeys: ['v1142ReleaseNotes'],
+  ),
+  ReleaseNoteEntry(
+    version: '1.14.1',
+    date: '2026-12-06',
+    highlightKeys: ['v1141NotifFix'],
+  ),
+  ReleaseNoteEntry(
+    version: '1.14.0',
+    date: '2026-12-05',
+    highlightKeys: ['v1140TaskReminders', 'v1140TaskSnooze'],
+  ),
+  ReleaseNoteEntry(
+    version: '1.13.0',
+    date: '2026-12-03',
+    highlightKeys: ['v1130SalaryOverride'],
+  ),
+  ReleaseNoteEntry(
+    version: '1.12.0',
+    date: '2026-12-02',
+    highlightKeys: ['v1120SalaryPayDetails'],
+  ),
+  ReleaseNoteEntry(
+    version: '1.11.0',
+    date: '2026-12-02',
+    highlightKeys: ['v1110History'],
+  ),
+  ReleaseNoteEntry(
+    version: '1.10.1',
+    date: '2026-12-01',
+    highlightKeys: ['v1101PlayRelease'],
+  ),
+  ReleaseNoteEntry(
+    version: '1.10.0',
+    date: '2026-12-01',
+    highlightKeys: ['v1100UnifiedShopping'],
+  ),
+  ReleaseNoteEntry(
+    version: '1.9.0',
+    date: '2026-11-30',
+    highlightKeys: ['v190SelfUpdate'],
+  ),
+  ReleaseNoteEntry(
     version: '1.8.0',
     date: '2026-11-28',
     highlightKeys: ['v180MlKitOcr', 'v180MlKitQr', 'v180SmallerApk'],

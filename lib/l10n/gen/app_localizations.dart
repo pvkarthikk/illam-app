@@ -10563,6 +10563,66 @@ abstract class AppLocalizations {
   /// **'Version {version}'**
   String whatsNewVersionHeader(Object version);
 
+  /// No description provided for @whatsNewV1142ReleaseNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored automatic What\'s New release notes after app updates and updated Version History with all releases from v1.9.0 onward.'**
+  String get whatsNewV1142ReleaseNotes;
+
+  /// No description provided for @whatsNewV1141NotifFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed Android notifications to schedule directly via AlarmManager so 6 AM, 4 PM, and 9 PM reminders fire reliably across Doze mode, closed app, and reboots.'**
+  String get whatsNewV1141NotifFix;
+
+  /// No description provided for @whatsNewV1140TaskReminders.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily task reminders at 6:00 AM for today\'s tasks, plus 4:00 PM and 9:00 PM reminders for pending tasks.'**
+  String get whatsNewV1140TaskReminders;
+
+  /// No description provided for @whatsNewV1140TaskSnooze.
+  ///
+  /// In en, this message translates to:
+  /// **'Progressive task snooze: 1st snooze moves to tomorrow, 2nd moves to that week, and 3rd asks to pick a new date or reject the task.'**
+  String get whatsNewV1140TaskSnooze;
+
+  /// No description provided for @whatsNewV1130SalaryOverride.
+  ///
+  /// In en, this message translates to:
+  /// **'Override the auto-calculated staff salary amount while paying (or later when editing) with one-tap Reset, reflected across receipt, pay slip, and Money expense.'**
+  String get whatsNewV1130SalaryOverride;
+
+  /// No description provided for @whatsNewV1120SalaryPayDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Record staff salary payment date, time, and comments, auto-added to Money expenses by default and editable or deletable directly in Money.'**
+  String get whatsNewV1120SalaryPayDetails;
+
+  /// No description provided for @whatsNewV1110History.
+  ///
+  /// In en, this message translates to:
+  /// **'Added Activity History for completed tasks and bought shopping items with exact timestamps and configurable retention (1–365 days).'**
+  String get whatsNewV1110History;
+
+  /// No description provided for @whatsNewV1101PlayRelease.
+  ///
+  /// In en, this message translates to:
+  /// **'Play Store release packaging and stability improvements across all supported Android devices.'**
+  String get whatsNewV1101PlayRelease;
+
+  /// No description provided for @whatsNewV1100UnifiedShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Merged Grocery and Shopping into one unified Shopping list across 11 stores including Swiggy Instamart, JioMart, DMart Ready, and Myntra.'**
+  String get whatsNewV1100UnifiedShopping;
+
+  /// No description provided for @whatsNewV190SelfUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Added in-app updates for direct builds and streamlined backup destination setup.'**
+  String get whatsNewV190SelfUpdate;
+
   /// No description provided for @whatsNewV180MlKitOcr.
   ///
   /// In en, this message translates to:

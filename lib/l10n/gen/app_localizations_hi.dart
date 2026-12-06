@@ -6616,6 +6616,46 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get whatsNewV1142ReleaseNotes =>
+      'ऐप अपडेट के बाद \'नया क्या है\' रिलीज़ नोट्स स्वतः दिखना ठीक किया गया और v1.9.0 से अब तक के सभी वर्ज़न इतिहास में जोड़े गए।';
+
+  @override
+  String get whatsNewV1141NotifFix =>
+      'Android नोटिफ़िकेशन अब सीधे AlarmManager से शेड्यूल होते हैं ताकि सुबह 6, शाम 4 और रात 9 बजे के रिमाइंडर डोज़ मोड, ऐप बंद होने और रीबूट के बाद भी समय पर मिलें।';
+
+  @override
+  String get whatsNewV1140TaskReminders =>
+      'दैनिक कार्य रिमाइंडर: आज के कार्यों के लिए सुबह 6:00 बजे और बाकी बचे कार्यों के लिए शाम 4:00 व रात 9:00 बजे।';
+
+  @override
+  String get whatsNewV1140TaskSnooze =>
+      'प्रोग्रेसिव कार्य स्नूज़: पहला स्नूज़ कल पर, दूसरा उस सप्ताह पर (बिना तय दिन), और तीसरा नई तारीख चुनने या हटाने का विकल्प देता है।';
+
+  @override
+  String get whatsNewV1130SalaryOverride =>
+      'वेतन भुगतान करते समय (या बाद में बदलते समय) स्वतः गणना राशि बदलने और एक टैप में रीसेट करने की सुविधा — रसीद, पे-स्लिप और \'पैसे\' खर्च में एकसमान।';
+
+  @override
+  String get whatsNewV1120SalaryPayDetails =>
+      'स्टाफ़ वेतन भुगतान की तारीख़, समय और टिप्पणी दर्ज करें; डिफ़ॉल्ट रूप से \'पैसे\' खर्च में जुड़ता है और वहाँ से बदला या हटाया जा सकता है।';
+
+  @override
+  String get whatsNewV1110History =>
+      'पूरे हुए कार्यों और खरीदे गए सामान के लिए गतिविधि इतिहास, सटीक समय और 1–365 दिनों तक सुरक्षित रखने की सेटिंग के साथ।';
+
+  @override
+  String get whatsNewV1101PlayRelease =>
+      'सभी समर्थित Android डिवाइस पर Play Store पैकेजिंग और स्थिरता में सुधार।';
+
+  @override
+  String get whatsNewV1100UnifiedShopping =>
+      'किराना और शॉपिंग को 11 स्टोर (Swiggy Instamart, JioMart, DMart Ready, Myntra सहित) के साथ एक एकीकृत शॉपिंग सूची में मिलाया गया।';
+
+  @override
+  String get whatsNewV190SelfUpdate =>
+      'डायरेक्ट बिल्ड के लिए इन-ऐप अपडेट जोड़ा गया और बैकअप सेटअप को सरल बनाया गया।';
+
+  @override
   String get whatsNewV180MlKitOcr =>
       'बिल स्कैनर को Google ML Kit ऑन-डिवाइस OCR और स्मार्ट लाइन अलाइनमेंट पर अपग्रेड किया गया — अब रसीदें ज़्यादा तेज़ और सटीक पढ़ी जाती हैं।';
 

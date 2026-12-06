@@ -1,0 +1,2 @@
+• Restored automatic "What's new" release notes after app updates and added all releases from v1.9.0 through v1.14.2 to Version History (Profile → Version).
+• Added automated checks so every future release stays in sync with in-app release notes.
