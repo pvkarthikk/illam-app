@@ -44,6 +44,7 @@ class CollectionRegistry {
       db.routines,
       db.todos,
       db.completionLogs,
+      db.cycleLogs,
       db.trips,
       db.tripItems,
       db.tripTemplateItems,

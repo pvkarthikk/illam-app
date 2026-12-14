@@ -4860,5 +4860,156 @@
       "title": {},
       "day": {}
     }
-  }
+  },
+  "whatsNewV1150CycleTracker": "Added opt-in Menstrual Cycle Tracker (disabled by default in Profile) with period dates, flow, pain, mood, symptoms, basal temperature, notes, and cycle predictions.",
+  "cycleTitle": "Cycle tracker",
+  "cycleProfileSubOff": "Off · disabled by default",
+  "cycleProfileSubEmpty": "On · tap to log your first period",
+  "cycleProfileSubDay": "Day {day} · {phase}",
+  "@cycleProfileSubDay": {
+    "placeholders": {
+      "day": { "type": "int" },
+      "phase": {}
+    }
+  },
+  "cycleEnableTitle": "Enable cycle tracker",
+  "cycleEnableSub": "Disabled by default. Track period dates, flow, pain, mood, symptoms, temperature, and notes privately on your phone.",
+  "cycleDisabledTitle": "Cycle tracker is off",
+  "cycleDisabledBody": "Turn it on above to log period dates, flow intensity, cramps, mood, symptoms, basal temperature, and notes, and see upcoming cycle predictions.",
+  "cyclePrivacyNote": "Stored encrypted on your device and scoped to your profile.",
+  "cycleLogPeriod": "Log period",
+  "cycleEditEntry": "Edit period log",
+  "cycleEndToday": "End period today",
+  "cycleDayLabel": "Cycle day {day}",
+  "@cycleDayLabel": {
+    "placeholders": {
+      "day": { "type": "int" }
+    }
+  },
+  "cyclePeriodDayLabel": "Period · day {day}",
+  "@cyclePeriodDayLabel": {
+    "placeholders": {
+      "day": { "type": "int" }
+    }
+  },
+  "cyclePhasePeriod": "Period",
+  "cyclePhaseFollicular": "Follicular",
+  "cyclePhaseFertile": "Fertile window",
+  "cyclePhaseOvulation": "Ovulation",
+  "cyclePhaseLuteal": "Luteal",
+  "cycleNextPeriodIn": "{days, plural, =0{Next period expected today} =1{Next period in 1 day} other{Next period in {days} days}}",
+  "@cycleNextPeriodIn": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "cyclePeriodLate": "{days, plural, =1{Period 1 day late} other{Period {days} days late}}",
+  "@cyclePeriodLate": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "cycleNextDateLabel": "Expected {date}",
+  "@cycleNextDateLabel": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "cycleFertileWindow": "Fertile window: {start} – {end}",
+  "@cycleFertileWindow": {
+    "placeholders": {
+      "start": {},
+      "end": {}
+    }
+  },
+  "cycleOvulationEst": "Est. ovulation: {date}",
+  "@cycleOvulationEst": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "cycleAvgCycle": "Avg cycle",
+  "cycleAvgPeriod": "Avg period",
+  "cycleDaysValue": "{days} days",
+  "@cycleDaysValue": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "cycleCycleGapTag": "{days}d cycle",
+  "@cycleCycleGapTag": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "cycleOngoing": "Ongoing",
+  "cycleHistoryTitle": "Logged cycles",
+  "cycleEmptyTitle": "No cycles logged yet",
+  "cycleEmptyBody": "Tap Log period to record your start date and parameters. Predictions improve automatically after two cycles.",
+  "cycleStartDate": "Start date",
+  "cycleEndDate": "End date",
+  "cycleStillOngoing": "Still ongoing",
+  "cyclePickEndDate": "Pick end date",
+  "cycleFlowLabel": "Flow intensity",
+  "cycleFlowSpotting": "Spotting",
+  "cycleFlowLight": "Light",
+  "cycleFlowMedium": "Medium",
+  "cycleFlowHeavy": "Heavy",
+  "cyclePainLabel": "Cramps / pain",
+  "cyclePainNone": "None",
+  "cyclePainMild": "Mild",
+  "cyclePainModerate": "Moderate",
+  "cyclePainSevere": "Severe",
+  "cycleMoodLabel": "Mood",
+  "cycleMoodCalm": "Calm",
+  "cycleMoodHappy": "Happy",
+  "cycleMoodTired": "Tired",
+  "cycleMoodIrritable": "Irritable",
+  "cycleMoodAnxious": "Anxious",
+  "cycleMoodLow": "Low",
+  "cycleSymptomsLabel": "Symptoms",
+  "cycleSymCramps": "Cramps",
+  "cycleSymHeadache": "Headache",
+  "cycleSymBloating": "Bloating",
+  "cycleSymFatigue": "Fatigue",
+  "cycleSymBackache": "Backache",
+  "cycleSymNausea": "Nausea",
+  "cycleSymAcne": "Acne",
+  "cycleSymCravings": "Cravings",
+  "cycleSymMoodSwings": "Mood swings",
+  "cycleTempLabel": "Basal temperature (°C, optional)",
+  "cycleTempHint": "e.g. 36.6",
+  "cycleTempError": "Enter a temperature between 34.0 and 42.0 °C",
+  "cycleNotesLabel": "Notes (optional)",
+  "cycleNotesHint": "Medication, sleep, energy, or other notes",
+  "cycleSave": "Save log",
+  "cycleSaveChanges": "Save changes",
+  "cycleDelete": "Delete log",
+  "cycleSavedToast": "Cycle log saved",
+  "cycleUpdatedToast": "Cycle log updated",
+  "cycleEndedToast": "Marked period ended today",
+  "cycleDeletedToast": "Cycle log deleted",
+  "cycleSettingsTitle": "Cycle settings",
+  "cycleSettingsRow": "Default cycle & period length",
+  "cycleSettingsSummary": "{cycle}d cycle · {period}d period",
+  "@cycleSettingsSummary": {
+    "placeholders": {
+      "cycle": { "type": "int" },
+      "period": { "type": "int" }
+    }
+  },
+  "cycleDefaultLengthLabel": "Typical cycle length",
+  "cycleDefaultPeriodLabel": "Typical period length",
+  "cycleSettingsSaved": "Cycle settings saved",
+  "cycleTodayOpen": "Open",
+  "cycleEndBeforeStartErr": "End date cannot be before start date",
+  "cycleTempValue": "{temp} °C",
+  "@cycleTempValue": {
+    "placeholders": {
+      "temp": {}
+    }
+  },
+  "cycleSettingsTooltip": "Cycle settings",
+  "cycleDecreaseTooltip": "Decrease",
+  "cycleIncreaseTooltip": "Increase"
 }

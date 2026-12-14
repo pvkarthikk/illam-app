@@ -7170,4 +7170,314 @@ class AppLocalizationsTa extends AppLocalizations {
   String tasksSnoozeRescheduled(Object title, Object day) {
     return '“$title” $day அன்று மாற்றப்பட்டது';
   }
+
+  @override
+  String get whatsNewV1150CycleTracker =>
+      'விருப்ப மாதவிடாய் சுழற்சி கண்காணிப்பு (சுயவிவரத்தில் இயல்பாக முடக்கப்பட்டுள்ளது) — தேதி, போக்கு, வலி, மனநிலை, அறிகுறிகள், உடல் வெப்பநிலை, குறிப்புகள் மற்றும் கணிப்புகளுடன் சேர்க்கப்பட்டது.';
+
+  @override
+  String get cycleTitle => 'சுழற்சி கண்காணிப்பு';
+
+  @override
+  String get cycleProfileSubOff =>
+      'அணைக்கப்பட்டது · இயல்பாக முடக்கப்பட்டுள்ளது';
+
+  @override
+  String get cycleProfileSubEmpty =>
+      'இயக்கப்பட்டது · முதல் பதிவைச் சேர்க்க தட்டவும்';
+
+  @override
+  String cycleProfileSubDay(int day, Object phase) {
+    return 'நாள் $day · $phase';
+  }
+
+  @override
+  String get cycleEnableTitle => 'சுழற்சி கண்காணிப்பை இயக்கு';
+
+  @override
+  String get cycleEnableSub =>
+      'இயல்பாக முடக்கப்பட்டுள்ளது. மாதவிடாய் தேதி, போக்கு, வலி, மனநிலை, அறிகுறிகள், வெப்பநிலை மற்றும் குறிப்புகளைத் தனிப்பட்ட முறையில் உங்கள் போனில் பதிவு செய்யலாம்.';
+
+  @override
+  String get cycleDisabledTitle => 'சுழற்சி கண்காணிப்பு அணைக்கப்பட்டுள்ளது';
+
+  @override
+  String get cycleDisabledBody =>
+      'மாதவிடாய் தேதிகள், போக்கு அளவு, வலி, மனநிலை, அறிகுறிகள், உடல் வெப்பநிலை மற்றும் குறிப்புகளைப் பதிவு செய்யவும் வரவிருக்கும் கணிப்புகளைப் பார்க்கவும் மேலே இயக்கவும்.';
+
+  @override
+  String get cyclePrivacyNote =>
+      'உங்கள் போனில் மறைகுறியாக்கப்பட்டு உங்கள் சுயவிவரத்திற்கு மட்டுமே சேமிக்கப்படும்.';
+
+  @override
+  String get cycleLogPeriod => 'மாதவிடாய் பதிவு செய்';
+
+  @override
+  String get cycleEditEntry => 'பதிவைத் திருத்து';
+
+  @override
+  String get cycleEndToday => 'இன்று முடிந்ததாகக் குறி';
+
+  @override
+  String cycleDayLabel(int day) {
+    return 'சுழற்சி நாள் $day';
+  }
+
+  @override
+  String cyclePeriodDayLabel(int day) {
+    return 'மாதவிடாய் · நாள் $day';
+  }
+
+  @override
+  String get cyclePhasePeriod => 'மாதவிடாய்';
+
+  @override
+  String get cyclePhaseFollicular => 'ஃபாலிகுலர்';
+
+  @override
+  String get cyclePhaseFertile => 'கருவுறு காலம்';
+
+  @override
+  String get cyclePhaseOvulation => 'அண்டவிடுப்பு';
+
+  @override
+  String get cyclePhaseLuteal => 'லூட்டியல்';
+
+  @override
+  String cycleNextPeriodIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'அடுத்த மாதவிடாய் $days நாட்களில்',
+      one: 'அடுத்த மாதவிடாய் 1 நாளில்',
+      zero: 'அடுத்த மாதவிடாய் இன்று எதிர்பார்க்கப்படுகிறது',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cyclePeriodLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'மாதவிடாய் $days நாட்கள் தாமதம்',
+      one: 'மாதவிடாய் 1 நாள் தாமதம்',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cycleNextDateLabel(Object date) {
+    return 'எதிர்பார்ப்பு $date';
+  }
+
+  @override
+  String cycleFertileWindow(Object start, Object end) {
+    return 'கருவுறு காலம்: $start – $end';
+  }
+
+  @override
+  String cycleOvulationEst(Object date) {
+    return 'கணிக்கப்பட்ட அண்டவிடுப்பு: $date';
+  }
+
+  @override
+  String get cycleAvgCycle => 'சராசரி சுழற்சி';
+
+  @override
+  String get cycleAvgPeriod => 'சராசரி நாட்கள்';
+
+  @override
+  String cycleDaysValue(int days) {
+    return '$days நாட்கள்';
+  }
+
+  @override
+  String cycleCycleGapTag(int days) {
+    return '$daysநா சுழற்சி';
+  }
+
+  @override
+  String get cycleOngoing => 'தொடர்கிறது';
+
+  @override
+  String get cycleHistoryTitle => 'பதிவு செய்த சுழற்சிகள்';
+
+  @override
+  String get cycleEmptyTitle => 'இன்னும் பதிவுகள் இல்லை';
+
+  @override
+  String get cycleEmptyBody =>
+      'தொடக்கத் தேதி மற்றும் விவரங்களைப் பதிய \'மாதவிடாய் பதிவு செய்\' என்பதைத் தட்டவும். இரண்டு சுழற்சிகளுக்குப் பிறகு கணிப்புகள் தானாக மேம்படும்.';
+
+  @override
+  String get cycleStartDate => 'தொடக்கத் தேதி';
+
+  @override
+  String get cycleEndDate => 'முடிவுத் தேதி';
+
+  @override
+  String get cycleStillOngoing => 'இன்னும் தொடர்கிறது';
+
+  @override
+  String get cyclePickEndDate => 'முடிவுத் தேதி தேர்வு';
+
+  @override
+  String get cycleFlowLabel => 'போக்கு அளவு';
+
+  @override
+  String get cycleFlowSpotting => 'மிகக் குறைவு';
+
+  @override
+  String get cycleFlowLight => 'குறைவு';
+
+  @override
+  String get cycleFlowMedium => 'மிதமானது';
+
+  @override
+  String get cycleFlowHeavy => 'அதிகம்';
+
+  @override
+  String get cyclePainLabel => 'வலி / பிடிப்பு';
+
+  @override
+  String get cyclePainNone => 'இல்லை';
+
+  @override
+  String get cyclePainMild => 'லேசானது';
+
+  @override
+  String get cyclePainModerate => 'மிதமானது';
+
+  @override
+  String get cyclePainSevere => 'கடுமையானது';
+
+  @override
+  String get cycleMoodLabel => 'மனநிலை';
+
+  @override
+  String get cycleMoodCalm => 'அமைதி';
+
+  @override
+  String get cycleMoodHappy => 'மகிழ்ச்சி';
+
+  @override
+  String get cycleMoodTired => 'சோர்வு';
+
+  @override
+  String get cycleMoodIrritable => 'எரிச்சல்';
+
+  @override
+  String get cycleMoodAnxious => 'பதட்டம்';
+
+  @override
+  String get cycleMoodLow => 'சோகம்';
+
+  @override
+  String get cycleSymptomsLabel => 'அறிகுறிகள்';
+
+  @override
+  String get cycleSymCramps => 'வயிற்று வலி';
+
+  @override
+  String get cycleSymHeadache => 'தலைவலி';
+
+  @override
+  String get cycleSymBloating => 'வயிறு உப்புசம்';
+
+  @override
+  String get cycleSymFatigue => 'களைப்பு';
+
+  @override
+  String get cycleSymBackache => 'முதுகு வலி';
+
+  @override
+  String get cycleSymNausea => 'குமட்டல்';
+
+  @override
+  String get cycleSymAcne => 'முகப்பரு';
+
+  @override
+  String get cycleSymCravings => 'உணவு ஆசை';
+
+  @override
+  String get cycleSymMoodSwings => 'மனநிலை மாற்றம்';
+
+  @override
+  String get cycleTempLabel => 'அடிப்படை வெப்பநிலை (°C, விருப்பம்)';
+
+  @override
+  String get cycleTempHint => 'எ.கா. 36.6';
+
+  @override
+  String get cycleTempError => '34.0 முதல் 42.0 °C வரை வெப்பநிலையை உள்ளிடவும்';
+
+  @override
+  String get cycleNotesLabel => 'குறிப்புகள் (விருப்பம்)';
+
+  @override
+  String get cycleNotesHint =>
+      'மருந்து, தூக்கம், ஆற்றல் அல்லது பிற குறிப்புகள்';
+
+  @override
+  String get cycleSave => 'பதிவைச் சேமி';
+
+  @override
+  String get cycleSaveChanges => 'மாற்றங்களைச் சேமி';
+
+  @override
+  String get cycleDelete => 'பதிவை நீக்கு';
+
+  @override
+  String get cycleSavedToast => 'சுழற்சி பதிவு சேமிக்கப்பட்டது';
+
+  @override
+  String get cycleUpdatedToast => 'சுழற்சி பதிவு புதுப்பிக்கப்பட்டது';
+
+  @override
+  String get cycleEndedToast => 'இன்று முடிந்ததாகக் குறிக்கப்பட்டது';
+
+  @override
+  String get cycleDeletedToast => 'சுழற்சி பதிவு நீக்கப்பட்டது';
+
+  @override
+  String get cycleSettingsTitle => 'சுழற்சி அமைப்புகள்';
+
+  @override
+  String get cycleSettingsRow => 'இயல்பு சுழற்சி & மாதவிடாய் நாட்கள்';
+
+  @override
+  String cycleSettingsSummary(int cycle, int period) {
+    return '$cycleநா சுழற்சி · $periodநா மாதவிடாய்';
+  }
+
+  @override
+  String get cycleDefaultLengthLabel => 'வழக்கமான சுழற்சி நாட்கள்';
+
+  @override
+  String get cycleDefaultPeriodLabel => 'வழக்கமான மாதவிடாய் நாட்கள்';
+
+  @override
+  String get cycleSettingsSaved => 'சுழற்சி அமைப்புகள் சேமிக்கப்பட்டன';
+
+  @override
+  String get cycleTodayOpen => 'திற';
+
+  @override
+  String get cycleEndBeforeStartErr =>
+      'முடிவுத் தேதி தொடக்கத் தேதிக்கு முன் இருக்க முடியாது';
+
+  @override
+  String cycleTempValue(Object temp) {
+    return '$temp °C';
+  }
+
+  @override
+  String get cycleSettingsTooltip => 'சுழற்சி அமைப்புகள்';
+
+  @override
+  String get cycleDecreaseTooltip => 'குறை';
+
+  @override
+  String get cycleIncreaseTooltip => 'அதிகரி';
 }

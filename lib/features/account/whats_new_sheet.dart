@@ -7,6 +7,7 @@ import 'package:nm_flat/l10n/gen/app_localizations.dart';
 /// Resolves a [ReleaseNoteEntry.highlightKeys] key into its localized text.
 String resolveReleaseHighlight(AppLocalizations l10n, String key) =>
     switch (key) {
+      'v1150CycleTracker' => l10n.whatsNewV1150CycleTracker,
       'v1142ReleaseNotes' => l10n.whatsNewV1142ReleaseNotes,
       'v1141NotifFix' => l10n.whatsNewV1141NotifFix,
       'v1140TaskReminders' => l10n.whatsNewV1140TaskReminders,

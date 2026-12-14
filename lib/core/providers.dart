@@ -19,6 +19,7 @@ import 'package:nm_flat/core/data/ops/change_writer.dart';
 import 'package:nm_flat/core/data/ops/collection_registry.dart';
 import 'package:nm_flat/core/data/ops/op_applier.dart';
 import 'package:nm_flat/core/data/prefs/device_prefs.dart';
+import 'package:nm_flat/core/data/repo/cycle_repo.dart';
 import 'package:nm_flat/core/data/repo/expenses_repo.dart';
 import 'package:nm_flat/core/data/repo/history_repo.dart';
 import 'package:nm_flat/core/data/repo/home_eraser.dart';
@@ -40,6 +41,7 @@ import 'package:nm_flat/core/data/wipe.dart';
 import 'package:nm_flat/core/design/nest_colors.dart';
 import 'package:nm_flat/core/domain/app_locale.dart';
 import 'package:nm_flat/core/domain/bills.dart';
+import 'package:nm_flat/core/domain/cycle_tracker.dart';
 import 'package:nm_flat/core/domain/duplicate_hint.dart';
 import 'package:nm_flat/core/domain/history_retention.dart';
 import 'package:nm_flat/core/domain/money_math.dart';
@@ -1056,3 +1058,96 @@ final selfUpdateBridgeProvider = Provider<SelfUpdateBridge>(
 final selfUpdateServiceProvider = Provider<SelfUpdateService>(
   (ref) => SelfUpdateService(bridge: ref.watch(selfUpdateBridgeProvider)),
 );
+
+class CycleTrackerEnabledController extends Notifier<bool> {
+  @override
+  bool build() => ref.watch(prefsProvider).cycleTrackerEnabled;
+
+  Future<void> setEnabled(bool value) async {
+    state = value;
+    await ref.read(prefsProvider).setCycleTrackerEnabled(value);
+  }
+}
+
+final cycleTrackerEnabledProvider =
+    NotifierProvider<CycleTrackerEnabledController, bool>(
+      CycleTrackerEnabledController.new,
+    );
+
+class CycleSettings {
+  const CycleSettings({
+    required this.cycleLengthDays,
+    required this.periodLengthDays,
+  });
+
+  final int cycleLengthDays;
+  final int periodLengthDays;
+}
+
+class CycleSettingsController extends Notifier<CycleSettings> {
+  @override
+  CycleSettings build() {
+    final prefs = ref.watch(prefsProvider);
+    return CycleSettings(
+      cycleLengthDays: prefs.cycleTypicalLengthDays,
+      periodLengthDays: prefs.cycleTypicalPeriodDays,
+    );
+  }
+
+  Future<void> save({
+    required int cycleLengthDays,
+    required int periodLengthDays,
+  }) async {
+    final next = CycleSettings(
+      cycleLengthDays: clampCycleLength(cycleLengthDays),
+      periodLengthDays: clampPeriodLength(periodLengthDays),
+    );
+    state = next;
+    final prefs = ref.read(prefsProvider);
+    await prefs.setCycleTypicalLengthDays(next.cycleLengthDays);
+    await prefs.setCycleTypicalPeriodDays(next.periodLengthDays);
+  }
+}
+
+final cycleSettingsProvider =
+    NotifierProvider<CycleSettingsController, CycleSettings>(
+      CycleSettingsController.new,
+    );
+
+final cycleRepoProvider = Provider<CycleRepo>(
+  (ref) => CycleRepo(
+    ref.watch(dbProvider),
+    ref.watch(changesProvider),
+    ref.watch(prefsProvider),
+  ),
+);
+
+final cycleLogsProvider = StreamProvider<List<CycleLogRow>>((ref) {
+  final enabled = ref.watch(cycleTrackerEnabledProvider);
+  if (!enabled) return Stream.value(const <CycleLogRow>[]);
+  final home = ref.watch(currentHomeIdProvider).value;
+  if (home == null) return Stream.value(const <CycleLogRow>[]);
+  final me = ref.watch(myMemberIdProvider);
+  return ref.watch(cycleRepoProvider).watchLogs(home, me);
+});
+
+final cycleSummaryProvider = Provider<CycleSummary>((ref) {
+  final enabled = ref.watch(cycleTrackerEnabledProvider);
+  final settings = ref.watch(cycleSettingsProvider);
+  final today = ref.watch(todayDateProvider);
+  if (!enabled) {
+    return computeCycleSummary(
+      records: const [],
+      today: today,
+      defaultCycleLength: settings.cycleLengthDays,
+      defaultPeriodLength: settings.periodLengthDays,
+    );
+  }
+  final rows = ref.watch(cycleLogsProvider).value ?? const <CycleLogRow>[];
+  return computeCycleSummary(
+    records: [for (final r in rows) cycleRecordFromRow(r)],
+    today: today,
+    defaultCycleLength: settings.cycleLengthDays,
+    defaultPeriodLength: settings.periodLengthDays,
+  );
+});

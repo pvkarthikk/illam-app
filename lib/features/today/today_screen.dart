@@ -7,6 +7,7 @@ import 'package:nm_flat/core/notify/notification_permission.dart';
 import 'package:nm_flat/core/providers.dart';
 import 'package:nm_flat/features/onboarding/join_controller.dart';
 import 'package:nm_flat/features/today/restore_banner.dart';
+import 'package:nm_flat/features/today/sections/cycle_summary_section.dart';
 import 'package:nm_flat/features/today/sections/due_today_section.dart';
 import 'package:nm_flat/features/today/sections/help_at_home_section.dart';
 import 'package:nm_flat/features/today/sections/hero_section.dart';
@@ -59,6 +60,7 @@ class _TodayScreenState extends ConsumerState<TodayScreen> {
             RestoreBanner(),
             _SetupBanner(),
             HeroSection(),
+            CycleSummarySection(),
             UpcomingTripSection(),
             DueTodaySection(),
             MenuSection(),

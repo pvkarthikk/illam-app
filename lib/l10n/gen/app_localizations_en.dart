@@ -7096,4 +7096,310 @@ class AppLocalizationsEn extends AppLocalizations {
   String tasksSnoozeRescheduled(Object title, Object day) {
     return 'Moved “$title” to $day';
   }
+
+  @override
+  String get whatsNewV1150CycleTracker =>
+      'Added opt-in Menstrual Cycle Tracker (disabled by default in Profile) with period dates, flow, pain, mood, symptoms, basal temperature, notes, and cycle predictions.';
+
+  @override
+  String get cycleTitle => 'Cycle tracker';
+
+  @override
+  String get cycleProfileSubOff => 'Off · disabled by default';
+
+  @override
+  String get cycleProfileSubEmpty => 'On · tap to log your first period';
+
+  @override
+  String cycleProfileSubDay(int day, Object phase) {
+    return 'Day $day · $phase';
+  }
+
+  @override
+  String get cycleEnableTitle => 'Enable cycle tracker';
+
+  @override
+  String get cycleEnableSub =>
+      'Disabled by default. Track period dates, flow, pain, mood, symptoms, temperature, and notes privately on your phone.';
+
+  @override
+  String get cycleDisabledTitle => 'Cycle tracker is off';
+
+  @override
+  String get cycleDisabledBody =>
+      'Turn it on above to log period dates, flow intensity, cramps, mood, symptoms, basal temperature, and notes, and see upcoming cycle predictions.';
+
+  @override
+  String get cyclePrivacyNote =>
+      'Stored encrypted on your device and scoped to your profile.';
+
+  @override
+  String get cycleLogPeriod => 'Log period';
+
+  @override
+  String get cycleEditEntry => 'Edit period log';
+
+  @override
+  String get cycleEndToday => 'End period today';
+
+  @override
+  String cycleDayLabel(int day) {
+    return 'Cycle day $day';
+  }
+
+  @override
+  String cyclePeriodDayLabel(int day) {
+    return 'Period · day $day';
+  }
+
+  @override
+  String get cyclePhasePeriod => 'Period';
+
+  @override
+  String get cyclePhaseFollicular => 'Follicular';
+
+  @override
+  String get cyclePhaseFertile => 'Fertile window';
+
+  @override
+  String get cyclePhaseOvulation => 'Ovulation';
+
+  @override
+  String get cyclePhaseLuteal => 'Luteal';
+
+  @override
+  String cycleNextPeriodIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Next period in $days days',
+      one: 'Next period in 1 day',
+      zero: 'Next period expected today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cyclePeriodLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'Period $days days late',
+      one: 'Period 1 day late',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cycleNextDateLabel(Object date) {
+    return 'Expected $date';
+  }
+
+  @override
+  String cycleFertileWindow(Object start, Object end) {
+    return 'Fertile window: $start – $end';
+  }
+
+  @override
+  String cycleOvulationEst(Object date) {
+    return 'Est. ovulation: $date';
+  }
+
+  @override
+  String get cycleAvgCycle => 'Avg cycle';
+
+  @override
+  String get cycleAvgPeriod => 'Avg period';
+
+  @override
+  String cycleDaysValue(int days) {
+    return '$days days';
+  }
+
+  @override
+  String cycleCycleGapTag(int days) {
+    return '${days}d cycle';
+  }
+
+  @override
+  String get cycleOngoing => 'Ongoing';
+
+  @override
+  String get cycleHistoryTitle => 'Logged cycles';
+
+  @override
+  String get cycleEmptyTitle => 'No cycles logged yet';
+
+  @override
+  String get cycleEmptyBody =>
+      'Tap Log period to record your start date and parameters. Predictions improve automatically after two cycles.';
+
+  @override
+  String get cycleStartDate => 'Start date';
+
+  @override
+  String get cycleEndDate => 'End date';
+
+  @override
+  String get cycleStillOngoing => 'Still ongoing';
+
+  @override
+  String get cyclePickEndDate => 'Pick end date';
+
+  @override
+  String get cycleFlowLabel => 'Flow intensity';
+
+  @override
+  String get cycleFlowSpotting => 'Spotting';
+
+  @override
+  String get cycleFlowLight => 'Light';
+
+  @override
+  String get cycleFlowMedium => 'Medium';
+
+  @override
+  String get cycleFlowHeavy => 'Heavy';
+
+  @override
+  String get cyclePainLabel => 'Cramps / pain';
+
+  @override
+  String get cyclePainNone => 'None';
+
+  @override
+  String get cyclePainMild => 'Mild';
+
+  @override
+  String get cyclePainModerate => 'Moderate';
+
+  @override
+  String get cyclePainSevere => 'Severe';
+
+  @override
+  String get cycleMoodLabel => 'Mood';
+
+  @override
+  String get cycleMoodCalm => 'Calm';
+
+  @override
+  String get cycleMoodHappy => 'Happy';
+
+  @override
+  String get cycleMoodTired => 'Tired';
+
+  @override
+  String get cycleMoodIrritable => 'Irritable';
+
+  @override
+  String get cycleMoodAnxious => 'Anxious';
+
+  @override
+  String get cycleMoodLow => 'Low';
+
+  @override
+  String get cycleSymptomsLabel => 'Symptoms';
+
+  @override
+  String get cycleSymCramps => 'Cramps';
+
+  @override
+  String get cycleSymHeadache => 'Headache';
+
+  @override
+  String get cycleSymBloating => 'Bloating';
+
+  @override
+  String get cycleSymFatigue => 'Fatigue';
+
+  @override
+  String get cycleSymBackache => 'Backache';
+
+  @override
+  String get cycleSymNausea => 'Nausea';
+
+  @override
+  String get cycleSymAcne => 'Acne';
+
+  @override
+  String get cycleSymCravings => 'Cravings';
+
+  @override
+  String get cycleSymMoodSwings => 'Mood swings';
+
+  @override
+  String get cycleTempLabel => 'Basal temperature (°C, optional)';
+
+  @override
+  String get cycleTempHint => 'e.g. 36.6';
+
+  @override
+  String get cycleTempError => 'Enter a temperature between 34.0 and 42.0 °C';
+
+  @override
+  String get cycleNotesLabel => 'Notes (optional)';
+
+  @override
+  String get cycleNotesHint => 'Medication, sleep, energy, or other notes';
+
+  @override
+  String get cycleSave => 'Save log';
+
+  @override
+  String get cycleSaveChanges => 'Save changes';
+
+  @override
+  String get cycleDelete => 'Delete log';
+
+  @override
+  String get cycleSavedToast => 'Cycle log saved';
+
+  @override
+  String get cycleUpdatedToast => 'Cycle log updated';
+
+  @override
+  String get cycleEndedToast => 'Marked period ended today';
+
+  @override
+  String get cycleDeletedToast => 'Cycle log deleted';
+
+  @override
+  String get cycleSettingsTitle => 'Cycle settings';
+
+  @override
+  String get cycleSettingsRow => 'Default cycle & period length';
+
+  @override
+  String cycleSettingsSummary(int cycle, int period) {
+    return '${cycle}d cycle · ${period}d period';
+  }
+
+  @override
+  String get cycleDefaultLengthLabel => 'Typical cycle length';
+
+  @override
+  String get cycleDefaultPeriodLabel => 'Typical period length';
+
+  @override
+  String get cycleSettingsSaved => 'Cycle settings saved';
+
+  @override
+  String get cycleTodayOpen => 'Open';
+
+  @override
+  String get cycleEndBeforeStartErr => 'End date cannot be before start date';
+
+  @override
+  String cycleTempValue(Object temp) {
+    return '$temp °C';
+  }
+
+  @override
+  String get cycleSettingsTooltip => 'Cycle settings';
+
+  @override
+  String get cycleDecreaseTooltip => 'Decrease';
+
+  @override
+  String get cycleIncreaseTooltip => 'Increase';
 }

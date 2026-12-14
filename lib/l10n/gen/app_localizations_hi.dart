@@ -7112,4 +7112,312 @@ class AppLocalizationsHi extends AppLocalizations {
   String tasksSnoozeRescheduled(Object title, Object day) {
     return '“$title” को $day पर सेट किया गया';
   }
+
+  @override
+  String get whatsNewV1150CycleTracker =>
+      'वैकल्पिक मासिक चक्र ट्रैकर जोड़ा गया (प्रोफ़ाइल में डिफ़ॉल्ट रूप से बंद), जिसमें पीरियड तारीख़, प्रवाह, दर्द, मूड, लक्षण, तापमान, नोट्स और अनुमान शामिल हैं।';
+
+  @override
+  String get cycleTitle => 'मासिक चक्र ट्रैकर';
+
+  @override
+  String get cycleProfileSubOff => 'बंद · डिफ़ॉल्ट रूप से अक्षम';
+
+  @override
+  String get cycleProfileSubEmpty =>
+      'चालू · पहला पीरियड दर्ज करने के लिए टैप करें';
+
+  @override
+  String cycleProfileSubDay(int day, Object phase) {
+    return 'दिन $day · $phase';
+  }
+
+  @override
+  String get cycleEnableTitle => 'मासिक चक्र ट्रैकर चालू करें';
+
+  @override
+  String get cycleEnableSub =>
+      'डिफ़ॉल्ट रूप से बंद। पीरियड तारीख़, प्रवाह, दर्द, मूड, लक्षण, तापमान और नोट्स निजी रूप से अपने फ़ोन पर दर्ज करें।';
+
+  @override
+  String get cycleDisabledTitle => 'मासिक चक्र ट्रैकर बंद है';
+
+  @override
+  String get cycleDisabledBody =>
+      'पीरियड तारीख़, प्रवाह तीव्रता, दर्द, मूड, लक्षण, शरीर का तापमान और नोट्स दर्ज करने तथा आगामी अनुमान देखने के लिए ऊपर इसे चालू करें।';
+
+  @override
+  String get cyclePrivacyNote =>
+      'आपके फ़ोन पर एन्क्रिप्टेड रूप से सुरक्षित और केवल आपकी प्रोफ़ाइल तक सीमित।';
+
+  @override
+  String get cycleLogPeriod => 'पीरियड दर्ज करें';
+
+  @override
+  String get cycleEditEntry => 'पीरियड लॉग बदलें';
+
+  @override
+  String get cycleEndToday => 'आज समाप्त चिह्नित करें';
+
+  @override
+  String cycleDayLabel(int day) {
+    return 'चक्र का दिन $day';
+  }
+
+  @override
+  String cyclePeriodDayLabel(int day) {
+    return 'पीरियड · दिन $day';
+  }
+
+  @override
+  String get cyclePhasePeriod => 'पीरियड';
+
+  @override
+  String get cyclePhaseFollicular => 'फ़ॉलिक्यूलर';
+
+  @override
+  String get cyclePhaseFertile => 'उर्वर अवधि';
+
+  @override
+  String get cyclePhaseOvulation => 'ओव्यूलेशन';
+
+  @override
+  String get cyclePhaseLuteal => 'ल्यूटियल';
+
+  @override
+  String cycleNextPeriodIn(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'अगला पीरियड $days दिनों में',
+      one: 'अगला पीरियड 1 दिन में',
+      zero: 'अगला पीरियड आज संभावित',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cyclePeriodLate(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: 'पीरियड $days दिन देरी से',
+      one: 'पीरियड 1 दिन देरी से',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String cycleNextDateLabel(Object date) {
+    return 'संभावित $date';
+  }
+
+  @override
+  String cycleFertileWindow(Object start, Object end) {
+    return 'उर्वर अवधि: $start – $end';
+  }
+
+  @override
+  String cycleOvulationEst(Object date) {
+    return 'अनुमानित ओव्यूलेशन: $date';
+  }
+
+  @override
+  String get cycleAvgCycle => 'औसत चक्र';
+
+  @override
+  String get cycleAvgPeriod => 'औसत पीरियड';
+
+  @override
+  String cycleDaysValue(int days) {
+    return '$days दिन';
+  }
+
+  @override
+  String cycleCycleGapTag(int days) {
+    return '$days दिन चक्र';
+  }
+
+  @override
+  String get cycleOngoing => 'जारी है';
+
+  @override
+  String get cycleHistoryTitle => 'दर्ज चक्र';
+
+  @override
+  String get cycleEmptyTitle => 'अभी कोई चक्र दर्ज नहीं है';
+
+  @override
+  String get cycleEmptyBody =>
+      'शुरू होने की तारीख़ और विवरण दर्ज करने के लिए \'पीरियड दर्ज करें\' टैप करें। दो चक्रों के बाद अनुमान अपने-आप बेहतर हो जाते हैं।';
+
+  @override
+  String get cycleStartDate => 'शुरू होने की तारीख़';
+
+  @override
+  String get cycleEndDate => 'समाप्त होने की तारीख़';
+
+  @override
+  String get cycleStillOngoing => 'अभी जारी है';
+
+  @override
+  String get cyclePickEndDate => 'अंतिम तारीख़ चुनें';
+
+  @override
+  String get cycleFlowLabel => 'प्रवाह तीव्रता';
+
+  @override
+  String get cycleFlowSpotting => 'स्पॉटिंग';
+
+  @override
+  String get cycleFlowLight => 'हल्का';
+
+  @override
+  String get cycleFlowMedium => 'मध्यम';
+
+  @override
+  String get cycleFlowHeavy => 'अधिक';
+
+  @override
+  String get cyclePainLabel => 'ऐंठन / दर्द';
+
+  @override
+  String get cyclePainNone => 'कोई नहीं';
+
+  @override
+  String get cyclePainMild => 'हल्का';
+
+  @override
+  String get cyclePainModerate => 'मध्यम';
+
+  @override
+  String get cyclePainSevere => 'तीव्र';
+
+  @override
+  String get cycleMoodLabel => 'मूड';
+
+  @override
+  String get cycleMoodCalm => 'शांत';
+
+  @override
+  String get cycleMoodHappy => 'खुश';
+
+  @override
+  String get cycleMoodTired => 'थका हुआ';
+
+  @override
+  String get cycleMoodIrritable => 'चिड़चिड़ा';
+
+  @override
+  String get cycleMoodAnxious => 'चिंतित';
+
+  @override
+  String get cycleMoodLow => 'उदास';
+
+  @override
+  String get cycleSymptomsLabel => 'लक्षण';
+
+  @override
+  String get cycleSymCramps => 'ऐंठन';
+
+  @override
+  String get cycleSymHeadache => 'सिरदर्द';
+
+  @override
+  String get cycleSymBloating => 'पेट फूलना';
+
+  @override
+  String get cycleSymFatigue => 'थकान';
+
+  @override
+  String get cycleSymBackache => 'कमर दर्द';
+
+  @override
+  String get cycleSymNausea => 'मतली';
+
+  @override
+  String get cycleSymAcne => 'मुँहासे';
+
+  @override
+  String get cycleSymCravings => 'खाने की इच्छा';
+
+  @override
+  String get cycleSymMoodSwings => 'मूड बदलना';
+
+  @override
+  String get cycleTempLabel => 'बेसल तापमान (°C, वैकल्पिक)';
+
+  @override
+  String get cycleTempHint => 'जैसे 36.6';
+
+  @override
+  String get cycleTempError => '34.0 से 42.0 °C के बीच तापमान दर्ज करें';
+
+  @override
+  String get cycleNotesLabel => 'नोट्स (वैकल्पिक)';
+
+  @override
+  String get cycleNotesHint => 'दवा, नींद, ऊर्जा या अन्य टिप्पणियाँ';
+
+  @override
+  String get cycleSave => 'लॉग सहेजें';
+
+  @override
+  String get cycleSaveChanges => 'बदलाव सहेजें';
+
+  @override
+  String get cycleDelete => 'लॉग हटाएँ';
+
+  @override
+  String get cycleSavedToast => 'चक्र लॉग सहेजा गया';
+
+  @override
+  String get cycleUpdatedToast => 'चक्र लॉग अपडेट हुआ';
+
+  @override
+  String get cycleEndedToast => 'पीरियड आज समाप्त चिह्नित किया गया';
+
+  @override
+  String get cycleDeletedToast => 'चक्र लॉग हटाया गया';
+
+  @override
+  String get cycleSettingsTitle => 'चक्र सेटिंग्स';
+
+  @override
+  String get cycleSettingsRow => 'डिफ़ॉल्ट चक्र और पीरियड अवधि';
+
+  @override
+  String cycleSettingsSummary(int cycle, int period) {
+    return '$cycle दिन चक्र · $period दिन पीरियड';
+  }
+
+  @override
+  String get cycleDefaultLengthLabel => 'सामान्य चक्र अवधि';
+
+  @override
+  String get cycleDefaultPeriodLabel => 'सामान्य पीरियड अवधि';
+
+  @override
+  String get cycleSettingsSaved => 'चक्र सेटिंग्स सहेजी गईं';
+
+  @override
+  String get cycleTodayOpen => 'खोलें';
+
+  @override
+  String get cycleEndBeforeStartErr =>
+      'अंतिम तारीख़ शुरू की तारीख़ से पहले नहीं हो सकती';
+
+  @override
+  String cycleTempValue(Object temp) {
+    return '$temp °C';
+  }
+
+  @override
+  String get cycleSettingsTooltip => 'चक्र सेटिंग्स';
+
+  @override
+  String get cycleDecreaseTooltip => 'घटाएँ';
+
+  @override
+  String get cycleIncreaseTooltip => 'बढ़ाएँ';
 }

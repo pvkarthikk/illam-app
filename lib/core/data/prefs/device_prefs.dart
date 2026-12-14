@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:nm_flat/core/data/prefs/key_value_store.dart';
 import 'package:nm_flat/core/domain/app_locale.dart';
+import 'package:nm_flat/core/domain/cycle_tracker.dart';
 import 'package:nm_flat/core/domain/history_retention.dart';
 import 'package:nm_flat/core/util/ids.dart';
 
@@ -118,6 +119,24 @@ class DevicePrefs {
 
   Future<void> setHistoryRetentionDays(int days) =>
       _s.setInt('historyRetentionDays', clampHistoryRetentionDays(days));
+
+  /// Menstrual cycle tracker is opt-in and disabled by default.
+  bool get cycleTrackerEnabled => getFlag('cycleTrackerEnabled');
+
+  Future<void> setCycleTrackerEnabled(bool v) =>
+      setFlag('cycleTrackerEnabled', v);
+
+  int get cycleTypicalLengthDays =>
+      clampCycleLength(_s.getInt('cycleTypicalLengthDays'));
+
+  Future<void> setCycleTypicalLengthDays(int days) =>
+      _s.setInt('cycleTypicalLengthDays', clampCycleLength(days));
+
+  int get cycleTypicalPeriodDays =>
+      clampPeriodLength(_s.getInt('cycleTypicalPeriodDays'));
+
+  Future<void> setCycleTypicalPeriodDays(int days) =>
+      _s.setInt('cycleTypicalPeriodDays', clampPeriodLength(days));
 
   String? get lastSeenChangelogVersion => getText('lastSeenChangelogVersion');
 

@@ -27,6 +27,7 @@ abstract final class Routes {
   static const remoteSync = '/remote-sync';
   static const gmailImport = '/gmail-import';
   static const history = '/history';
+  static const cycle = '/cycle';
 }
 
 enum NestTab { today, lists, tasks, meals, money }

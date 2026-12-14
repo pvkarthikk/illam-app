@@ -25,6 +25,7 @@ import 'package:nm_flat/features/account/update_sheet.dart';
 import 'package:nm_flat/features/account/whats_new_sheet.dart';
 import 'package:nm_flat/features/backup/backup_controller.dart';
 import 'package:nm_flat/features/backup/backup_texts.dart';
+import 'package:nm_flat/features/cycle/cycle_labels.dart';
 import 'package:nm_flat/features/history/history_retention_sheet.dart';
 import 'package:nm_flat/features/staff/staff_providers.dart';
 import 'package:nm_flat/l10n/gen/app_localizations.dart';
@@ -322,6 +323,20 @@ class ProfileOnThisPhoneSection extends ConsumerWidget {
           : l10n.gmailImportStatusConnectedFallback;
     }
 
+    final cycleEnabled = ref.watch(cycleTrackerEnabledProvider);
+    final cycleSummary = ref.watch(cycleSummaryProvider);
+    final String cycleLabel;
+    if (!cycleEnabled) {
+      cycleLabel = l10n.cycleProfileSubOff;
+    } else if (cycleSummary.currentCycleDay == null) {
+      cycleLabel = l10n.cycleProfileSubEmpty;
+    } else {
+      cycleLabel = l10n.cycleProfileSubDay(
+        cycleSummary.currentCycleDay!,
+        cyclePhaseLabel(l10n, cycleSummary.currentPhase),
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -467,6 +482,44 @@ class ProfileOnThisPhoneSection extends ConsumerWidget {
                                 const SizedBox(height: 2),
                                 Text(
                                   gmailLabel,
+                                  style: NestText.itemTitle16.copyWith(
+                                    color: c.ink,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Icon(Icons.chevron_right_rounded, color: c.ink3),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                Divider(height: 1, color: c.line),
+                InkWell(
+                  onTap: () => context.push(Routes.cycle),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 64),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 12,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  l10n.cycleTitle,
+                                  style: NestText.meta13.copyWith(color: c.ink3),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  cycleLabel,
                                   style: NestText.itemTitle16.copyWith(
                                     color: c.ink,
                                   ),

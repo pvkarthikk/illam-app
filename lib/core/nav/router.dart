@@ -11,6 +11,7 @@ import 'package:nm_flat/core/nav/shell_scaffold.dart';
 import 'package:nm_flat/features/account/home_members_screen.dart';
 import 'package:nm_flat/features/account/profile_screen.dart';
 import 'package:nm_flat/features/backup/backup_screen.dart';
+import 'package:nm_flat/features/cycle/cycle_screen.dart';
 import 'package:nm_flat/features/debug/backup_lab_screen.dart';
 import 'package:nm_flat/features/debug/data_lab_screen.dart';
 import 'package:nm_flat/features/debug/debug_screen.dart';
@@ -224,6 +225,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) => HistoryScreen(
           initialTab: state.uri.queryParameters['tab'] ?? 'all',
         ),
+      ),
+      GoRoute(
+        path: Routes.cycle,
+        builder: (_, _) => const CycleScreen(),
       ),
       GoRoute(
         path: Routes.invite,

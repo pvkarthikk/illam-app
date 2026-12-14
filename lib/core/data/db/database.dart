@@ -5,6 +5,7 @@ import 'package:nm_flat/core/data/db/database.steps.dart';
 import 'package:nm_flat/core/data/db/tables/backup_status.dart';
 import 'package:nm_flat/core/data/db/tables/bills.dart';
 import 'package:nm_flat/core/data/db/tables/completion_logs.dart';
+import 'package:nm_flat/core/data/db/tables/cycle_logs.dart';
 import 'package:nm_flat/core/data/db/tables/dev_notes.dart';
 import 'package:nm_flat/core/data/db/tables/expenses.dart';
 import 'package:nm_flat/core/data/db/tables/homes.dart';
@@ -57,6 +58,7 @@ const int kReleaseBaseline = 11;
     Routines,
     Todos,
     CompletionLogs,
+    CycleLogs,
     Trips,
     TripItems,
     TripTemplateItems,
@@ -96,7 +98,7 @@ class NestDatabase extends _$NestDatabase {
     : super(DatabaseConnection(e, closeStreamsSynchronously: true));
 
   @override
-  int get schemaVersion => 19; // raise by 1 for every table change
+  int get schemaVersion => 20; // raise by 1 for every table change
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -164,6 +166,10 @@ class NestDatabase extends _$NestDatabase {
         from18To19: (m, schema) async {
           await m.addColumn(schema.todos, schema.todos.snoozeCount);
           await m.addColumn(schema.todos, schema.todos.dueWeek);
+        },
+        from19To20: (m, schema) async {
+          await m.createTable(schema.cycleLogs);
+          await m.createIndex(schema.cycleLogsHomeMemberStart);
         },
       )(m, from, to);
     },

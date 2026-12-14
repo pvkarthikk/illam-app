@@ -14,6 +14,11 @@ class ReleaseNoteEntry {
 /// Ordered newest-first release notes shipped offline with the app.
 const kAppReleases = <ReleaseNoteEntry>[
   ReleaseNoteEntry(
+    version: '1.15.0',
+    date: '2026-12-14',
+    highlightKeys: ['v1150CycleTracker'],
+  ),
+  ReleaseNoteEntry(
     version: '1.14.2',
     date: '2026-12-06',
     highlightKeys: ['v1142ReleaseNotes'],

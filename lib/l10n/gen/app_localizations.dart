@@ -11276,6 +11276,534 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Moved “{title}” to {day}'**
   String tasksSnoozeRescheduled(Object title, Object day);
+
+  /// No description provided for @whatsNewV1150CycleTracker.
+  ///
+  /// In en, this message translates to:
+  /// **'Added opt-in Menstrual Cycle Tracker (disabled by default in Profile) with period dates, flow, pain, mood, symptoms, basal temperature, notes, and cycle predictions.'**
+  String get whatsNewV1150CycleTracker;
+
+  /// No description provided for @cycleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle tracker'**
+  String get cycleTitle;
+
+  /// No description provided for @cycleProfileSubOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off · disabled by default'**
+  String get cycleProfileSubOff;
+
+  /// No description provided for @cycleProfileSubEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'On · tap to log your first period'**
+  String get cycleProfileSubEmpty;
+
+  /// No description provided for @cycleProfileSubDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day} · {phase}'**
+  String cycleProfileSubDay(int day, Object phase);
+
+  /// No description provided for @cycleEnableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable cycle tracker'**
+  String get cycleEnableTitle;
+
+  /// No description provided for @cycleEnableSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Disabled by default. Track period dates, flow, pain, mood, symptoms, temperature, and notes privately on your phone.'**
+  String get cycleEnableSub;
+
+  /// No description provided for @cycleDisabledTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle tracker is off'**
+  String get cycleDisabledTitle;
+
+  /// No description provided for @cycleDisabledBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on above to log period dates, flow intensity, cramps, mood, symptoms, basal temperature, and notes, and see upcoming cycle predictions.'**
+  String get cycleDisabledBody;
+
+  /// No description provided for @cyclePrivacyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored encrypted on your device and scoped to your profile.'**
+  String get cyclePrivacyNote;
+
+  /// No description provided for @cycleLogPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Log period'**
+  String get cycleLogPeriod;
+
+  /// No description provided for @cycleEditEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit period log'**
+  String get cycleEditEntry;
+
+  /// No description provided for @cycleEndToday.
+  ///
+  /// In en, this message translates to:
+  /// **'End period today'**
+  String get cycleEndToday;
+
+  /// No description provided for @cycleDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle day {day}'**
+  String cycleDayLabel(int day);
+
+  /// No description provided for @cyclePeriodDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Period · day {day}'**
+  String cyclePeriodDayLabel(int day);
+
+  /// No description provided for @cyclePhasePeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get cyclePhasePeriod;
+
+  /// No description provided for @cyclePhaseFollicular.
+  ///
+  /// In en, this message translates to:
+  /// **'Follicular'**
+  String get cyclePhaseFollicular;
+
+  /// No description provided for @cyclePhaseFertile.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile window'**
+  String get cyclePhaseFertile;
+
+  /// No description provided for @cyclePhaseOvulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Ovulation'**
+  String get cyclePhaseOvulation;
+
+  /// No description provided for @cyclePhaseLuteal.
+  ///
+  /// In en, this message translates to:
+  /// **'Luteal'**
+  String get cyclePhaseLuteal;
+
+  /// No description provided for @cycleNextPeriodIn.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =0{Next period expected today} =1{Next period in 1 day} other{Next period in {days} days}}'**
+  String cycleNextPeriodIn(int days);
+
+  /// No description provided for @cyclePeriodLate.
+  ///
+  /// In en, this message translates to:
+  /// **'{days, plural, =1{Period 1 day late} other{Period {days} days late}}'**
+  String cyclePeriodLate(int days);
+
+  /// No description provided for @cycleNextDateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected {date}'**
+  String cycleNextDateLabel(Object date);
+
+  /// No description provided for @cycleFertileWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Fertile window: {start} – {end}'**
+  String cycleFertileWindow(Object start, Object end);
+
+  /// No description provided for @cycleOvulationEst.
+  ///
+  /// In en, this message translates to:
+  /// **'Est. ovulation: {date}'**
+  String cycleOvulationEst(Object date);
+
+  /// No description provided for @cycleAvgCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg cycle'**
+  String get cycleAvgCycle;
+
+  /// No description provided for @cycleAvgPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg period'**
+  String get cycleAvgPeriod;
+
+  /// No description provided for @cycleDaysValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days'**
+  String cycleDaysValue(int days);
+
+  /// No description provided for @cycleCycleGapTag.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d cycle'**
+  String cycleCycleGapTag(int days);
+
+  /// No description provided for @cycleOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing'**
+  String get cycleOngoing;
+
+  /// No description provided for @cycleHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged cycles'**
+  String get cycleHistoryTitle;
+
+  /// No description provided for @cycleEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No cycles logged yet'**
+  String get cycleEmptyTitle;
+
+  /// No description provided for @cycleEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Log period to record your start date and parameters. Predictions improve automatically after two cycles.'**
+  String get cycleEmptyBody;
+
+  /// No description provided for @cycleStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get cycleStartDate;
+
+  /// No description provided for @cycleEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get cycleEndDate;
+
+  /// No description provided for @cycleStillOngoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Still ongoing'**
+  String get cycleStillOngoing;
+
+  /// No description provided for @cyclePickEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick end date'**
+  String get cyclePickEndDate;
+
+  /// No description provided for @cycleFlowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow intensity'**
+  String get cycleFlowLabel;
+
+  /// No description provided for @cycleFlowSpotting.
+  ///
+  /// In en, this message translates to:
+  /// **'Spotting'**
+  String get cycleFlowSpotting;
+
+  /// No description provided for @cycleFlowLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get cycleFlowLight;
+
+  /// No description provided for @cycleFlowMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get cycleFlowMedium;
+
+  /// No description provided for @cycleFlowHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy'**
+  String get cycleFlowHeavy;
+
+  /// No description provided for @cyclePainLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cramps / pain'**
+  String get cyclePainLabel;
+
+  /// No description provided for @cyclePainNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get cyclePainNone;
+
+  /// No description provided for @cyclePainMild.
+  ///
+  /// In en, this message translates to:
+  /// **'Mild'**
+  String get cyclePainMild;
+
+  /// No description provided for @cyclePainModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate'**
+  String get cyclePainModerate;
+
+  /// No description provided for @cyclePainSevere.
+  ///
+  /// In en, this message translates to:
+  /// **'Severe'**
+  String get cyclePainSevere;
+
+  /// No description provided for @cycleMoodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood'**
+  String get cycleMoodLabel;
+
+  /// No description provided for @cycleMoodCalm.
+  ///
+  /// In en, this message translates to:
+  /// **'Calm'**
+  String get cycleMoodCalm;
+
+  /// No description provided for @cycleMoodHappy.
+  ///
+  /// In en, this message translates to:
+  /// **'Happy'**
+  String get cycleMoodHappy;
+
+  /// No description provided for @cycleMoodTired.
+  ///
+  /// In en, this message translates to:
+  /// **'Tired'**
+  String get cycleMoodTired;
+
+  /// No description provided for @cycleMoodIrritable.
+  ///
+  /// In en, this message translates to:
+  /// **'Irritable'**
+  String get cycleMoodIrritable;
+
+  /// No description provided for @cycleMoodAnxious.
+  ///
+  /// In en, this message translates to:
+  /// **'Anxious'**
+  String get cycleMoodAnxious;
+
+  /// No description provided for @cycleMoodLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get cycleMoodLow;
+
+  /// No description provided for @cycleSymptomsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get cycleSymptomsLabel;
+
+  /// No description provided for @cycleSymCramps.
+  ///
+  /// In en, this message translates to:
+  /// **'Cramps'**
+  String get cycleSymCramps;
+
+  /// No description provided for @cycleSymHeadache.
+  ///
+  /// In en, this message translates to:
+  /// **'Headache'**
+  String get cycleSymHeadache;
+
+  /// No description provided for @cycleSymBloating.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloating'**
+  String get cycleSymBloating;
+
+  /// No description provided for @cycleSymFatigue.
+  ///
+  /// In en, this message translates to:
+  /// **'Fatigue'**
+  String get cycleSymFatigue;
+
+  /// No description provided for @cycleSymBackache.
+  ///
+  /// In en, this message translates to:
+  /// **'Backache'**
+  String get cycleSymBackache;
+
+  /// No description provided for @cycleSymNausea.
+  ///
+  /// In en, this message translates to:
+  /// **'Nausea'**
+  String get cycleSymNausea;
+
+  /// No description provided for @cycleSymAcne.
+  ///
+  /// In en, this message translates to:
+  /// **'Acne'**
+  String get cycleSymAcne;
+
+  /// No description provided for @cycleSymCravings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cravings'**
+  String get cycleSymCravings;
+
+  /// No description provided for @cycleSymMoodSwings.
+  ///
+  /// In en, this message translates to:
+  /// **'Mood swings'**
+  String get cycleSymMoodSwings;
+
+  /// No description provided for @cycleTempLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Basal temperature (°C, optional)'**
+  String get cycleTempLabel;
+
+  /// No description provided for @cycleTempHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. 36.6'**
+  String get cycleTempHint;
+
+  /// No description provided for @cycleTempError.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a temperature between 34.0 and 42.0 °C'**
+  String get cycleTempError;
+
+  /// No description provided for @cycleNotesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get cycleNotesLabel;
+
+  /// No description provided for @cycleNotesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Medication, sleep, energy, or other notes'**
+  String get cycleNotesHint;
+
+  /// No description provided for @cycleSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save log'**
+  String get cycleSave;
+
+  /// No description provided for @cycleSaveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get cycleSaveChanges;
+
+  /// No description provided for @cycleDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete log'**
+  String get cycleDelete;
+
+  /// No description provided for @cycleSavedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle log saved'**
+  String get cycleSavedToast;
+
+  /// No description provided for @cycleUpdatedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle log updated'**
+  String get cycleUpdatedToast;
+
+  /// No description provided for @cycleEndedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked period ended today'**
+  String get cycleEndedToast;
+
+  /// No description provided for @cycleDeletedToast.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle log deleted'**
+  String get cycleDeletedToast;
+
+  /// No description provided for @cycleSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle settings'**
+  String get cycleSettingsTitle;
+
+  /// No description provided for @cycleSettingsRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Default cycle & period length'**
+  String get cycleSettingsRow;
+
+  /// No description provided for @cycleSettingsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{cycle}d cycle · {period}d period'**
+  String cycleSettingsSummary(int cycle, int period);
+
+  /// No description provided for @cycleDefaultLengthLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Typical cycle length'**
+  String get cycleDefaultLengthLabel;
+
+  /// No description provided for @cycleDefaultPeriodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Typical period length'**
+  String get cycleDefaultPeriodLabel;
+
+  /// No description provided for @cycleSettingsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle settings saved'**
+  String get cycleSettingsSaved;
+
+  /// No description provided for @cycleTodayOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get cycleTodayOpen;
+
+  /// No description provided for @cycleEndBeforeStartErr.
+  ///
+  /// In en, this message translates to:
+  /// **'End date cannot be before start date'**
+  String get cycleEndBeforeStartErr;
+
+  /// No description provided for @cycleTempValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{temp} °C'**
+  String cycleTempValue(Object temp);
+
+  /// No description provided for @cycleSettingsTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle settings'**
+  String get cycleSettingsTooltip;
+
+  /// No description provided for @cycleDecreaseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease'**
+  String get cycleDecreaseTooltip;
+
+  /// No description provided for @cycleIncreaseTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase'**
+  String get cycleIncreaseTooltip;
 }
 
 class _AppLocalizationsDelegate
